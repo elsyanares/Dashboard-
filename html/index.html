@@ -5,13 +5,6 @@
   <meta http-equiv="refresh" content="0; url=html/login.html" />
   <title>ResearchOps</title>
   <script>
-    // Kalau sudah login (ada sesi tersimpan), langsung ke dashboard.
-    // Kalau belum, ke halaman login. Path relatif mengasumsikan struktur:
-    //   /index.html  (file ini)
-    //   /html/login.html, /html/my-dashboard.html, dst.
-    // Kalau semua file .html kamu taruh di folder yang SAMA dengan
-    // index.html ini (bukan di subfolder "html/"), hapus "html/" di
-    // bawah ini supaya jadi 'login.html' dan 'my-dashboard.html' saja.
     var hasSession = !!localStorage.getItem('currentUserEmail');
     window.location.replace(hasSession ? 'html/my-dashboard.html' : 'html/login.html');
   </script>
