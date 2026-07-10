@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResearchOps — Project Tracker Overview</title>
+
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/vendor/fonts/iconify-icons.css" />
+  <link rel="stylesheet" href="../assets/vendor/css/core.css" />
+  <link rel="stylesheet" href="../assets/css/demo.css" />
+  <link rel="stylesheet" href="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+  <link rel="stylesheet" href="../assets/vendor/libs/apex-charts/apex-charts.css" />
+  <script src="../assets/vendor/js/helpers.js"></script>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/tracker-shared.js"></script>
+  <script>
+  // Guard: kalau belum login, lempar ke halaman login.
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!localStorage.getItem('currentUserEmail')) {
+      window.location.href = 'login.html';
+      return;
+    }
+    var navName = document.getElementById('navbar-user-name');
+    var navRole = document.getElementById('role-caption');
+    if (navName) navName.textContent = localStorage.getItem('currentUserName') || navName.textContent;
+    if (navRole) navRole.textContent = (localStorage.getItem('userRole') === 'admin') ? 'Admin' : 'Viewer';
+  });
+  </script>
+</head>
+<body data-initial-page="tracker" data-initial-cat="all">
+
+  <div class="layout-wrapper layout-content-navbar">
+    <div class="layout-container">
+
+      <!-- Menu -->
+      <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+        <div class="app-brand demo">
+          <a href="my-dashboard.html" class="app-brand-link">
+            <span class="app-brand-text demo menu-text fw-bold ms-2" data-i18n="brandSub">ResearchOps</span>
+          </a>
+          <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
+            <i class="bx bx-chevron-left d-block d-xl-none align-middle"></i>
+          </a>
+        </div>
+
+        <div class="menu-divider mt-0"></div>
+        <div class="menu-inner-shadow"></div>
+
+        <ul class="menu-inner py-1">
+          <li class="menu-header small text-uppercase">
+            <span class="menu-header-text" data-i18n="menu">Menu</span>
+          </li>
+
+          <li class="menu-item" data-page="myDashboard">
+            <a href="my-dashboard.html" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-home-smile"></i>
+              <div class="text-truncate" data-i18n="navMyDash">Dashboard Saya</div>
+            </a>
+          </li>
+
+          <li class="menu-item" data-page="penelitianKlinis">
+            <a href="penelitian-klinis.html" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-plus-medical"></i>
+              <div class="text-truncate" data-i18n="navClinical">Penelitian Klinis</div>
+            </a>
+          </li>
+
+          <li class="menu-item open active" data-page="tracker">
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
+              <i class="menu-icon tf-icons bx bx-task"></i>
+              <div class="text-truncate" data-i18n="navTracker">Project Tracker</div>
+            </a>
+            <ul class="menu-sub">
+              <li class="menu-item active"><a href="tracker-overview.html" class="menu-link" data-cat="all" data-i18n="subOverview">Overview</a></li>
+              <li class="menu-item"><a href="tracker-vaskular.html" class="menu-link" data-cat="vaskular" data-i18n="subVascular">Vaskular</a></li>
+              <li class="menu-item"><a href="tracker-non-vaskular.html" class="menu-link" data-cat="non-vaskular" data-i18n="subNonVascular">Non-Vaskular</a></li>
+              <li class="menu-item"><a href="tracker-paper.html" class="menu-link" data-cat="paper" data-i18n="subPaper">Paper</a></li>
+              <li class="menu-item"><a href="tracker-lain-lain.html" class="menu-link" data-cat="lain-lain" data-i18n="subOther">Lain-lain</a></li>
+              <li class="menu-item"><a href="tracker-grant-log.html" class="menu-link" data-cat="grant" data-i18n="subGrant">Grant Log</a></li>
+              <li class="menu-item"><a href="tracker-feasibility.html" class="menu-link" data-cat="feasibility" data-i18n="subFeasibility">Feasibility Study Log</a></li>
+            </ul>
+          </li>
+
+          <li class="menu-item" data-page="projectTimeline">
+            <a href="project-timeline.html" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-time-five"></i>
+              <div class="text-truncate">Project Timeline</div>
+            </a>
+          </li>
+
+          <li class="menu-header small text-uppercase">
+            <span class="menu-header-text" data-i18n="admin">Administrasi</span>
+          </li>
+
+          <li class="menu-item" data-page="userManagement">
+            <a href="manajemen-user.html" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-user-check"></i>
+              <div class="text-truncate" data-i18n="navUserMgmt">Manajemen User</div>
+              <span class="badge bg-label-primary rounded-pill ms-auto">Admin</span>
+            </a>
+          </li>
+        </ul>
+      </aside>
+      <!-- / Menu -->
+
+      <div class="layout-page">
+        <!-- Navbar -->
+        <nav class="layout-navbar container-xxl navbar-detached navbar navbar-expand-xl align-items-center bg-navbar-theme" id="layout-navbar">
+          <div class="layout-menu-toggle navbar-nav align-items-xl-center me-4 me-xl-0 d-xl-none">
+            <a class="nav-item nav-link px-0 me-xl-6" href="javascript:void(0)">
+              <i class="icon-base bx bx-menu icon-md"></i>
+            </a>
+          </div>
+
+          <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
+            <div class="navbar-nav align-items-center">
+              <div class="nav-item d-flex align-items-center">
+                <i class="bx bx-search fs-4 lh-0"></i>
+                <input type="search" id="global-search" class="form-control border-0 shadow-none" placeholder="Cari project, paper, grant..." aria-label="Cari project, paper, grant" />
+              </div>
+            </div>
+
+            <ul class="navbar-nav flex-row align-items-center ms-md-auto">
+              <li class="nav-item me-3 d-flex align-items-center">
+                <span class="text-body-secondary small me-2 d-none d-md-inline">Demo peran:</span>
+                <div class="btn-group btn-group-sm" role="group" aria-label="Demo peran">
+                  <button type="button" id="btn-viewer" class="btn btn-outline-primary" onclick="setRole('viewer')">Viewer</button>
+                  <button type="button" id="btn-admin" class="btn btn-outline-primary active" onclick="setRole('admin')">Admin</button>
+                </div>
+              </li>
+              <li class="nav-item me-3">
+                <div class="btn-group btn-group-sm" role="group" aria-label="Bahasa">
+                  <button type="button" id="btn-id" class="btn btn-outline-secondary active" onclick="setLang('id')">ID</button>
+                  <button type="button" id="btn-en" class="btn btn-outline-secondary" onclick="setLang('en')">EN</button>
+                </div>
+              </li>
+
+              <li class="nav-item navbar-dropdown dropdown-user dropdown">
+                <a class="nav-link dropdown-toggle hide-arrow p-0" href="javascript:void(0);" data-bs-toggle="dropdown">
+                  <div class="avatar avatar-online">
+                    <img src="../assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" />
+                  </div>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li>
+                    <a class="dropdown-item" href="javascript:void(0);">
+                      <div class="d-flex">
+                        <div class="flex-shrink-0 me-3">
+                          <div class="avatar avatar-online">
+                            <img src="../assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" />
+                          </div>
+                        </div>
+                        <div class="flex-grow-1">
+                          <h6 class="mb-0" id="navbar-user-name">dr. Rani Suryani</h6>
+                          <small class="text-body-secondary" id="role-caption">Admin</small>
+                        </div>
+                      </div>
+                    </a>
+                  </li>
+                  <li><div class="dropdown-divider my-1"></div></li>
+                  <li><a class="dropdown-item" href="javascript:void(0);"><i class="icon-base bx bx-user icon-md me-3"></i>Profil Saya</a></li>
+                  <li><a class="dropdown-item" href="javascript:void(0);"><i class="icon-base bx bx-cog icon-md me-3"></i>Pengaturan</a></li>
+                  <li><div class="dropdown-divider my-1"></div></li>
+                  <li><a class="dropdown-item" href="javascript:void(0);" onclick="RT.logout()"><i class="icon-base bx bx-power-off icon-md me-3"></i><span data-i18n="logout">Keluar</span></a></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </nav>
+        <!-- / Navbar -->
+
+        <div class="content-wrapper">
+          <div class="container-xxl flex-grow-1 container-p-y">
+
+            <div class="mb-4">
+              <h4 class="fw-bold mb-1">Project Tracker — Overview</h4>
+              <p class="text-body-secondary mb-0">Ringkasan gabungan seluruh kategori: Vaskular, Non-Vaskular, Lain-lain, Paper, Grant Log, dan Feasibility.</p>
+            </div>
+
+            <!-- KPI: Total gabungan -->
+            <div class="row g-4 mb-4">
+              <div class="col-12">
+                <div class="card">
+                  <div class="card-body d-flex align-items-center">
+                    <div class="avatar avatar-lg flex-shrink-0 me-4">
+                      <span class="avatar-initial rounded bg-label-primary"><i class="bx bx-folder-open bx-md"></i></span>
+                    </div>
+                    <div>
+                      <span class="text-body-secondary">Total Project Tracker</span>
+                      <h3 class="mb-0" id="kpi-total">0</h3>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- KPI: total per kategori -->
+            <div class="row g-4 mb-4" id="kpi-per-kategori-row">
+              <!-- diisi otomatis oleh renderOverview(), 1 card per kategori -->
+            </div>
+
+            <!-- CHART: per Kategori -->
+            <div class="row g-4 mb-4">
+              <div class="col-12">
+                <div class="card">
+                  <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Project per Kategori</h5>
+                    <span class="text-body-secondary" id="cat-total-label">Total 0 project</span>
+                  </div>
+                  <div class="card-body"><div id="catChart"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CHART: Status per Kategori (masing-masing kategori punya status sendiri) -->
+            <div class="mb-2">
+              <h5 class="fw-bold mb-0">Status Project per Kategori</h5>
+              <p class="text-body-secondary small mb-0">Tiap kategori ditampilkan dengan status aslinya masing-masing (tidak disamaratakan), karena vocabulary status tiap kategori berbeda.</p>
+            </div>
+            <div class="row g-4 mb-4" id="status-per-kategori-row">
+              <!-- diisi otomatis oleh renderOverview(), 1 card per kategori -->
+            </div>
+
+            <!-- CHART: Studi per PI + Studi per PJ (terpisah) -->
+            <div class="row g-4 mb-4">
+              <div class="col-lg-6">
+                <div class="card h-100">
+                  <div class="card-header"><h5 class="mb-0">Studi per PI (Peneliti Utama)</h5></div>
+                  <div class="card-body"><div id="piChart"></div></div>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="card h-100">
+                  <div class="card-header"><h5 class="mb-0">Studi per PJ (Penanggung Jawab)</h5></div>
+                  <div class="card-body"><div id="pjChart"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CHART: Studi per Sponsor -->
+            <div class="row g-4 mb-4">
+              <div class="col-12">
+                <div class="card h-100">
+                  <div class="card-header"><h5 class="mb-0">Studi per Sponsor</h5></div>
+                  <div class="card-body"><div id="sponsorChart"></div></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <footer class="content-footer footer bg-footer-theme">
+            <div class="container-xxl">
+              <div class="footer-container d-flex align-items-center justify-content-between py-4 flex-md-row flex-column">
+                <div>&copy; <script>document.write(new Date().getFullYear())</script>, ResearchOps</div>
+              </div>
+            </div>
+          </footer>
+          <div class="content-backdrop fade"></div>
+        </div>
+      </div>
+    </div>
+    <div class="layout-overlay layout-menu-toggle"></div>
+  </div>
+
+  <!-- Vendor JS -->
+  <script src="../assets/vendor/libs/jquery/jquery.js"></script>
+  <script src="../assets/vendor/libs/popper/popper.js"></script>
+  <script src="../assets/vendor/js/bootstrap.js"></script>
+  <script src="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+  <script src="../assets/vendor/js/menu.js"></script>
+  <script src="../assets/vendor/libs/apex-charts/apexcharts.js"></script>
+
+  <!-- Custom JS -->
+  <script src="../assets/js/main.js"></script>
+
+  <script>
+  // =====================================================================
+  // OVERVIEW — menggabungkan data dari 6 tracker (RT.getAllData) yang
+  // masing-masing tersimpan terpisah di localStorage per kategori.
+  // Tidak ada tabel di halaman ini sesuai permintaan; murni KPI + chart.
+  // =====================================================================
+  var apexInstances = {};
+
+  // Ikon & warna per kategori untuk KPI card
+  var CAT_ICON = {
+    'vaskular': 'bx-heart-circle',
+    'non-vaskular': 'bx-brain',
+    'lain-lain': 'bx-category',
+    'paper': 'bx-file',
+    'grant': 'bx-donate-heart',
+    'feasibility': 'bx-search-alt'
+  };
+  var CAT_COLOR = {
+    'vaskular': 'primary',
+    'non-vaskular': 'info',
+    'lain-lain': 'secondary',
+    'paper': 'success',
+    'grant': 'warning',
+    'feasibility': 'danger'
+  };
+
+  // Warna tetap untuk status yang sudah dikenal, supaya konsisten antar kategori
+  // meski masing-masing kategori punya vocabulary status yang berbeda-beda.
+  var KNOWN_STATUS_COLORS = {
+    'Perencanaan': '#8592a3',
+    'Persiapan': '#03c3ec',
+    'Berjalan': '#696cff',
+    'Selesai': '#71dd37',
+    'Dibatalkan': '#ff3e1d',
+    'On Hold': '#ffab00',
+    'Published': '#71dd37',
+    'Submitted': '#03c3ec',
+    'Penulisan': '#696cff',
+    'Under Revision': '#ffab00',
+    'Waiting': '#ffab00',
+    'Rejected': '#ff3e1d',
+    'Tidak diketahui': '#8592a3'
+  };
+  var FALLBACK_PALETTE = ['#696cff', '#03c3ec', '#71dd37', '#ffab00', '#ff3e1d', '#8592a3', '#a3a1fb', '#03a9f4'];
+
+  function colorForStatus(status, fallbackIdx) {
+    if (KNOWN_STATUS_COLORS[status]) return KNOWN_STATUS_COLORS[status];
+    return FALLBACK_PALETTE[fallbackIdx % FALLBACK_PALETTE.length];
+  }
+
+  // ---------- Helper: PI dan PJ dipisah per kategori (field beda-beda) ----------
+  // PI (peneliti utama) tersedia di: vaskular/non-vaskular/lain-lain (peneliti_utama),
+  // grant/feasibility (peneliti_pj dipakai sbg field PI di kategori ini). Paper tidak
+  // punya PI, jadi dilewati dari chart PI.
+  function getPIOnly(item) {
+    if (['vaskular', 'non-vaskular', 'lain-lain'].indexOf(item._cat) !== -1) return item.peneliti_utama || '';
+    if (item._cat === 'grant' || item._cat === 'feasibility') return item.peneliti_pj || '';
+    return ''; // paper: tidak ada field PI
+  }
+
+  // PJ (penanggung jawab) tersedia di: vaskular/non-vaskular/lain-lain (pj), paper (pj).
+  // Grant & feasibility tidak punya PJ terpisah (field peneliti_pj sudah dipakai sbg PI).
+  function getPJOnly(item) {
+    if (['vaskular', 'non-vaskular', 'lain-lain', 'paper'].indexOf(item._cat) !== -1) return item.pj || '';
+    return ''; // grant/feasibility: tidak ada field PJ terpisah
+  }
+
+  function topN(counterObj, n) {
+    return Object.entries(counterObj)
+      .filter(function(e){ return e[0] && e[0] !== 'undefined'; })
+      .sort(function(a, b){ return b[1] - a[1]; })
+      .slice(0, n);
+  }
+
+  function renderKpiPerKategori(all) {
+    var row = document.getElementById('kpi-per-kategori-row');
+    row.innerHTML = RT.CATEGORIES.map(function(cat) {
+      var count = all.filter(function(item){ return item._cat === cat; }).length;
+      var icon = CAT_ICON[cat] || 'bx-folder';
+      var color = CAT_COLOR[cat] || 'primary';
+      return (
+        '<div class="col-6 col-lg-2">' +
+          '<div class="card h-100">' +
+            '<div class="card-body text-center">' +
+              '<div class="avatar avatar-md mx-auto mb-2">' +
+                '<span class="avatar-initial rounded bg-label-' + color + '"><i class="bx ' + icon + '"></i></span>' +
+              '</div>' +
+              '<div class="text-body-secondary small mb-1">' + RT.escapeHtml(RT.CATEGORY_LABELS[cat]) + '</div>' +
+              '<h4 class="mb-0">' + count + '</h4>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+  }
+
+  function renderOverview() {
+    var all = RT.getAllData();
+
+    // ---------- KPI: total & per kategori ----------
+    document.getElementById('kpi-total').textContent = all.length;
+    renderKpiPerKategori(all);
+
+    // ---------- Bersihkan chart lama ----------
+    for (var k in apexInstances) { try { apexInstances[k].destroy(); } catch(e){} }
+    apexInstances = {};
+
+    // ---------- Chart: Project per Kategori (donut) ----------
+    var catCount = {};
+    RT.CATEGORIES.forEach(function(cat){ catCount[cat] = 0; });
+    all.forEach(function(item){ catCount[item._cat] = (catCount[item._cat] || 0) + 1; });
+
+    document.getElementById('cat-total-label').textContent = 'Total ' + all.length + ' project';
+
+    var catLabels = RT.CATEGORIES.map(function(c){ return RT.CATEGORY_LABELS[c]; });
+    var catData = RT.CATEGORIES.map(function(c){ return catCount[c]; });
+
+    apexInstances.cat = new ApexCharts(document.getElementById('catChart'), {
+      chart: { type: 'donut', height: 300, fontFamily: 'Public Sans, sans-serif' },
+      series: catData, labels: catLabels,
+      colors: ['#696cff', '#03c3ec', '#71dd37', '#ffab00', '#ff3e1d', '#8592a3'],
+      legend: { position: 'bottom' }
+    });
+    apexInstances.cat.render();
+
+    // ---------- Chart: Status per Kategori (status ASLI, tidak dinormalisasi) ----------
+    // Tiap kategori dibuatkan card + chart sendiri karena vocabulary status-nya
+    // beda-beda (mis. Vaskular: Perencanaan/Persiapan/Berjalan/Selesai/Dibatalkan/
+    // On Hold, Paper: Published/Submitted/Penulisan, Grant/Feasibility: Waiting/Rejected).
+    var statusRow = document.getElementById('status-per-kategori-row');
+    statusRow.innerHTML = RT.CATEGORIES.map(function(cat) {
+      return (
+        '<div class="col-lg-4 col-md-6">' +
+          '<div class="card h-100">' +
+            '<div class="card-header"><h6 class="mb-0">' + RT.escapeHtml(RT.CATEGORY_LABELS[cat]) + '</h6></div>' +
+            '<div class="card-body"><div id="statusChart-' + cat + '"></div></div>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+
+    RT.CATEGORIES.forEach(function(cat) {
+      var itemsInCat = all.filter(function(item){ return item._cat === cat; });
+      var statusCount = {};
+      itemsInCat.forEach(function(item) {
+        var s = item.status || 'Tidak diketahui';
+        statusCount[s] = (statusCount[s] || 0) + 1;
+      });
+      var labels = Object.keys(statusCount);
+      var data = labels.map(function(l){ return statusCount[l]; });
+      var colors = labels.map(function(l, i){ return colorForStatus(l, i); });
+
+      var key = 'status_' + cat;
+      apexInstances[key] = new ApexCharts(document.getElementById('statusChart-' + cat), {
+        chart: { type: 'donut', height: 260, fontFamily: 'Public Sans, sans-serif' },
+        series: data, labels: labels,
+        colors: colors,
+        legend: { position: 'bottom', fontSize: '12px' },
+        noData: { text: 'Belum ada data' }
+      });
+      apexInstances[key].render();
+    });
+
+    // ---------- Chart: Studi per PI (top 10, terpisah dari PJ) ----------
+    var piCount = {};
+    all.forEach(function(item){
+      var pi = getPIOnly(item);
+      if (!pi) return; // lewati item yang tidak punya field PI (mis. semua di kategori Paper)
+      piCount[pi] = (piCount[pi] || 0) + 1;
+    });
+    var piSorted = topN(piCount, 10);
+
+    apexInstances.pi = new ApexCharts(document.getElementById('piChart'), {
+      chart: { type: 'bar', height: Math.max(300, 36 * piSorted.length + 80), fontFamily: 'Public Sans, sans-serif' },
+      plotOptions: { bar: { horizontal: true, borderRadius: 4 } },
+      series: [{ name: 'Jumlah Studi', data: piSorted.map(function(x){ return x[1]; }) }],
+      xaxis: { categories: piSorted.map(function(x){ return x[0]; }) },
+      colors: ['#696cff'],
+      dataLabels: { enabled: true }
+    });
+    apexInstances.pi.render();
+
+    // ---------- Chart: Studi per PJ (top 10, terpisah dari PI) ----------
+    var pjCount = {};
+    all.forEach(function(item){
+      var pj = getPJOnly(item);
+      if (!pj) return; // lewati item yang tidak punya field PJ (mis. Grant Log & Feasibility)
+      pjCount[pj] = (pjCount[pj] || 0) + 1;
+    });
+    var pjSorted = topN(pjCount, 10);
+
+    apexInstances.pj = new ApexCharts(document.getElementById('pjChart'), {
+      chart: { type: 'bar', height: Math.max(300, 36 * pjSorted.length + 80), fontFamily: 'Public Sans, sans-serif' },
+      plotOptions: { bar: { horizontal: true, borderRadius: 4 } },
+      series: [{ name: 'Jumlah Studi', data: pjSorted.map(function(x){ return x[1]; }) }],
+      xaxis: { categories: pjSorted.map(function(x){ return x[0]; }) },
+      colors: ['#03c3ec'],
+      dataLabels: { enabled: true }
+    });
+    apexInstances.pj.render();
+
+    // ---------- Chart: Studi per Sponsor (top 10) ----------
+    var spCount = {};
+    all.forEach(function(item){
+      var sp = RT.getSponsor(item) || 'Tidak diketahui';
+      spCount[sp] = (spCount[sp] || 0) + 1;
+    });
+    var spSorted = topN(spCount, 10);
+
+    apexInstances.sponsor = new ApexCharts(document.getElementById('sponsorChart'), {
+      chart: { type: 'bar', height: Math.max(300, 36 * spSorted.length + 80), fontFamily: 'Public Sans, sans-serif' },
+      plotOptions: { bar: { horizontal: true, borderRadius: 4 } },
+      series: [{ name: 'Jumlah Studi', data: spSorted.map(function(x){ return x[1]; }) }],
+      xaxis: { categories: spSorted.map(function(x){ return x[0]; }) },
+      colors: ['#ffab00'],
+      dataLabels: { enabled: true }
+    });
+    apexInstances.sponsor.render();
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    // seedIfEmpty (dari tracker-shared.js) sudah terdaftar lebih dulu,
+    // sehingga saat renderOverview jalan, data seed sudah tersedia.
+    setTimeout(renderOverview, 50);
+  });
+  </script>
+</body>
+</html>

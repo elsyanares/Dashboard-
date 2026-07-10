@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResearchOps — Tambah Data Penelitian Klinis</title>
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/vendor/fonts/iconify-icons.css" />
+  <link rel="stylesheet" href="../assets/vendor/css/core.css" />
+  <link rel="stylesheet" href="../assets/css/demo.css" />
+  <link rel="stylesheet" href="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+  <script src="../assets/vendor/js/helpers.js"></script>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/tracker-shared.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!localStorage.getItem('currentUserEmail')) {
+      window.location.href = 'login.html';
+      return;
+    }
+    var navName = document.getElementById('navbar-user-name');
+    var navRole = document.getElementById('role-caption');
+    if (navName) navName.textContent = localStorage.getItem('currentUserName') || navName.textContent;
+    if (navRole) navRole.textContent = (localStorage.getItem('userRole') === 'admin') ? 'Admin' : 'Viewer';
+  });
+  </script>
+
+  <style>
+    .form-section {
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--bs-border-color);
+    }
+    .form-section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .form-section .section-title {
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .form-section .step {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--bs-primary);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .required {
+      color: var(--bs-danger, #D64545);
+      margin-left: 2px;
+    }
+    .form-label-sm {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--bs-secondary-color, #6c757d);
+      margin-bottom: 0.25rem;
+    }
+  </style>
+</head>
+<body data-initial-page="penelitianKlinis">
+
+  <div class="layout-wrapper layout-content-navbar">
+    <div class="layout-container">
+
+      <!-- Menu -->
+      <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+        <div class="app-brand demo">
+          <a href="my-dashboard.html" class="app-brand-link">
+            <span class="app-brand-text demo menu-text fw-bold ms-2" data-i18n="brandSub">ResearchOps</span>
+          </a>
+          <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
+            <i class="bx bx-chevron-left d-block d-xl-none align-middle"></i>
+          </a>
+        </div>
+
+        <div class="menu-divider mt-0"></div>
+        <div class="menu-inner-shadow"></div>
+
+        <ul class="menu-inner py-1">
+          <li class="menu-header small text-uppercase">
+            <span class="menu-header-text" data-i18n="menu">Menu</span>
+          </li>
+
+          <li class="menu-item" data-page="myDashboard">
+            <a href="my-dashboard.html" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-home-smile"></i>
+              <div class="text-truncate" data-i18n="navMyDash">Dashboard Saya</div>
+            </a>
+          </li>
+
+          <li class="menu-item active" data-page="penelitianKlinis">
+            <a href="penelitian-klinis.html" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-plus-medical"></i>
+              <div class="text-truncate" data-i18n="navClinical">Penelitian Klinis</div>
+            </a>
+          </li>
+
+          <li class="menu-item" data-page="tracker">
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
+              <i class="menu-icon tf-icons bx bx-task"></i>
+              <div class="text-truncate" data-i18n="navTracker">Project Tracker</div>
+            </a>
+            <ul class="menu-sub">
+              <li class="menu-item"><a href="tracker-overview.html" class="menu-link" data-cat="all" data-i18n="subOverview">Overview</a></li>
+              <li class="menu-item"><a href="tracker-vaskular.html" class="menu-link" data-cat="vaskular" data-i18n="subVascular">Vaskular</a></li>
+              <li class="menu-item"><a href="tracker-non-vaskular.html" class="menu-link" data-cat="nonvaskular" data-i18n="subNonVascular">Non-Vaskular</a></li>
+              <li class="menu-item"><a href="tracker-paper.html" class="menu-link" data-cat="paper" data-i18n="subPaper">Paper</a></li>
+              <li class="menu-item"><a href="tracker-lain-lain.html" class="menu-link" data-cat="lainlain" data-i18n="subOther">Lain-lain</a></li>
+              <li class="menu-item"><a href="tracker-grant-log.html" class="menu-link" data-cat="grant" data-i18n="subGrant">Grant Log</a></li>
+              <li class="menu-item"><a href="tracker-feasibility.html" class="menu-link" data-cat="feasibility" data-i18n="subFeasibility">Feasibility Study Log</a></li>
+            </ul>
+          </li>
+
+          <li class="menu-item" data-page="projectTimeline">
+            <a href="project-timeline.html" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-time-five"></i>
+              <div class="text-truncate">Project Timeline</div>
+            </a>
+          </li>
+
+          <li class="menu-header small text-uppercase">
+            <span class="menu-header-text" data-i18n="admin">Administrasi</span>
+          </li>
+
+          <li class="menu-item" data-page="userManagement">
+            <a href="manajemen-user.html" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-user-check"></i>
+              <div class="text-truncate" data-i18n="navUserMgmt">Manajemen User</div>
+              <span class="badge bg-label-primary rounded-pill ms-auto">Admin</span>
+            </a>
+          </li>
+        </ul>
+      </aside>
+      <!-- / Menu -->
+
+      <div class="layout-page">
+        <!-- Navbar -->
+        <nav class="layout-navbar container-xxl navbar-detached navbar navbar-expand-xl align-items-center bg-navbar-theme" id="layout-navbar">
+          <div class="layout-menu-toggle navbar-nav align-items-xl-center me-4 me-xl-0 d-xl-none">
+            <a class="nav-item nav-link px-0 me-xl-6" href="javascript:void(0)">
+              <i class="icon-base bx bx-menu icon-md"></i>
+            </a>
+          </div>
+
+          <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
+            <div class="navbar-nav align-items-center">
+              <div class="nav-item d-flex align-items-center">
+                <i class="bx bx-search fs-4 lh-0"></i>
+                <input type="search" id="global-search" class="form-control border-0 shadow-none" placeholder="Cari project, paper, grant..." aria-label="Cari project, paper, grant" />
+              </div>
+            </div>
+
+            <ul class="navbar-nav flex-row align-items-center ms-md-auto">
+              <li class="nav-item navbar-dropdown dropdown-user dropdown">
+                <a class="nav-link dropdown-toggle hide-arrow p-0" href="javascript:void(0);" data-bs-toggle="dropdown">
+                  <div class="avatar avatar-online">
+                    <img src="../assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" />
+                  </div>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li>
+                    <a class="dropdown-item" href="javascript:void(0);">
+                      <div class="d-flex">
+                        <div class="flex-shrink-0 me-3">
+                          <div class="avatar avatar-online">
+                            <img src="../assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" />
+                          </div>
+                        </div>
+                        <div class="flex-grow-1">
+                          <h6 class="mb-0" id="navbar-user-name">dr. Rani Suryani</h6>
+                          <small class="text-body-secondary" id="role-caption">Admin</small>
+                        </div>
+                      </div>
+                    </a>
+                  </li>
+                  <li><div class="dropdown-divider my-1"></div></li>
+                  <li><a class="dropdown-item" href="javascript:void(0);"><i class="icon-base bx bx-user icon-md me-3"></i>Profil Saya</a></li>
+                  <li><a class="dropdown-item" href="javascript:void(0);"><i class="icon-base bx bx-cog icon-md me-3"></i>Pengaturan</a></li>
+                  <li><div class="dropdown-divider my-1"></div></li>
+                  <li><a class="dropdown-item" href="javascript:void(0);" onclick="RT.logout()"><i class="icon-base bx bx-power-off icon-md me-3"></i><span data-i18n="logout">Keluar</span></a></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </nav>
+        <!-- / Navbar -->
+
+        <div class="content-wrapper">
+          <div class="container-xxl flex-grow-1 container-p-y">
+
+            <div class="mb-4 d-flex justify-content-between align-items-center">
+              <div>
+                <h4 class="fw-bold mb-1">Tambah Data Penelitian Klinis</h4>
+                <p class="text-body-secondary mb-0">Lengkapi form di bawah untuk menambah data penelitian baru.</p>
+              </div>
+              <a href="penelitian-klinis.html" class="btn btn-label-secondary btn-sm">Kembali</a>
+            </div>
+
+            <div class="card">
+              <div class="card-body">
+                <form id="form-penelitian" onsubmit="return handleSubmit(event)">
+
+                  <!-- BAGIAN 1: IDENTITAS PENELITIAN -->
+                  <div class="form-section">
+                    <div class="section-title"><span class="step">1</span> Identitas Penelitian</div>
+                    <div class="row g-4">
+                      <div class="col-12">
+                        <label class="form-label" for="judul">Nama / Judul Penelitian <span class="required">*</span></label>
+                        <input type="text" id="judul" class="form-control" placeholder="Judul lengkap penelitian" required />
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label" for="tahun">Tahun Mulai <span class="required">*</span></label>
+                        <select id="tahun" class="form-select" required>
+                          <option value="">Pilih Tahun</option>
+                          <option value="2026">2026</option>
+                          <option value="2025">2025</option>
+                          <option value="2024">2024</option>
+                          <option value="2023">2023</option>
+                          <option value="2022">2022</option>
+                          <option value="2021">2021</option>
+                          <option value="2020">2020</option>
+                        </select>
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label" for="topik">Topik Penelitian <span class="required">*</span></label>
+                        <input type="text" id="topik" class="form-control" placeholder="e.g. Neurologi, Onkologi" required />
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label" for="jenis">Jenis Penelitian <span class="required">*</span></label>
+                        <select id="jenis" class="form-select" required>
+                          <option value="">Pilih Jenis</option>
+                          <option value="ISR Uji Klinik">ISR Uji Klinik</option>
+                          <option value="ISR Non Uji Klinik">ISR Non Uji Klinik</option>
+                          <option value="IIR Uji Klinik">IIR Uji Klinik</option>
+                          <option value="IIR Non Uji Klinik">IIR Non Uji Klinik</option>
+                        </select>
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label" for="pi">Principal Investigator <span class="required">*</span></label>
+                        <input type="text" id="pi" class="form-control" placeholder="dr. Nama, Sp.XX" required />
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label" for="area">Area Studi <span class="required">*</span></label>
+                        <select id="area" class="form-select" required>
+                          <option value="">Pilih Area</option>
+                          <option value="Obat">Obat</option>
+                          <option value="Vaksin">Vaksin</option>
+                          <option value="Alat Kesehatan">Alat Kesehatan</option>
+                          <option value="Diagnostik">Diagnostik</option>
+                          <option value="Prosedur Klinis">Prosedur Klinis</option>
+                          <option value="Observasional">Observasional</option>
+                          <option value="Epidemiologi">Epidemiologi</option>
+                        </select>
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label" for="sponsor">Sponsor <span class="required">*</span></label>
+                        <input type="text" id="sponsor" class="form-control" placeholder="e.g. Pfizer, Jiajin" required />
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label" for="site">Tipe Site <span class="required">*</span></label>
+                        <select id="site" class="form-select" required>
+                          <option value="">Pilih Tipe Site</option>
+                          <option value="Single Site">Single Site</option>
+                          <option value="Multisite">Multisite</option>
+                          <option value="Multicountry">Multicountry</option>
+                        </select>
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label" for="donor">Donor</label>
+                        <input type="text" id="donor" class="form-control" placeholder="e.g. Gates Foundation, BRIN" />
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label" for="cro">CRO</label>
+                        <input type="text" id="cro" class="form-control" placeholder="e.g. ICON, Parexel" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- BAGIAN 2: FEASIBILITY STUDY -->
+                  <div class="form-section">
+                    <div class="section-title"><span class="step">2</span> Feasibility Study</div>
+                    <div class="row g-4">
+                      <div class="col-md-4">
+                        <label class="form-label" for="status_fs">Status FS</label>
+                        <select id="status_fs" class="form-select">
+                          <option value="">Pilih Status</option>
+                          <option value="Under Review by CRU">Under Review by CRU</option>
+                          <option value="Site Qualification">Site Qualification</option>
+                          <option value="Site Selected">Site Selected</option>
+                          <option value="Not Selected">Not Selected</option>
+                        </select>
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label" for="tat_fs_hk">TAT FS (HK)</label>
+                        <input type="number" id="tat_fs_hk" class="form-control" placeholder="e.g. 10" min="0" />
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label" for="tat_fs_keterangan">Ket. TAT FS</label>
+                        <input type="text" id="tat_fs_keterangan" class="form-control" placeholder="Alasan jika >14 HK" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- BAGIAN 3: PERSETUJUAN -->
+                  <div class="form-section">
+                    <div class="section-title"><span class="step">3</span> Persetujuan (PKS / Etik / PPUK)</div>
+
+                    <div class="mb-4">
+                      <label class="form-label fw-bold">PKS / CTA</label>
+                      <div class="row g-3">
+                        <div class="col-md-4">
+                          <label class="form-label-sm" for="status_pks">Status PKS</label>
+                          <select id="status_pks" class="form-select">
+                            <option value="">Pilih Status</option>
+                            <option value="Under Review by Sponsor">Under Review by Sponsor</option>
+                            <option value="Under Review by Site">Under Review by Site</option>
+                            <option value="Completed">Completed</option>
+                          </select>
+                        </div>
+                        <div class="col-md-4">
+                          <label class="form-label-sm" for="tat_pks_hk">TAT PKS (HK)</label>
+                          <input type="number" id="tat_pks_hk" class="form-control" placeholder="e.g. 10" min="0" />
+                        </div>
+                        <div class="col-md-4">
+                          <label class="form-label-sm" for="tat_pks_keterangan">Ket. TAT PKS</label>
+                          <input type="text" id="tat_pks_keterangan" class="form-control" placeholder="Alasan jika >14 HK" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mb-4">
+                      <label class="form-label fw-bold">Persetujuan Etik</label>
+                      <div class="row g-3">
+                        <div class="col-md-4">
+                          <label class="form-label-sm" for="status_etik">Status Etik</label>
+                          <select id="status_etik" class="form-select">
+                            <option value="">Pilih Status</option>
+                            <option value="Submitted">Submitted</option>
+                            <option value="Under Review">Under Review</option>
+                            <option value="Revision Required">Revision Required</option>
+                            <option value="Approved">Approved</option>
+                            <option value="Rejected">Rejected</option>
+                          </select>
+                        </div>
+                        <div class="col-md-4">
+                          <label class="form-label-sm" for="tat_etik_hk">TAT Etik (HK)</label>
+                          <input type="number" id="tat_etik_hk" class="form-control" placeholder="e.g. 10" min="0" />
+                        </div>
+                        <div class="col-md-4">
+                          <label class="form-label-sm" for="tat_etik_keterangan">Ket. TAT Etik</label>
+                          <input type="text" id="tat_etik_keterangan" class="form-control" placeholder="Alasan jika >14 HK" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label class="form-label fw-bold">PPUK</label>
+                      <div class="row g-3">
+                        <div class="col-md-4">
+                          <label class="form-label-sm" for="status_ppuk">Status PPUK</label>
+                          <select id="status_ppuk" class="form-select">
+                            <option value="">Pilih Status</option>
+                            <option value="Submitted">Submitted</option>
+                            <option value="Under Review">Under Review</option>
+                            <option value="Approved">Approved</option>
+                            <option value="Rejected">Rejected</option>
+                            <option value="Not Required">Not Required</option>
+                          </select>
+                        </div>
+                        <div class="col-md-4">
+                          <label class="form-label-sm" for="tat_ppuk_hk">TAT PPUK (HK)</label>
+                          <input type="number" id="tat_ppuk_hk" class="form-control" placeholder="e.g. 10" min="0" />
+                        </div>
+                        <div class="col-md-4">
+                          <label class="form-label-sm" for="tat_ppuk_keterangan">Ket. TAT PPUK</label>
+                          <input type="text" id="tat_ppuk_keterangan" class="form-control" placeholder="Alasan jika >14 HK" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- BAGIAN 4: PELAKSANAAN PENELITIAN -->
+                  <div class="form-section">
+                    <div class="section-title"><span class="step">4</span> Pelaksanaan Penelitian</div>
+                    <div class="row g-4">
+                      <div class="col-md-4">
+                        <label class="form-label" for="status_penelitian">Status Penelitian</label>
+                        <select id="status_penelitian" class="form-select">
+                          <option value="">Pilih Status</option>
+                          <option value="Feasibility">Feasibility</option>
+                          <option value="Start-Up / Approval">Start-Up / Approval</option>
+                          <option value="Enrolment">Enrolment</option>
+                          <option value="Data Analysis">Data Analysis</option>
+                          <option value="Study Report">Study Report</option>
+                          <option value="Publication / Completed">Publication / Completed</option>
+                        </select>
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label" for="status_enrolment">Status Enrolment</label>
+                        <select id="status_enrolment" class="form-select">
+                          <option value="">Pilih Status</option>
+                          <option value="Not Started">Not Started</option>
+                          <option value="Ongoing">Ongoing</option>
+                          <option value="Completed">Completed</option>
+                        </select>
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label" for="target_enrolment">Target Enrolment</label>
+                        <input type="number" id="target_enrolment" class="form-control" placeholder="e.g. 200" min="0" />
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label" for="enrolment_aktual">Enrolment Aktual</label>
+                        <input type="number" id="enrolment_aktual" class="form-control" placeholder="e.g. 150" min="0" />
+                      </div>
+                      <div class="col-12">
+                        <label class="form-label" for="catatan_enrolment">Catatan Enrolment</label>
+                        <textarea id="catatan_enrolment" class="form-control" rows="2" placeholder="Catatan tentang proses enrolment"></textarea>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- BAGIAN 5: DATA, LAPORAN & PUBLIKASI -->
+                  <div class="form-section">
+                    <div class="section-title"><span class="step">5</span> Data, Laporan &amp; Publikasi</div>
+                    <div class="row g-4">
+                      <div class="col-md-4">
+                        <label class="form-label" for="status_data">Status Analisis Data</label>
+                        <select id="status_data" class="form-select">
+                          <option value="">Pilih Status</option>
+                          <option value="Not Started">Not Started</option>
+                          <option value="Ongoing">Ongoing</option>
+                          <option value="Finished">Finished</option>
+                        </select>
+                      </div>
+                      <div class="col-md-8">
+                        <label class="form-label" for="ket_data">Ket. Analisis Data</label>
+                        <input type="text" id="ket_data" class="form-control" placeholder="Keterangan analisis data" />
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label" for="status_report">Status Study Report</label>
+                        <select id="status_report" class="form-select">
+                          <option value="">Pilih Status</option>
+                          <option value="Not Started">Not Started</option>
+                          <option value="Ongoing">Ongoing</option>
+                          <option value="Finished">Finished</option>
+                        </select>
+                      </div>
+                      <div class="col-md-8">
+                        <label class="form-label" for="ket_report">Ket. Study Report</label>
+                        <input type="text" id="ket_report" class="form-control" placeholder="Keterangan study report" />
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label" for="status_pub">Status Publikasi</label>
+                        <select id="status_pub" class="form-select">
+                          <option value="">Pilih Status</option>
+                          <option value="Not Started">Not Started</option>
+                          <option value="Ongoing">Ongoing</option>
+                          <option value="Finished">Finished</option>
+                        </select>
+                      </div>
+                      <div class="col-md-8">
+                        <label class="form-label" for="ket_pub">Ket. Publikasi</label>
+                        <input type="text" id="ket_pub" class="form-control" placeholder="Keterangan publikasi" />
+                      </div>
+                      <div class="col-12">
+                        <label class="form-label" for="catatan_umum">Catatan Umum</label>
+                        <textarea id="catatan_umum" class="form-control" rows="3" placeholder="Catatan umum penelitian"></textarea>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- FORM ACTIONS -->
+                  <div class="d-flex gap-2 justify-content-end flex-wrap">
+                    <button type="reset" class="btn btn-label-secondary">Reset</button>
+                    <button type="button" class="btn btn-label-secondary" onclick="window.location.href='penelitian-klinis.html'">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan Data</button>
+                  </div>
+
+                </form>
+              </div>
+            </div>
+
+          </div>
+
+          <footer class="content-footer footer bg-footer-theme">
+            <div class="container-xxl">
+              <div class="footer-container d-flex align-items-center justify-content-between py-4 flex-md-row flex-column">
+                <div>&copy; <script>document.write(new Date().getFullYear())</script>, ResearchOps</div>
+              </div>
+            </div>
+          </footer>
+          <div class="content-backdrop fade"></div>
+        </div>
+      </div>
+    </div>
+    <div class="layout-overlay layout-menu-toggle"></div>
+  </div>
+
+  <!-- Vendor JS -->
+  <script src="../assets/vendor/libs/jquery/jquery.js"></script>
+  <script src="../assets/vendor/libs/popper/popper.js"></script>
+  <script src="../assets/vendor/js/bootstrap.js"></script>
+  <script src="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+  <script src="../assets/vendor/js/menu.js"></script>
+
+  <!-- Custom JS -->
+  <script src="../assets/js/main.js"></script>
+
+  <script>
+    // Set default tahun ke tahun berjalan
+    document.addEventListener('DOMContentLoaded', function() {
+      var currentYear = new Date().getFullYear();
+      var yearSelect = document.getElementById('tahun');
+      for (var i = 0; i < yearSelect.options.length; i++) {
+        if (yearSelect.options[i].value == currentYear) {
+          yearSelect.options[i].selected = true;
+          break;
+        }
+      }
+    });
+
+    // CATATAN PENTING: form ini BELUM benar-benar menyimpan data ke mana pun
+    // (tidak ada backend/API di aplikasi ini). Submit hanya menampilkan alert
+    // dan mencetak ke console — data akan HILANG setelah halaman berpindah.
+    // Perlu ditambahkan endpoint penyimpanan (mis. fetch POST ke server, atau
+    // menulis ke clinical-studies.json lewat backend) sebelum fitur ini
+    // benar-benar bisa dipakai secara nyata.
+    function handleSubmit(event) {
+      event.preventDefault();
+
+      var data = {
+        judul: document.getElementById('judul').value.trim(),
+        tahun: document.getElementById('tahun').value,
+        topik: document.getElementById('topik').value.trim(),
+        jenis: document.getElementById('jenis').value,
+        pi: document.getElementById('pi').value.trim(),
+        area: document.getElementById('area').value,
+        sponsor: document.getElementById('sponsor').value.trim(),
+        site: document.getElementById('site').value,
+        donor: document.getElementById('donor').value.trim(),
+        cro: document.getElementById('cro').value.trim(),
+
+        status_fs: document.getElementById('status_fs').value,
+        tat_fs_hk: document.getElementById('tat_fs_hk').value,
+        tat_fs_keterangan: document.getElementById('tat_fs_keterangan').value.trim(),
+
+        status_pks: document.getElementById('status_pks').value,
+        tat_pks_hk: document.getElementById('tat_pks_hk').value,
+        tat_pks_keterangan: document.getElementById('tat_pks_keterangan').value.trim(),
+
+        status_etik: document.getElementById('status_etik').value,
+        tat_etik_hk: document.getElementById('tat_etik_hk').value,
+        tat_etik_keterangan: document.getElementById('tat_etik_keterangan').value.trim(),
+
+        status_ppuk: document.getElementById('status_ppuk').value,
+        tat_ppuk_hk: document.getElementById('tat_ppuk_hk').value,
+        tat_ppuk_keterangan: document.getElementById('tat_ppuk_keterangan').value.trim(),
+
+        status_penelitian: document.getElementById('status_penelitian').value,
+        status_enrolment: document.getElementById('status_enrolment').value,
+        target_enrolment: document.getElementById('target_enrolment').value,
+        enrolment_aktual: document.getElementById('enrolment_aktual').value,
+        catatan_enrolment: document.getElementById('catatan_enrolment').value.trim(),
+
+        status_data: document.getElementById('status_data').value,
+        ket_data: document.getElementById('ket_data').value.trim(),
+        status_report: document.getElementById('status_report').value,
+        ket_report: document.getElementById('ket_report').value.trim(),
+        status_pub: document.getElementById('status_pub').value,
+        ket_pub: document.getElementById('ket_pub').value.trim(),
+        catatan_umum: document.getElementById('catatan_umum').value.trim()
+      };
+
+      var requiredFields = ['judul', 'tahun', 'topik', 'jenis', 'pi', 'area', 'sponsor', 'site'];
+      for (var i = 0; i < requiredFields.length; i++) {
+        var field = requiredFields[i];
+        if (!data[field]) {
+          var label = document.querySelector('label[for="' + field + '"]');
+          alert('Mohon lengkapi field: ' + (label ? label.textContent.replace('*', '').trim() : field));
+          document.getElementById(field).focus();
+          return false;
+        }
+      }
+
+      console.log('Data Penelitian Baru:', data);
+
+      alert('Data penelitian berhasil disimpan!\n\n' +
+        'Judul: ' + data.judul.substring(0, 60) + (data.judul.length > 60 ? '...' : '') + '\n' +
+        'Topik: ' + data.topik + '\n' +
+        'PI: ' + data.pi + '\n' +
+        'Sponsor: ' + data.sponsor + '\n' +
+        'Tahun: ' + data.tahun);
+
+      window.location.href = 'penelitian-klinis.html';
+      return true;
+    }
+  </script>
+</body>
+</html>

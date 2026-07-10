@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResearchOps — Project Timeline</title>
+
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/vendor/fonts/iconify-icons.css" />
+  <link rel="stylesheet" href="../assets/vendor/css/core.css" />
+  <link rel="stylesheet" href="../assets/css/demo.css" />
+  <link rel="stylesheet" href="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+  <script src="../assets/vendor/js/helpers.js"></script>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/tracker-shared.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!localStorage.getItem('currentUserEmail')) {
+      window.location.href = 'login.html';
+      return;
+    }
+    var navName = document.getElementById('navbar-user-name');
+    var navRole = document.getElementById('role-caption');
+    if (navName) navName.textContent = localStorage.getItem('currentUserName') || navName.textContent;
+    if (navRole) navRole.textContent = (localStorage.getItem('userRole') === 'admin') ? 'Admin' : 'Viewer';
+  });
+  </script>
+
+  <style>
+    .timeline-table { border-collapse: separate; border-spacing: 0; min-width: 1400px; }
+    .timeline-table th, .timeline-table td { border: 1px solid #eceef1; vertical-align: middle; }
+    .timeline-table thead th { text-align: center; padding: .6rem .5rem; white-space: nowrap; }
+    .timeline-table .col-sticky { position: sticky; left: 0; background: #fff; z-index: 2; }
+    .timeline-table thead .col-sticky { z-index: 3; }
+    .timeline-table tbody tr:nth-child(even) .col-sticky { background: #f8f8fa; }
+    .timeline-month-cell { min-width: 90px; height: 56px; padding: 0 !important; }
+    .timeline-phase-bar {
+      height: calc(100% - 8px); display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px;
+      margin: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    
+    /* ===== PERBAIKAN DROPDOWN ===== */
+    .dropdown-toggle::after {
+      display: none; /* Sembunyikan arrow bawaan Bootstrap */
+    }
+
+    .dropdown-item {
+      cursor: pointer;
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    .dropdown-item:hover {
+      background-color: #f1f3f5;
+    }
+
+    .dropdown-item.text-danger:hover {
+      background-color: #ffe5e5;
+    }
+
+    .btn-icon-dropdown {
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+      background: transparent;
+      color: #566a7f;
+      padding: 0;
+    }
+
+    .btn-icon-dropdown:hover {
+      background-color: rgba(0, 0, 0, 0.05);
+      border-color: #d0d5dc;
+    }
+
+    .btn-icon-dropdown i {
+      font-size: 1.3rem;
+    }
+
+    .dropdown-menu {
+      min-width: 150px;
+      padding: 0.3rem 0;
+      border-radius: 0.5rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    }
+
+    .dropdown-divider {
+      margin: 0.2rem 0;
+    }
+
+    /* ===== NOTIFICATION ===== */
+    #notification-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9999;
+    }
+    #notification-container .alert {
+      min-width: 280px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      margin-bottom: 10px;
+      border-radius: 0.5rem;
+    }
+
+    /* ===== PROJECT NAME WITH ACTION ===== */
+    .project-name-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-right: 0.25rem;
+    }
+
+    .project-name-wrapper .project-title {
+      font-weight: 600;
+      color: #696cff;
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .timeline-table { min-width: 1000px; }
+      .btn-icon-dropdown { width: 28px; height: 28px; }
+      .btn-icon-dropdown i { font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body data-initial-page="projectTimeline">
+
+  <div class="layout-wrapper layout-content-navbar">
+    <div class="layout-container">
+
+      <!-- Menu -->
+      <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+        <div class="app-brand demo">
+          <a href="my-dashboard.html" class="app-brand-link">
+            <span class="app-brand-text demo menu-text fw-bold ms-2" data-i18n="brandSub">ResearchOps</span>
+          </a>
+          <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
+            <i class="bx bx-chevron-left d-block d-xl-none align-middle"></i>
+          </a>
+        </div>
+
+        <div class="menu-divider mt-0"></div>
+        <div class="menu-inner-shadow"></div>
+
+        <ul class="menu-inner py-1">
+          <li class="menu-header small text-uppercase">
+            <span class="menu-header-text" data-i18n="menu">Menu</span>
+          </li>
+
+          <li class="menu-item" data-page="myDashboard">
+            <a href="my-dashboard.html" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-home-smile"></i>
+              <div class="text-truncate" data-i18n="navMyDash">Dashboard Saya</div>
+            </a>
+          </li>
+
+          <li class="menu-item" data-page="penelitianKlinis">
+            <a href="penelitian-klinis.html" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-plus-medical"></i>
+              <div class="text-truncate" data-i18n="navClinical">Penelitian Klinis</div>
+            </a>
+          </li>
+
+          <li class="menu-item" data-page="tracker">
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
+              <i class="menu-icon tf-icons bx bx-task"></i>
+              <div class="text-truncate" data-i18n="navTracker">Project Tracker</div>
+            </a>
+            <ul class="menu-sub">
+              <li class="menu-item"><a href="tracker-overview.html" class="menu-link" data-cat="all" data-i18n="subOverview">Overview</a></li>
+              <li class="menu-item"><a href="tracker-vaskular.html" class="menu-link" data-cat="vaskular" data-i18n="subVascular">Vaskular</a></li>
+              <li class="menu-item"><a href="tracker-non-vaskular.html" class="menu-link" data-cat="non-vaskular" data-i18n="subNonVascular">Non-Vaskular</a></li>
+              <li class="menu-item"><a href="tracker-paper.html" class="menu-link" data-cat="paper" data-i18n="subPaper">Paper</a></li>
+              <li class="menu-item"><a href="tracker-lain-lain.html" class="menu-link" data-cat="lain-lain" data-i18n="subOther">Lain-lain</a></li>
+              <li class="menu-item"><a href="tracker-grant-log.html" class="menu-link" data-cat="grant" data-i18n="subGrant">Grant Log</a></li>
+              <li class="menu-item"><a href="tracker-feasibility.html" class="menu-link" data-cat="feasibility" data-i18n="subFeasibility">Feasibility Study Log</a></li>
+            </ul>
+          </li>
+
+          <li class="menu-item active" data-page="projectTimeline">
+            <a href="project-timeline.html" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-time-five"></i>
+              <div class="text-truncate">Project Timeline</div>
+            </a>
+          </li>
+
+          <li class="menu-header small text-uppercase">
+            <span class="menu-header-text" data-i18n="admin">Administrasi</span>
+          </li>
+
+          <li class="menu-item" data-page="userManagement">
+            <a href="manajemen-user.html" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-user-check"></i>
+              <div class="text-truncate" data-i18n="navUserMgmt">Manajemen User</div>
+              <span class="badge bg-label-primary rounded-pill ms-auto">Admin</span>
+            </a>
+          </li>
+        </ul>
+      </aside>
+      <!-- / Menu -->
+
+      <div class="layout-page">
+        <!-- Navbar -->
+        <nav class="layout-navbar container-xxl navbar-detached navbar navbar-expand-xl align-items-center bg-navbar-theme" id="layout-navbar">
+          <div class="layout-menu-toggle navbar-nav align-items-xl-center me-4 me-xl-0 d-xl-none">
+            <a class="nav-item nav-link px-0 me-xl-6" href="javascript:void(0)">
+              <i class="icon-base bx bx-menu icon-md"></i>
+            </a>
+          </div>
+
+          <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
+            <div class="navbar-nav align-items-center">
+              <div class="nav-item d-flex align-items-center">
+                <i class="bx bx-search fs-4 lh-0"></i>
+                <input type="search" id="global-search" class="form-control border-0 shadow-none" placeholder="Cari project, paper, grant..." aria-label="Cari project, paper, grant" />
+              </div>
+            </div>
+
+            <ul class="navbar-nav flex-row align-items-center ms-md-auto">
+              <li class="nav-item me-3 d-flex align-items-center">
+                <span class="text-body-secondary small me-2 d-none d-md-inline">Demo peran:</span>
+                <div class="btn-group btn-group-sm" role="group" aria-label="Demo peran">
+                  <button type="button" id="btn-viewer" class="btn btn-outline-primary" onclick="setRole('viewer')">Viewer</button>
+                  <button type="button" id="btn-admin" class="btn btn-outline-primary active" onclick="setRole('admin')">Admin</button>
+                </div>
+              </li>
+              <li class="nav-item me-3">
+                <div class="btn-group btn-group-sm" role="group" aria-label="Bahasa">
+                  <button type="button" id="btn-id" class="btn btn-outline-secondary active" onclick="setLang('id')">ID</button>
+                  <button type="button" id="btn-en" class="btn btn-outline-secondary" onclick="setLang('en')">EN</button>
+                </div>
+              </li>
+
+              <li class="nav-item navbar-dropdown dropdown-user dropdown">
+                <a class="nav-link dropdown-toggle hide-arrow p-0" href="javascript:void(0);" data-bs-toggle="dropdown">
+                  <div class="avatar avatar-online">
+                    <img src="../assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" />
+                  </div>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li>
+                    <a class="dropdown-item" href="javascript:void(0);">
+                      <div class="d-flex">
+                        <div class="flex-shrink-0 me-3">
+                          <div class="avatar avatar-online">
+                            <img src="../assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" />
+                          </div>
+                        </div>
+                        <div class="flex-grow-1">
+                          <h6 class="mb-0" id="navbar-user-name">dr. Rani Suryani</h6>
+                          <small class="text-body-secondary" id="role-caption">Admin</small>
+                        </div>
+                      </div>
+                    </a>
+                  </li>
+                  <li><div class="dropdown-divider my-1"></div></li>
+                  <li><a class="dropdown-item" href="javascript:void(0);"><i class="icon-base bx bx-user icon-md me-3"></i>Profil Saya</a></li>
+                  <li><a class="dropdown-item" href="javascript:void(0);"><i class="icon-base bx bx-cog icon-md me-3"></i>Pengaturan</a></li>
+                  <li><div class="dropdown-divider my-1"></div></li>
+                  <li><a class="dropdown-item" href="javascript:void(0);" onclick="RT.logout()"><i class="icon-base bx bx-power-off icon-md me-3"></i>Keluar</a></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </nav>
+        <!-- / Navbar -->
+
+        <div class="content-wrapper">
+          <div class="container-xxl flex-grow-1 container-p-y">
+
+            <div class="mb-4 d-flex justify-content-between align-items-start flex-wrap gap-2">
+              <div>
+                <h4 class="fw-bold mb-1">Project Timeline</h4>
+                <p class="text-body-secondary mb-0">Gambaran fase & jadwal seluruh project sepanjang tahun.</p>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="openProjectModal()">
+                <i class="bx bx-plus"></i> Tambah Project
+              </button>
+            </div>
+
+            <div class="card">
+              <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Timeline Semua Project</h5>
+                <div class="d-flex align-items-center gap-1">
+                  <button type="button" class="btn btn-sm btn-icon" onclick="changeYear(-1)"><i class="bx bx-chevron-left"></i></button>
+                  <span class="fw-semibold" id="year-label">2026</span>
+                  <button type="button" class="btn btn-sm btn-icon" onclick="changeYear(1)"><i class="bx bx-chevron-right"></i></button>
+                </div>
+              </div>
+              <div class="table-responsive" style="overflow-x:auto;">
+                <table class="table timeline-table mb-0">
+                  <thead>
+                    <tr>
+                      <th class="col-sticky" style="min-width:180px;">Project</th>
+                      <th class="col-sticky" style="left:180px; min-width:110px;">PIC</th>
+                      <th class="col-sticky" style="left:290px; min-width:110px;">Team</th>
+                      <th class="col-sticky" style="left:400px; min-width:120px;">Priority</th>
+                      <th class="col-sticky" style="left:520px; min-width:170px;">Current Activity</th>
+                      <th id="month-headers" colspan="12"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="timeline-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+
+          <footer class="content-footer footer bg-footer-theme">
+            <div class="container-xxl">
+              <div class="footer-container d-flex align-items-center justify-content-between py-4 flex-md-row flex-column">
+                <div>&copy; <script>document.write(new Date().getFullYear())</script>, ResearchOps</div>
+              </div>
+            </div>
+          </footer>
+          <div class="content-backdrop fade"></div>
+        </div>
+      </div>
+    </div>
+    <div class="layout-overlay layout-menu-toggle"></div>
+  </div>
+
+  <!-- ===== MODAL: TAMBAH / EDIT PROJECT ===== -->
+  <div class="modal fade" id="projectModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="projectModalTitle">Tambah Project</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="form-project" onsubmit="return saveProject(event)">
+            <input type="hidden" id="p-id" />
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label" for="p-project">Nama Project <span class="text-danger">*</span></label>
+                <input type="text" id="p-project" class="form-control" required />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="p-pic">PIC <span class="text-danger">*</span></label>
+                <input type="text" id="p-pic" class="form-control" required />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="p-team">Team</label>
+                <input type="text" id="p-team" class="form-control" />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="p-priority">Priority</label>
+                <select id="p-priority" class="form-select"></select>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="p-activity">Current Activity</label>
+                <select id="p-activity" class="form-select"></select>
+              </div>
+            </div>
+          </form>
+
+          <hr class="my-4" />
+
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h6 class="mb-0">Fase Timeline</h6>
+            <button type="button" class="btn btn-sm btn-outline-primary" onclick="addPhaseRow()"><i class="bx bx-plus"></i> Tambah Fase</button>
+          </div>
+          <div id="phase-list"></div>
+          <small class="text-body-secondary">Fase tidak boleh tumpang tindih bulan dengan fase lain di project yang sama.</small>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">Batal</button>
+          <button type="submit" form="form-project" class="btn btn-primary">Simpan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vendor JS -->
+  <script src="../assets/vendor/libs/jquery/jquery.js"></script>
+  <script src="../assets/vendor/libs/popper/popper.js"></script>
+  <script src="../assets/vendor/js/bootstrap.js"></script>
+  <script src="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+  <script src="../assets/vendor/js/menu.js"></script>
+
+  <!-- Custom JS -->
+  <script src="../assets/js/main.js"></script>
+
+  <script>
+  // =====================================================================
+  // PROJECT TIMELINE — data terpisah dari 6 tracker, disimpan di
+  // localStorage (key: rt_timeline_projects). Fase digambar sebagai
+  // Gantt bar per bulan (colspan), tidak mendukung tumpang tindih.
+  // =====================================================================
+  var LS_TIMELINE = 'rt_timeline_projects';
+  var currentYear = 2026;
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  var PRIORITY_OPTIONS = {
+    'Top': 'danger', 'Tinggi': 'warning', 'Sedang': 'info', 'Rendah': 'secondary'
+  };
+  var ACTIVITY_OPTIONS = {
+    'Planning': 'warning', 'Protocol Submission': 'primary', 'Ethics Review': 'info',
+    'Pre-Trial Preparation': 'dark', 'Recruitment': 'secondary', 'Enrolment': 'primary',
+    'Data Analysis': 'success', 'Study Report': 'secondary', 'Completed': 'success', 'On Hold': 'danger'
+  };
+
+  function getTimelineData() {
+    try { var raw = localStorage.getItem(LS_TIMELINE); return raw ? JSON.parse(raw) : []; } catch (e) { return []; }
+  }
+  function setTimelineData(arr) {
+    try { localStorage.setItem(LS_TIMELINE, JSON.stringify(arr)); } catch (e) {}
+  }
+  function nextTimelineId(arr) {
+    return arr.length ? Math.max.apply(null, arr.map(function (x) { return x.id; })) + 1 : 1;
+  }
+  function nextPhaseId(phases) {
+    return phases.length ? Math.max.apply(null, phases.map(function (x) { return x.id; })) + 1 : 1;
+  }
+
+  function seedTimelineIfEmpty() {
+    if (localStorage.getItem(LS_TIMELINE)) return;
+    setTimelineData([
+      {
+        id: 1, project: 'Validasi LF-MRI', pic: 'Bagas', team: 'Cita', priority: 'Top', activity: 'Pre-Trial Preparation',
+        phases: [
+          { id: 1, label: 'Protocol Submission', start: '2026-02', end: '2026-02' },
+          { id: 2, label: 'Ethics Review', start: '2026-03', end: '2026-03' },
+          { id: 3, label: 'Pre-Trial Preparation', start: '2026-04', end: '2026-06' }
+        ]
+      },
+      {
+        id: 2, project: 'FINGERS Indonesian Trial', pic: 'Muthia', team: 'Cita', priority: 'Top', activity: 'Planning',
+        phases: [
+          { id: 1, label: 'Planning', start: '2026-04', end: '2026-06' }
+        ]
+      },
+      {
+        id: 3, project: 'TENACITY Trial', pic: 'Nadira', team: 'Muthia', priority: 'Top', activity: 'Pre-Trial Preparation',
+        phases: [
+          { id: 1, label: 'Pre-Trial Preparation', start: '2026-05', end: '2026-06' }
+        ]
+      }
+    ]);
+  }
+
+  function fillSelect(selectEl, optionsMap, selectedValue) {
+    selectEl.innerHTML = Object.keys(optionsMap).map(function (k) {
+      return '<option value="' + k + '"' + (k === selectedValue ? ' selected' : '') + '>' + k + '</option>';
+    }).join('');
+  }
+
+  function changeYear(delta) {
+    currentYear += delta;
+    document.getElementById('year-label').textContent = currentYear;
+    renderTimeline();
+  }
+
+  function renderMonthHeaders() {
+    document.getElementById('month-headers').outerHTML =
+      MONTHS.map(function (m) { return '<th style="min-width:90px;">' + m + '</th>'; }).join('');
+  }
+
+  // ===== FUNGSI SHOW NOTIFICATION =====
+  function showNotification(message, type) {
+    var container = document.getElementById('notification-container');
+    if (!container) {
+      container = document.createElement('div');
+      container.id = 'notification-container';
+      document.body.appendChild(container);
+    }
+    
+    var notification = document.createElement('div');
+    notification.className = 'alert alert-' + (type === 'success' ? 'success' : 'danger') + ' alert-dismissible fade show';
+    notification.innerHTML = message + 
+      '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>';
+    
+    container.appendChild(notification);
+    
+    setTimeout(function() {
+      if (notification.parentNode) {
+        notification.classList.remove('show');
+        setTimeout(function() {
+          if (notification.parentNode) notification.remove();
+        }, 300);
+      }
+    }, 3000);
+  }
+
+  // ===== FUNGSI DELETE PROJECT =====
+  function deleteProjectRow(id) {
+    var data = getTimelineData();
+    var project = data.find(function(x) { return x.id === id; });
+    var projectName = project ? project.project : 'Project';
+    
+    if (confirm('Apakah Anda yakin ingin menghapus "' + projectName + '" dari timeline?')) {
+      setTimelineData(data.filter(function(x) { return x.id !== id; }));
+      renderTimeline();
+      showNotification('Project "' + projectName + '" berhasil dihapus', 'success');
+    }
+  }
+
+  // ===== RENDER TIMELINE DENGAN DROPDOWN =====
+  function renderTimeline() {
+    var data = getTimelineData();
+    var tbody = document.getElementById('timeline-body');
+
+    tbody.innerHTML = data.map(function (item) {
+      var pColor = PRIORITY_OPTIONS[item.priority] || 'secondary';
+      var aColor = ACTIVITY_OPTIONS[item.activity] || 'secondary';
+
+      // Bangun 12 sel bulan
+      var cells = '';
+      var month = 1;
+      while (month <= 12) {
+        var ym = currentYear + '-' + String(month).padStart(2, '0');
+        var phase = item.phases.find(function (ph) { return ph.start <= ym && ph.end >= ym; });
+
+        if (phase) {
+          var startMonthNum = parseInt(phase.start.slice(5, 7), 10);
+          var startYearNum = parseInt(phase.start.slice(0, 4), 10);
+          var endMonthNum = parseInt(phase.end.slice(5, 7), 10);
+          var endYearNum = parseInt(phase.end.slice(0, 4), 10);
+          var spanStart = (startYearNum < currentYear) ? 1 : startMonthNum;
+          var spanEnd = (endYearNum > currentYear) ? 12 : endMonthNum;
+          var span = spanEnd - Math.max(spanStart, month) + 1;
+          var color = ACTIVITY_OPTIONS[phase.label] || 'primary';
+          cells += '<td class="timeline-month-cell" colspan="' + span + '">' +
+            '<div class="timeline-phase-bar bg-label-' + color + '" title="' + RT.escapeHtml(phase.label) + '">' + RT.escapeHtml(phase.label) + '</div>' +
+          '</td>';
+          month += span;
+        } else {
+          cells += '<td class="timeline-month-cell"></td>';
+          month++;
+        }
+      }
+
+      return '<tr>' +
+        '<td class="col-sticky" style="min-width:180px;">' +
+          '<div class="project-name-wrapper">' +
+            '<span class="project-title">' + RT.escapeHtml(item.project) + '</span>' +
+            // ===== DROPDOWN TIGA TITIK =====
+            '<div class="dropdown">' +
+              '<button class="btn-icon-dropdown dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" title="Aksi">' +
+                '<i class="bx bx-dots-vertical-rounded"></i>' +
+              '</button>' +
+              '<ul class="dropdown-menu dropdown-menu-end">' +
+                '<li>' +
+                  '<a class="dropdown-item" href="javascript:void(0);" onclick="openProjectModal(' + item.id + ')">' +
+                    '<i class="bx bx-edit-alt me-2"></i>Edit' +
+                  '</a>' +
+                '</li>' +
+                '<li><hr class="dropdown-divider"></li>' +
+                '<li>' +
+                  '<a class="dropdown-item text-danger" href="javascript:void(0);" onclick="deleteProjectRow(' + item.id + ')">' +
+                    '<i class="bx bx-trash me-2"></i>Hapus' +
+                  '</a>' +
+                '</li>' +
+              '</ul>' +
+            '</div>' +
+          '</div>' +
+        '</td>' +
+        '<td class="col-sticky" style="left:180px; min-width:110px;">' + pillBadge(item.pic, 'secondary') + '</td>' +
+        '<td class="col-sticky" style="left:290px; min-width:110px;">' + pillBadge(item.team, 'secondary') + '</td>' +
+        '<td class="col-sticky" style="left:400px; min-width:120px;">' + pillBadge(item.priority, pColor) + '</td>' +
+        '<td class="col-sticky" style="left:520px; min-width:170px;">' + pillBadge(item.activity, aColor) + '</td>' +
+        cells +
+      '</tr>';
+    }).join('') || '<tr><td colspan="17" class="text-center text-body-secondary py-4">Belum ada project.</td></tr>';
+
+    // ===== INISIALISASI DROPDOWN =====
+    setTimeout(function() {
+      if (typeof bootstrap !== 'undefined' && bootstrap.Dropdown) {
+        document.querySelectorAll('.dropdown-toggle').forEach(function(element) {
+          try {
+            if (element._dropdown) {
+              element._dropdown.dispose();
+            }
+            new bootstrap.Dropdown(element);
+          } catch(e) {}
+        });
+      }
+    }, 100);
+  }
+
+  // ===== TUTUP DROPDOWN SAAT KLIK DI LUAR =====
+  document.addEventListener('click', function(event) {
+    document.querySelectorAll('.dropdown-menu').forEach(function(dropdown) {
+      var toggle = dropdown.closest('.dropdown').querySelector('.dropdown-toggle');
+      if (toggle && toggle.getAttribute('aria-expanded') === 'true') {
+        if (!dropdown.contains(event.target) && !toggle.contains(event.target)) {
+          var bsDropdown = bootstrap.Dropdown.getInstance(toggle);
+          if (bsDropdown) bsDropdown.hide();
+        }
+      }
+    });
+  });
+
+  function pillBadge(text, cls) {
+    if (!text) return '<span class="text-body-secondary">—</span>';
+    return '<span class="badge rounded-pill bg-label-' + cls + '">' + RT.escapeHtml(text) + '</span>';
+  }
+
+  // ---------- Modal Project + Fase ----------
+  var editingPhases = [];
+
+  function openProjectModal(id) {
+    document.getElementById('form-project').reset();
+    document.getElementById('p-id').value = '';
+    fillSelect(document.getElementById('p-priority'), PRIORITY_OPTIONS, 'Sedang');
+    fillSelect(document.getElementById('p-activity'), ACTIVITY_OPTIONS, 'Planning');
+    editingPhases = [];
+
+    if (id) {
+      var item = getTimelineData().find(function (x) { return x.id === id; });
+      if (item) {
+        document.getElementById('projectModalTitle').textContent = 'Edit Project';
+        document.getElementById('p-id').value = item.id;
+        document.getElementById('p-project').value = item.project;
+        document.getElementById('p-pic').value = item.pic;
+        document.getElementById('p-team').value = item.team;
+        fillSelect(document.getElementById('p-priority'), PRIORITY_OPTIONS, item.priority);
+        fillSelect(document.getElementById('p-activity'), ACTIVITY_OPTIONS, item.activity);
+        editingPhases = JSON.parse(JSON.stringify(item.phases || []));
+      }
+    } else {
+      document.getElementById('projectModalTitle').textContent = 'Tambah Project';
+    }
+    renderPhaseList();
+    bootstrap.Modal.getOrCreateInstance(document.getElementById('projectModal')).show();
+  }
+
+  function renderPhaseList() {
+    var wrap = document.getElementById('phase-list');
+    wrap.innerHTML = editingPhases.map(function (ph, idx) {
+      var options = Object.keys(ACTIVITY_OPTIONS).map(function (k) {
+        return '<option value="' + k + '"' + (k === ph.label ? ' selected' : '') + '>' + k + '</option>';
+      }).join('');
+      return '<div class="row g-2 align-items-center mb-2">' +
+        '<div class="col-md-4"><select class="form-select form-select-sm" onchange="updatePhaseField(' + idx + ',\'label\',this.value)">' + options + '</select></div>' +
+        '<div class="col-md-3"><input type="month" class="form-control form-control-sm" value="' + ph.start + '" onchange="updatePhaseField(' + idx + ',\'start\',this.value)" /></div>' +
+        '<div class="col-md-3"><input type="month" class="form-control form-control-sm" value="' + ph.end + '" onchange="updatePhaseField(' + idx + ',\'end\',this.value)" /></div>' +
+        '<div class="col-md-2"><button type="button" class="btn btn-sm btn-outline-danger w-100" onclick="removePhaseRow(' + idx + ')"><i class="bx bx-trash"></i></button></div>' +
+      '</div>';
+    }).join('') || '<div class="text-body-secondary small mb-2">Belum ada fase.</div>';
+  }
+
+  function addPhaseRow() {
+    var thisMonth = new Date().toISOString().slice(0, 7);
+    editingPhases.push({ id: nextPhaseId(editingPhases), label: 'Planning', start: thisMonth, end: thisMonth });
+    renderPhaseList();
+  }
+  function updatePhaseField(idx, field, value) { editingPhases[idx][field] = value; }
+  function removePhaseRow(idx) { editingPhases.splice(idx, 1); renderPhaseList(); }
+
+  function saveProject(event) {
+    event.preventDefault();
+    var id = document.getElementById('p-id').value;
+    var payload = {
+      project: document.getElementById('p-project').value.trim(),
+      pic: document.getElementById('p-pic').value.trim(),
+      team: document.getElementById('p-team').value.trim(),
+      priority: document.getElementById('p-priority').value,
+      activity: document.getElementById('p-activity').value,
+      phases: editingPhases
+    };
+
+    var data = getTimelineData();
+    if (id) {
+      var item = data.find(function (x) { return x.id === Number(id); });
+      if (item) Object.assign(item, payload);
+    } else {
+      payload.id = nextTimelineId(data);
+      data.push(payload);
+    }
+    setTimelineData(data);
+
+    bootstrap.Modal.getInstance(document.getElementById('projectModal')).hide();
+    renderTimeline();
+    return false;
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    seedTimelineIfEmpty();
+    renderMonthHeaders();
+    setTimeout(renderTimeline, 50);
+  });
+  </script>
+</body>
+</html>

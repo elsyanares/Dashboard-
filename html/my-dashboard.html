@@ -1,0 +1,578 @@
+<!doctype html>
+<html
+  lang="id"
+  class="layout-menu-fixed layout-compact"
+  data-assets-path="../assets/"
+  data-template="vertical-menu-template-free">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+  <title>ResearchOps — Dashboard Saya</title>
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../assets/vendor/fonts/iconify-icons.css" />
+
+  <!-- Core CSS -->
+  <link rel="stylesheet" href="../assets/vendor/css/core.css" />
+  <link rel="stylesheet" href="../assets/css/demo.css" />
+  <link rel="stylesheet" href="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+  <link rel="stylesheet" href="../assets/vendor/libs/apex-charts/apex-charts.css" />
+
+  <script src="../assets/vendor/js/helpers.js"></script>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/tracker-shared.js"></script>
+  <script>
+  // Guard: kalau belum login, lempar ke halaman login.
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!localStorage.getItem('currentUserEmail')) {
+      window.location.href = 'login.html';
+      return;
+    }
+    var navName = document.getElementById('navbar-user-name');
+    var navRole = document.getElementById('role-caption');
+    if (navName) navName.textContent = localStorage.getItem('currentUserName') || navName.textContent;
+    if (navRole) navRole.textContent = (localStorage.getItem('userRole') === 'admin') ? 'Admin' : 'Viewer';
+  });
+  </script>
+</head>
+<body data-initial-page="myDashboard" data-initial-cat="all">
+
+  <div class="layout-wrapper layout-content-navbar">
+    <div class="layout-container">
+
+      <!-- Menu -->
+      <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+        <div class="app-brand demo">
+          <a href="my-dashboard.html" class="app-brand-link">
+            <span class="app-brand-text demo menu-text fw-bold ms-2" data-i18n="brandSub">ResearchOps</span>
+          </a>
+          <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
+            <i class="bx bx-chevron-left d-block d-xl-none align-middle"></i>
+          </a>
+        </div>
+
+        <div class="menu-divider mt-0"></div>
+        <div class="menu-inner-shadow"></div>
+
+        <ul class="menu-inner py-1">
+          <li class="menu-header small text-uppercase">
+            <span class="menu-header-text" data-i18n="menu">Menu</span>
+          </li>
+
+          <li class="menu-item active" data-page="myDashboard">
+            <a href="my-dashboard.html" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-home-smile"></i>
+              <div class="text-truncate" data-i18n="navMyDash">Dashboard Saya</div>
+            </a>
+          </li>
+
+          <li class="menu-item" data-page="penelitianKlinis">
+            <a href="penelitian-klinis.html" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-plus-medical"></i>
+              <div class="text-truncate" data-i18n="navClinical">Penelitian Klinis</div>
+            </a>
+          </li>
+
+          <li class="menu-item" data-page="tracker">
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
+              <i class="menu-icon tf-icons bx bx-task"></i>
+              <div class="text-truncate" data-i18n="navTracker">Project Tracker</div>
+            </a>
+            <ul class="menu-sub">
+              <li class="menu-item"><a href="tracker-overview.html" class="menu-link" data-cat="all" data-i18n="subOverview">Overview</a></li>
+              <li class="menu-item"><a href="tracker-vaskular.html" class="menu-link" data-cat="vaskular" data-i18n="subVascular">Vaskular</a></li>
+              <li class="menu-item"><a href="tracker-non-vaskular.html" class="menu-link" data-cat="nonvaskular" data-i18n="subNonVascular">Non-Vaskular</a></li>
+              <li class="menu-item"><a href="tracker-paper.html" class="menu-link" data-cat="paper" data-i18n="subPaper">Paper</a></li>
+              <li class="menu-item"><a href="tracker-lain-lain.html" class="menu-link" data-cat="lainlain" data-i18n="subOther">Lain-lain</a></li>
+              <li class="menu-item"><a href="tracker-grant-log.html" class="menu-link" data-cat="grant" data-i18n="subGrant">Grant Log</a></li>
+              <li class="menu-item"><a href="tracker-feasibility.html" class="menu-link" data-cat="feasibility" data-i18n="subFeasibility">Feasibility Study Log</a></li>
+            </ul>
+          </li>
+
+          <li class="menu-item" data-page="projectTimeline">
+            <a href="project-timeline.html" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-time-five"></i>
+              <div class="text-truncate">Project Timeline</div>
+            </a>
+          </li>
+
+          <li class="menu-header small text-uppercase">
+            <span class="menu-header-text" data-i18n="admin">Administrasi</span>
+          </li>
+
+          <li class="menu-item" data-page="userManagement">
+            <a href="manajemen-user.html" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-user-check"></i>
+              <div class="text-truncate" data-i18n="navUserMgmt">Manajemen User</div>
+              <span class="badge bg-label-primary rounded-pill ms-auto">Admin</span>
+            </a>
+          </li>
+        </ul>
+      </aside>
+      <!-- / Menu -->
+
+      <div class="layout-page">
+        <!-- Navbar -->
+        <nav class="layout-navbar container-xxl navbar-detached navbar navbar-expand-xl align-items-center bg-navbar-theme" id="layout-navbar">
+          <div class="layout-menu-toggle navbar-nav align-items-xl-center me-4 me-xl-0 d-xl-none">
+            <a class="nav-item nav-link px-0 me-xl-6" href="javascript:void(0)">
+              <i class="icon-base bx bx-menu icon-md"></i>
+            </a>
+          </div>
+
+          <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
+            <div class="navbar-nav align-items-center">
+              <div class="nav-item d-flex align-items-center">
+                <i class="bx bx-search fs-4 lh-0"></i>
+                <input type="search" id="global-search" class="form-control border-0 shadow-none" data-i18n-placeholder="searchPlaceholder" placeholder="Cari project, paper, grant..." aria-label="Cari project, paper, grant" />
+              </div>
+            </div>
+
+            <ul class="navbar-nav flex-row align-items-center ms-md-auto">
+              <!-- Demo role toggle -->
+              <li class="nav-item me-3 d-flex align-items-center">
+                <span class="text-body-secondary small me-2 d-none d-md-inline" data-i18n="demoRole">Demo peran:</span>
+                <div class="btn-group btn-group-sm" role="group" aria-label="Demo peran">
+                  <button type="button" id="btn-viewer" class="btn btn-outline-primary" onclick="setRole('viewer')">Viewer</button>
+                  <button type="button" id="btn-admin" class="btn btn-outline-primary active" onclick="setRole('admin')">Admin</button>
+                </div>
+              </li>
+              <!-- Lang toggle -->
+              <li class="nav-item me-3">
+                <div class="btn-group btn-group-sm" role="group" aria-label="Bahasa">
+                  <button type="button" id="btn-id" class="btn btn-outline-secondary active" onclick="setLang('id')">ID</button>
+                  <button type="button" id="btn-en" class="btn btn-outline-secondary" onclick="setLang('en')">EN</button>
+                </div>
+              </li>
+
+              <li class="nav-item navbar-dropdown dropdown-user dropdown">
+                <a class="nav-link dropdown-toggle hide-arrow p-0" href="javascript:void(0);" data-bs-toggle="dropdown">
+                  <div class="avatar avatar-online">
+                    <img src="../assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" />
+                  </div>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li>
+                    <a class="dropdown-item" href="javascript:void(0);">
+                      <div class="d-flex">
+                        <div class="flex-shrink-0 me-3">
+                          <div class="avatar avatar-online">
+                            <img src="../assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" />
+                          </div>
+                        </div>
+                        <div class="flex-grow-1">
+                          <h6 class="mb-0" id="navbar-user-name">dr. Rani Suryani</h6>
+                          <small class="text-body-secondary" id="role-caption">Admin</small>
+                        </div>
+                      </div>
+                    </a>
+                  </li>
+                  <li><div class="dropdown-divider my-1"></div></li>
+                  <li><a class="dropdown-item" href="javascript:void(0);"><i class="icon-base bx bx-user icon-md me-3"></i><span data-i18n="myProfile">Profil Saya</span></a></li>
+                  <li><a class="dropdown-item" href="javascript:void(0);"><i class="icon-base bx bx-cog icon-md me-3"></i><span data-i18n="settings">Pengaturan</span></a></li>
+                  <li><div class="dropdown-divider my-1"></div></li>
+                  <li><a class="dropdown-item" href="javascript:void(0);" onclick="RT.logout()"><i class="icon-base bx bx-power-off icon-md me-3"></i><span data-i18n="logout">Keluar</span></a></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </nav>
+        <!-- / Navbar -->
+
+        <div class="content-wrapper">
+          <div class="container-xxl flex-grow-1 container-p-y">
+
+            <div class="mb-4">
+              <h4 class="fw-bold mb-1" id="greeting-title">Selamat pagi, dr. Rani 👋</h4>
+              <p class="text-body-secondary mb-0" id="view-caption">Menampilkan project yang kamu kelola.</p>
+            </div>
+
+            <div id="dashboard-body">
+
+              <!-- ===== KARTU: Total Proyek (menonjol) ===== -->
+              <div class="row g-4 mb-4">
+                <div class="col-12">
+                  <div class="card">
+                    <div class="card-body d-flex align-items-center">
+                      <div class="avatar avatar-lg flex-shrink-0 me-4">
+                        <span class="avatar-initial rounded bg-label-primary"><i class="bx bx-folder-open bx-md"></i></span>
+                      </div>
+                      <div>
+                        <span class="text-body-secondary" data-i18n="kpiTotal">Total Proyek</span>
+                        <h3 class="mb-0" id="kpi-total">0</h3>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ===== KARTU: jumlah per status ===== -->
+              <div class="row g-4 mb-4">
+                <div class="col-6 col-lg-3">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <div class="d-flex align-items-center mb-2">
+                        <div class="avatar flex-shrink-0 me-3">
+                          <span class="avatar-initial rounded bg-label-info"><i class="bx bx-loader-circle"></i></span>
+                        </div>
+                        <span class="text-body-secondary" data-i18n="kpiOngoingCard">Berjalan</span>
+                      </div>
+                      <h4 class="mb-0" id="kpi-st-ongoing">0</h4>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <div class="d-flex align-items-center mb-2">
+                        <div class="avatar flex-shrink-0 me-3">
+                          <span class="avatar-initial rounded bg-label-warning"><i class="bx bx-time-five"></i></span>
+                        </div>
+                        <span class="text-body-secondary" data-i18n="kpiReviewCard">Review</span>
+                      </div>
+                      <h4 class="mb-0" id="kpi-st-review">0</h4>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <div class="d-flex align-items-center mb-2">
+                        <div class="avatar flex-shrink-0 me-3">
+                          <span class="avatar-initial rounded bg-label-success"><i class="bx bx-check-circle"></i></span>
+                        </div>
+                        <span class="text-body-secondary" data-i18n="kpiDoneCard">Selesai</span>
+                      </div>
+                      <h4 class="mb-0" id="kpi-st-done">0</h4>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <div class="d-flex align-items-center mb-2">
+                        <div class="avatar flex-shrink-0 me-3">
+                          <span class="avatar-initial rounded bg-label-danger"><i class="bx bx-error"></i></span>
+                        </div>
+                        <span class="text-body-secondary" data-i18n="kpiLateCard">Terlambat</span>
+                      </div>
+                      <h4 class="mb-0" id="kpi-st-late">0</h4>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ===== CHART: Kategori + Status ===== -->
+              <div class="row g-4 mb-4">
+                <div class="col-lg-6" id="chart-col">
+                  <div class="card h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                      <h5 class="mb-0" data-i18n="catTitle">Project per Kategori</h5>
+                      <span class="text-body-secondary" id="cat-total-label">Total 28 project</span>
+                    </div>
+                    <div class="card-body">
+                      <div id="catChart"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-6" id="status-col">
+                  <div class="card h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                      <h5 class="mb-0" data-i18n="statusTitle">Status Project</h5>
+                    </div>
+                    <div class="card-body">
+                      <div id="statusChart"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ===== CHART: Trend per Tahun ===== -->
+              <div class="row g-4 mb-4">
+                <div class="col-12" id="trend-col">
+                  <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                      <h5 class="mb-0" data-i18n="trendTitle">Trend Project per Tahun</h5>
+                    </div>
+                    <div class="card-body">
+                      <div id="trendChart"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ===== TABEL: Project Tracker (dengan pagination) ===== -->
+              <div class="card">
+                <div class="card-header"><h5 class="mb-0" id="list-title">Project Tracker — Saya</h5></div>
+                <div class="table-responsive">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th data-i18n="thProjectName">Nama Project</th>
+                        <th data-i18n="thCategory">Kategori</th>
+                        <th data-i18n="thPic">PIC</th>
+                        <th data-i18n="thLastUpdate">Update Terakhir</th>
+                        <th data-i18n="thStatus">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="project-body"></tbody>
+                  </table>
+                </div>
+                <div class="card-body d-flex justify-content-between align-items-center pt-0">
+                  <span class="text-body-secondary" id="table-page-info">Halaman 1 dari 1</span>
+                  <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-prev-page" onclick="prevTrackerPage()">
+                      <i class="bx bx-chevron-left"></i> <span data-i18n="prevPage">Sebelumnya</span>
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-next-page" onclick="nextTrackerPage()">
+                      <span data-i18n="nextPage">Berikutnya</span> <i class="bx bx-chevron-right"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="locked-msg" class="alert alert-warning d-flex align-items-center mb-4" style="display:none;">
+              <i class="bx bx-lock-alt me-2"></i>
+              <span data-i18n="lockedMsg">Halaman ini hanya bisa diakses oleh Admin. Beralih ke mode Admin di kanan atas untuk melihatnya.</span>
+            </div>
+
+            <div id="usermgmt-body" style="display:none;">
+              <div class="card mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                  <h5 class="mb-0" data-i18n="pendingTitle">Permintaan Akun Baru</h5>
+                  <span class="text-body-secondary" id="pending-count">2 menunggu</span>
+                </div>
+                <div class="table-responsive">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th data-i18n="colName">Nama</th>
+                        <th data-i18n="colEmail">Email</th>
+                        <th data-i18n="colRequested">Tanggal Daftar</th>
+                        <th data-i18n="colAction">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="pending-body"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                  <h5 class="mb-0" data-i18n="existingUsersTitle">Daftar User</h5>
+                  <span class="text-body-secondary" id="user-count">3 user</span>
+                </div>
+                <div class="table-responsive">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th data-i18n="colName">Nama</th>
+                        <th data-i18n="colEmail">Email</th>
+                        <th data-i18n="colRole">Role</th>
+                        <th data-i18n="colStatus">Status</th>
+                        <th data-i18n="colAction">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="user-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <footer class="content-footer footer bg-footer-theme">
+            <div class="container-xxl">
+              <div class="footer-container d-flex align-items-center justify-content-between py-4 flex-md-row flex-column">
+                <div>&copy; <script>document.write(new Date().getFullYear())</script>, ResearchOps</div>
+              </div>
+            </div>
+          </footer>
+          <div class="content-backdrop fade"></div>
+        </div>
+      </div>
+    </div>
+    <div class="layout-overlay layout-menu-toggle"></div>
+  </div>
+
+  <!-- Core JS -->
+  <script src="../assets/vendor/libs/jquery/jquery.js"></script>
+  <script src="../assets/vendor/libs/popper/popper.js"></script>
+  <script src="../assets/vendor/js/bootstrap.js"></script>
+  <script src="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+  <script src="../assets/vendor/js/menu.js"></script>
+  <script src="../assets/vendor/libs/apex-charts/apexcharts.js"></script>
+
+  <!-- Custom JS -->
+  <script src="../assets/js/main.js"></script>
+
+  <script>
+  // =====================================================================
+  // DASHBOARD SAYA — menyambungkan KPI, chart, dan tabel ke data asli
+  // dari 6 tracker (RT.getAllData, tracker-shared.js / localStorage).
+  //
+  // ASUMSI (karena aplikasi belum punya login/otentikasi sungguhan):
+  // - "Project yang kamu kelola" = seluruh item di 6 tracker yang PJ-nya
+  //   sama dengan user demo saat ini (dr. Rani Suryani). Ganti CURRENT_USER
+  //   di bawah kalau nanti nama/username login sudah tersedia.
+  // - KPI "Review"  = status mentah 'Under Revision' (Paper) atau
+  //   'Waiting' (Grant Log / Feasibility) — item yang sedang menunggu
+  //   keputusan pihak luar.
+  // - KPI "Terlambat" = item Grant Log yang tanggal deadline-nya sudah
+  //   lewat tapi statusnya masih 'Waiting'. Kategori lain tidak punya
+  //   kolom deadline sehingga tidak dihitung "terlambat".
+  // - Chart & tabel di halaman ini HANYA menampilkan subset "milik saya"
+  //   tsb, konsisten dengan caption "Menampilkan project yang kamu kelola".
+  // =====================================================================
+  var CURRENT_USER = localStorage.getItem('currentUserName') || '';
+  var REVIEW_STATUSES = ['Under Revision', 'Waiting'];
+  var PAGE_SIZE = 5;
+  var trackerPage = 1;
+  var apexInstancesDash = {};
+
+  function getPJ(item) {
+    if (item._cat === 'grant' || item._cat === 'feasibility') return item.peneliti_pj || '';
+    return item.pj || '';
+  }
+
+  function isLate(item) {
+    if (item._cat !== 'grant' || !item.deadline) return false;
+    var deadline = new Date(item.deadline + 'T00:00:00');
+    return item.status === 'Waiting' && deadline < new Date();
+  }
+
+  function myProjects() {
+    return RT.getAllData().filter(function(item){ return getPJ(item) === CURRENT_USER; });
+  }
+
+  function renderDashboard() {
+    var mine = myProjects();
+    var greetEl = document.getElementById('greeting-title');
+    if (greetEl) greetEl.textContent = 'Selamat pagi, ' + (CURRENT_USER || 'User') + ' 👋';
+
+    // ---------- KPI ----------
+    document.getElementById('kpi-total').textContent = mine.length;
+
+    var ongoing = 0, review = 0, done = 0, late = 0, other = 0;
+    mine.forEach(function(item){
+      if (isLate(item)) late++;
+      else if (REVIEW_STATUSES.indexOf(item.status) !== -1) review++;
+      else if (RT.normalizeStatus(item.status) === 'Selesai') done++;
+      else if (RT.normalizeStatus(item.status) === 'Berjalan') ongoing++;
+      else other++; // 'Dibatalkan' / 'Lainnya' — supaya total tetap konsisten
+    });
+    document.getElementById('kpi-st-ongoing').textContent = ongoing;
+    document.getElementById('kpi-st-review').textContent = review;
+    document.getElementById('kpi-st-done').textContent = done;
+    document.getElementById('kpi-st-late').textContent = late;
+
+    // ---------- Chart: per Kategori ----------
+    var catCount = {};
+    RT.CATEGORIES.forEach(function(c){ catCount[c] = 0; });
+    mine.forEach(function(item){ catCount[item._cat] = (catCount[item._cat] || 0) + 1; });
+    document.getElementById('cat-total-label').textContent = 'Total ' + mine.length + ' project';
+
+    for (var k in apexInstancesDash) { try { apexInstancesDash[k].destroy(); } catch(e){} }
+    apexInstancesDash = {};
+
+    apexInstancesDash.cat = new ApexCharts(document.getElementById('catChart'), {
+      chart: { type: 'donut', height: 260, fontFamily: 'Public Sans, sans-serif' },
+      series: RT.CATEGORIES.map(function(c){ return catCount[c]; }),
+      labels: RT.CATEGORIES.map(function(c){ return RT.CATEGORY_LABELS[c]; }),
+      colors: ['#696cff', '#03c3ec', '#71dd37', '#ffab00', '#ff3e1d', '#8592a3'],
+      legend: { position: 'bottom' }
+    });
+    apexInstancesDash.cat.render();
+
+    // ---------- Chart: Status (normalisasi) ----------
+    var statusLabels = ['Berjalan', 'Selesai', 'Dibatalkan', 'Lainnya'];
+    var statusCount = { 'Berjalan': 0, 'Selesai': 0, 'Dibatalkan': 0, 'Lainnya': 0 };
+    mine.forEach(function(item){
+      var norm = RT.normalizeStatus(item.status);
+      statusCount[norm] = (statusCount[norm] || 0) + 1;
+    });
+    var statusColors = { 'Berjalan': '#696cff', 'Selesai': '#71dd37', 'Dibatalkan': '#ff3e1d', 'Lainnya': '#8592a3' };
+
+    apexInstancesDash.status = new ApexCharts(document.getElementById('statusChart'), {
+      chart: { type: 'pie', height: 260, fontFamily: 'Public Sans, sans-serif' },
+      series: statusLabels.map(function(s){ return statusCount[s]; }),
+      labels: statusLabels,
+      colors: statusLabels.map(function(s){ return statusColors[s]; }),
+      legend: { position: 'bottom' }
+    });
+    apexInstancesDash.status.render();
+
+    // ---------- Chart: Trend per Tahun ----------
+    var yearCount = {};
+    mine.forEach(function(item){
+      var tgl = RT.getTanggal(item);
+      var year = tgl ? tgl.substring(0, 4) : 'N/A';
+      yearCount[year] = (yearCount[year] || 0) + 1;
+    });
+    var years = Object.keys(yearCount).sort();
+
+    apexInstancesDash.trend = new ApexCharts(document.getElementById('trendChart'), {
+      chart: { type: 'line', height: 260, fontFamily: 'Public Sans, sans-serif' },
+      series: [{ name: 'Jumlah', data: years.map(function(y){ return yearCount[y]; }) }],
+      xaxis: { categories: years },
+      colors: ['#696cff'], stroke: { curve: 'smooth', width: 3 }
+    });
+    apexInstancesDash.trend.render();
+
+    // ---------- Tabel: Project Tracker — Saya (dengan pagination) ----------
+    renderProjectTable(mine);
+  }
+
+  function renderProjectTable(mine) {
+    var sorted = mine.slice().sort(function(a, b){ return new Date(RT.getTanggal(b)) - new Date(RT.getTanggal(a)); });
+    var totalPages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
+    if (trackerPage > totalPages) trackerPage = totalPages;
+    if (trackerPage < 1) trackerPage = 1;
+
+    var start = (trackerPage - 1) * PAGE_SIZE;
+    var pageItems = sorted.slice(start, start + PAGE_SIZE);
+
+    var STATUS_BADGE_DASH = {
+      'Berjalan': 'bg-label-primary', 'Selesai': 'bg-label-success',
+      'Dibatalkan': 'bg-label-danger', 'Lainnya': 'bg-label-secondary'
+    };
+
+    document.getElementById('project-body').innerHTML = pageItems.map(function(item){
+      var lastUpdate = RT.lastEntry(item.updates);
+      var updateText = lastUpdate ? RT.formatTanggal(lastUpdate.tanggal) : '—';
+      var badgeClass = STATUS_BADGE_DASH[RT.normalizeStatus(item.status)] || 'bg-label-secondary';
+      return '<tr>' +
+        '<td>' + RT.escapeHtml(RT.getJudul(item)) + '</td>' +
+        '<td>' + RT.escapeHtml(RT.CATEGORY_LABELS[item._cat]) + '</td>' +
+        '<td>' + RT.escapeHtml(getPJ(item)) + '</td>' +
+        '<td>' + updateText + '</td>' +
+        '<td><span class="badge ' + badgeClass + '">' + RT.escapeHtml(item.status) + '</span></td>' +
+      '</tr>';
+    }).join('') || '<tr><td colspan="5" class="text-center text-body-secondary py-4">Belum ada project.</td></tr>';
+
+    document.getElementById('table-page-info').textContent = 'Halaman ' + trackerPage + ' dari ' + totalPages;
+    document.getElementById('btn-prev-page').disabled = trackerPage <= 1;
+    document.getElementById('btn-next-page').disabled = trackerPage >= totalPages;
+  }
+
+  function prevTrackerPage() {
+    trackerPage--;
+    renderProjectTable(myProjects());
+  }
+  function nextTrackerPage() {
+    trackerPage++;
+    renderProjectTable(myProjects());
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(renderDashboard, 50);
+  });
+  </script>
+</body>
+</html>

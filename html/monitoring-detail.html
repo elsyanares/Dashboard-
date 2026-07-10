@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html
+  lang="id"
+  class="layout-menu-fixed layout-compact"
+  data-assets-path="../assets/"
+  data-template="vertical-menu-template-free">
+
+<head>
+
+<meta charset="utf-8" />
+
+<meta
+  name="viewport"
+  content="width=device-width,
+           initial-scale=1.0,
+           user-scalable=no,
+           minimum-scale=1.0,
+           maximum-scale=1.0"/>
+
+<title>Detail Penelitian | CRU RSPON</title>
+
+<link rel="preconnect"
+      href="https://fonts.googleapis.com"/>
+
+<link rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin/>
+
+<link
+ href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap"
+ rel="stylesheet"/>
+
+<link rel="stylesheet"
+      href="../assets/vendor/fonts/iconify-icons.css"/>
+
+<link rel="stylesheet"
+      href="../assets/vendor/css/core.css"/>
+
+<link rel="stylesheet"
+      href="../assets/css/demo.css"/>
+
+<link rel="stylesheet"
+      href="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css"/>
+
+<script src="../assets/vendor/js/helpers.js"></script>
+<script src="../assets/js/config.js"></script>
+
+<style>
+
+:root{
+  --cru-primary:#696cff;
+  --cru-border:#d9dee3;
+  --cru-muted:#a1acb8;
+  --cru-dark:#566a7f;
+}
+
+.page-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:16px;
+  margin-bottom:24px;
+  padding-bottom:18px;
+  border-bottom:1px solid var(--cru-border);
+}
+
+.page-eyebrow{
+  font-size:.7rem;
+  font-weight:700;
+  text-transform:uppercase;
+  color:#696cff;
+  letter-spacing:.08em;
+}
+
+.page-title{
+  font-size:1.6rem;
+  font-weight:700;
+  color:#566a7f;
+  margin:0;
+}
+
+.page-sub{
+  color:#a1acb8;
+  margin-top:4px;
+}
+
+.detail-card{
+  background:#fff;
+  border-radius:.5rem;
+  box-shadow:0 2px 6px rgba(67,89,113,.12);
+  margin-bottom:1.5rem;
+}
+
+.detail-card-header{
+  padding:1rem 1.25rem;
+  border-bottom:1px solid #d9dee3;
+}
+
+.detail-card-title{
+  margin:0;
+  font-size:.95rem;
+  font-weight:600;
+}
+
+.detail-card-body{
+  padding:1.25rem;
+}
+
+.summary-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1rem;
+}
+
+.summary-item{
+  background:#f5f5f9;
+  border-radius:.5rem;
+  padding:1rem;
+}
+
+.summary-label{
+  font-size:.75rem;
+  color:#a1acb8;
+}
+
+.summary-value{
+  font-size:1.2rem;
+  font-weight:700;
+  color:#566a7f;
+}
+
+.tab-bar{
+  display:flex;
+  gap:4px;
+  border-bottom:1px solid #d9dee3;
+  margin-bottom:1.5rem;
+}
+
+.tab-item{
+  padding:.75rem 1.2rem;
+  border:none;
+  background:none;
+  cursor:pointer;
+  font-weight:600;
+  color:#a1acb8;
+  border-bottom:2px solid transparent;
+}
+
+.tab-item.active{
+  color:#696cff;
+  border-bottom-color:#696cff;
+}
+
+.info-table{
+  width:100%;
+}
+
+.info-table th{
+  width:260px;
+  padding:10px;
+  color:#566a7f;
+}
+
+.info-table td{
+  padding:10px;
+}
+
+.badge-phase{
+  background:#e7e7ff;
+  color:#696cff;
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:.75rem;
+  font-weight:600;
+}
+
+.btn-action{
+  display:flex;
+  gap:10px;
+}
+
+/* ── Modal Hapus ── */
+.modal-overlay{
+  display:none; position:fixed; inset:0;
+  background:rgba(67,89,113,.45); z-index:1050;
+  align-items:center; justify-content:center;
+}
+.modal-overlay.open{ display:flex; }
+.modal-box{
+  background:#fff; border-radius:.5rem;
+  padding:2rem; width:100%; max-width:420px;
+  box-shadow:0 12px 40px rgba(0,0,0,.18);
+}
+.modal-title{ font-size:1.1rem; font-weight:700; color:#566a7f; margin-bottom:.5rem; }
+.modal-sub{ font-size:.875rem; color:#a1acb8; margin-bottom:1.5rem; }
+.modal-actions{ display:flex; gap:10px; justify-content:flex-end; }
+.btn-cancel{
+  padding:8px 18px; border-radius:.375rem;
+  border:1px solid #d9dee3; background:#fff;
+  font-size:.875rem; font-weight:600; color:#566a7f;
+  cursor:pointer; font-family:inherit;
+}
+.btn-cancel:hover{ background:#f5f5f9; }
+.btn-danger-confirm{
+  padding:8px 18px; border-radius:.375rem;
+  border:none; background:#ef4444; color:#fff;
+  font-size:.875rem; font-weight:600;
+  cursor:pointer; font-family:inherit;
+}
+.btn-danger-confirm:hover{ background:#dc2626; }
+
+/* ── Flowchart ── */
+.flowchart-wrap{
+  display:flex; align-items:center;
+  gap:0; overflow-x:auto; padding:1rem 0;
+  flex-wrap:nowrap;
+}
+.flow-step{
+  display:flex; align-items:center; flex-shrink:0;
+}
+.flow-node{
+  display:flex; flex-direction:column;
+  align-items:center; gap:6px; min-width:90px;
+}
+.flow-circle{
+  width:44px; height:44px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:20px; border:2px solid;
+  transition:all .2s;
+}
+.flow-circle i { line-height:1; }
+.flow-circle.done{
+  background:rgba(34,197,94,.15);
+  border-color:#22c55e; color:#22c55e;
+}
+.flow-circle.active{
+  background:rgba(105,108,255,.15);
+  border-color:#696cff; color:#696cff;
+  box-shadow:0 0 0 4px rgba(105,108,255,.15);
+}
+.flow-circle.pending{
+  background:#f5f5f9;
+  border-color:#d9dee3; color:#a1acb8;
+}
+.flow-circle.stopped{
+  background:rgba(239,68,68,.12);
+  border-color:#ef4444; color:#ef4444;
+}
+.flow-label{
+  font-size:.6875rem; font-weight:600;
+  text-align:center; color:#566a7f;
+}
+.flow-label.active{ color:#696cff; }
+.flow-label.pending{ color:#a1acb8; }
+.flow-label.stopped{ color:#ef4444; }
+.flow-arrow{
+  width:32px; height:2px;
+  background:#d9dee3; flex-shrink:0;
+  position:relative; margin:0 2px;
+}
+.flow-arrow::after{
+  content:""; position:absolute;
+  right:-5px; top:-4px;
+  border:5px solid transparent;
+  border-left-color:#d9dee3;
+}
+.flow-arrow.done{ background:#22c55e; }
+.flow-arrow.done::after{ border-left-color:#22c55e; }
+.flow-arrow.active{ background:#696cff; }
+.flow-arrow.active::after{ border-left-color:#696cff; }
+
+</style>
+
+</head>
+
+<body>
+
+<div class="layout-wrapper layout-content-navbar">
+<div class="layout-container">
+
+    <!-- ══════════════ SIDEBAR ══════════════ -->
+
+<aside id="layout-menu"
+       class="layout-menu menu-vertical menu bg-menu-theme">
+
+  <div class="app-brand demo">
+
+    <a href="my-dashboard.html"
+       class="app-brand-link">
+
+      <span class="app-brand-text demo menu-text fw-bold ms-2">
+        CRU RSPON
+      </span>
+
+    </a>
+
+  </div>
+
+  <div class="menu-divider mt-0"></div>
+
+  <ul class="menu-inner py-1">
+
+    <li class="menu-item">
+      <a href="my-dashboard.html"
+         class="menu-link">
+
+        <i class="menu-icon tf-icons bx bx-home-smile"></i>
+
+        <div>
+          Dashboard Saya
+        </div>
+
+      </a>
+    </li>
+
+    <li class="menu-item active">
+
+      <a href="penelitian-klinis.html"
+         class="menu-link">
+
+        <i class="menu-icon tf-icons bx bx-clinic"></i>
+
+        <div>
+          Penelitian Klinis
+        </div>
+
+      </a>
+
+    </li>
+
+    <li class="menu-item">
+
+      <a href="monitoring.html"
+         class="menu-link">
+
+        <i class="menu-icon tf-icons bx bx-line-chart"></i>
+
+        <div>
+          Monitoring
+        </div>
+
+      </a>
+
+    </li>
+
+  </ul>
+
+</aside>
+
+<!-- ══════════════ PAGE ══════════════ -->
+
+<div class="layout-page">
+
+  <!-- ══════════════ CONTENT ══════════════ -->
+
+  <div class="content-wrapper">
+
+    <div class="container-xxl flex-grow-1 container-p-y">
+
+      <!-- HEADER -->
+
+      <div class="page-header">
+
+        <div>
+
+          <div class="page-eyebrow">
+            CRU RSPON · Monitoring Detail
+          </div>
+
+          <h1 class="page-title"
+              id="study-name">
+
+            Studi Stenosis Karotis Bilateral
+
+          </h1>
+
+          <p class="page-sub">
+
+            PI :
+            dr. Budi Santoso
+            · Sponsor :
+            Kemenkes RI
+            · Tahun :
+            2026
+
+          </p>
+
+        </div>
+
+        <div class="btn-action" style="align-items:center;">
+
+          <a href="penelitian-klinis.html"
+             class="btn btn-outline-primary">
+
+            Kembali
+
+          </a>
+
+          <a href="monitoring-tambah.html?id=PRJ001"
+             class="btn btn-primary">
+
+            Edit
+
+          </a>
+
+          <button
+            class="btn btn-danger"
+            onclick="deleteProject()">
+
+            Hapus
+
+          </button>
+
+          <!-- Avatar -->
+          <div class="nav-item navbar-dropdown dropdown-user dropdown">
+            <a class="nav-link dropdown-toggle hide-arrow p-0"
+               href="javascript:void(0);"
+               data-bs-toggle="dropdown">
+              <div class="avatar avatar-online">
+                <img src="../assets/img/avatars/1.png" class="w-px-40 h-auto rounded-circle"/>
+              </div>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="#"><i class="icon-base bx bx-user icon-md me-3"></i>Profil Saya</a></li>
+              <li><a class="dropdown-item" href="login.html"><i class="icon-base bx bx-power-off icon-md me-3"></i>Keluar</a></li>
+            </ul>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- RINGKASAN -->
+
+      <div class="detail-card">
+
+        <div class="detail-card-header">
+
+          <h5 class="detail-card-title">
+
+            Ringkasan Penelitian
+
+          </h5>
+
+        </div>
+
+        <div class="detail-card-body">
+
+          <div class="summary-grid">
+
+            <div class="summary-item">
+
+              <div class="summary-label">
+                Status
+              </div>
+
+              <div class="summary-value">
+                ENROLMENT
+              </div>
+
+            </div>
+
+            <div class="summary-item">
+
+              <div class="summary-label">
+                Progress
+              </div>
+
+              <div class="summary-value">
+                65%
+              </div>
+
+            </div>
+
+            <div class="summary-item">
+
+              <div class="summary-label">
+                Target
+              </div>
+
+              <div class="summary-value">
+                200
+              </div>
+
+            </div>
+
+            <div class="summary-item">
+
+              <div class="summary-label">
+                Aktual
+              </div>
+
+              <div class="summary-value">
+                130
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- TAB -->
+
+      <div class="tab-bar">
+
+        <button
+          class="tab-item active"
+          onclick="showTab('identitas',this)">
+
+          Identitas
+
+        </button>
+
+        <button
+          class="tab-item"
+          onclick="showTab('feasibility',this)">
+
+          Feasibility
+
+        </button>
+
+        <button
+          class="tab-item"
+          onclick="showTab('approval',this)">
+
+          Persetujuan
+
+        </button>
+
+        <button
+          class="tab-item"
+          onclick="showTab('pelaksanaan',this)">
+
+          Pelaksanaan
+
+        </button>
+
+<button
+          class="tab-item"
+          onclick="showTab('publikasi',this)">
+
+          Data & Publikasi
+
+        </button>
+
+        <button
+          class="tab-item"
+          onclick="showTab('flowchart',this)">
+
+          Alur Fase
+
+        </button>
+
+      </div>
+<!-- ══════════════ TAB IDENTITAS ══════════════ -->
+
+<div id="identitas-tab">
+
+  <div class="detail-card">
+
+    <div class="detail-card-header">
+      <h5 class="detail-card-title">
+        Identitas Penelitian
+      </h5>
+    </div>
+
+    <div class="detail-card-body">
+
+      <table class="info-table">
+
+        <tr>
+          <th>Nama / Judul Penelitian</th>
+          <td>
+            Studi Stenosis Karotis Bilateral
+          </td>
+        </tr>
+
+        <tr>
+          <th>Tahun Mulai</th>
+          <td>2026</td>
+        </tr>
+
+        <tr>
+          <th>Topik Penelitian</th>
+          <td>Neurologi</td>
+        </tr>
+
+        <tr>
+          <th>Jenis Penelitian</th>
+          <td>Interventional</td>
+        </tr>
+
+        <tr>
+          <th>Principal Investigator</th>
+          <td>dr. Budi Santoso</td>
+        </tr>
+
+        <tr>
+          <th>Area Studi</th>
+          <td>Neurovaskular</td>
+        </tr>
+
+        <tr>
+          <th>Sponsor</th>
+          <td>Kemenkes RI</td>
+        </tr>
+
+        <tr>
+          <th>Tipe Site</th>
+          <td>Single Center</td>
+        </tr>
+
+        <tr>
+          <th>Donor</th>
+          <td>-</td>
+        </tr>
+
+        <tr>
+          <th>CRO</th>
+          <td>ICON</td>
+        </tr>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ══════════════ TAB FEASIBILITY ══════════════ -->
+
+<div
+  id="feasibility-tab"
+  style="display:none">
+
+  <div class="detail-card">
+
+    <div class="detail-card-header">
+
+      <h5 class="detail-card-title">
+        Feasibility Study
+      </h5>
+
+    </div>
+
+    <div class="detail-card-body">
+
+      <table class="info-table">
+
+        <tr>
+
+          <th>Status FS</th>
+
+          <td>
+
+            <span class="badge bg-success">
+              Approved
+            </span>
+
+          </td>
+
+        </tr>
+
+        <tr>
+
+          <th>TAT FS</th>
+
+          <td>
+            10 Hari Kerja
+          </td>
+
+        </tr>
+
+        <tr>
+
+          <th>Keterangan</th>
+
+          <td>
+            Selesai sesuai target waktu.
+          </td>
+
+        </tr>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ══════════════ TAB PERSETUJUAN ══════════════ -->
+
+<div
+  id="approval-tab"
+  style="display:none">
+
+  <!-- PKS -->
+
+  <div class="detail-card">
+
+    <div class="detail-card-header">
+
+      <h5 class="detail-card-title">
+        PKS / CTA
+      </h5>
+
+    </div>
+
+    <div class="detail-card-body">
+
+      <table class="info-table">
+
+        <tr>
+          <th>Status PKS</th>
+          <td>
+            <span class="badge bg-success">
+              Approved
+            </span>
+          </td>
+        </tr>
+
+        <tr>
+          <th>TAT PKS</th>
+          <td>
+            12 Hari Kerja
+          </td>
+        </tr>
+
+        <tr>
+          <th>Keterangan</th>
+          <td>
+            Selesai sesuai target.
+          </td>
+        </tr>
+
+      </table>
+
+    </div>
+
+  </div>
+
+  <!-- ETIK -->
+
+  <div class="detail-card">
+
+    <div class="detail-card-header">
+
+      <h5 class="detail-card-title">
+        Persetujuan Etik
+      </h5>
+
+    </div>
+
+    <div class="detail-card-body">
+
+      <table class="info-table">
+
+        <tr>
+
+          <th>Status Etik</th>
+
+          <td>
+
+            <span class="badge bg-warning">
+
+              Review
+
+            </span>
+
+          </td>
+
+        </tr>
+
+        <tr>
+
+          <th>TAT Etik</th>
+
+          <td>
+            17 Hari Kerja
+          </td>
+
+        </tr>
+
+        <tr>
+
+          <th>Keterangan</th>
+
+          <td>
+
+            Menunggu revisi minor.
+
+          </td>
+
+        </tr>
+
+      </table>
+
+    </div>
+
+  </div>
+
+  <!-- PPUK -->
+
+  <div class="detail-card">
+
+    <div class="detail-card-header">
+
+      <h5 class="detail-card-title">
+        PPUK
+      </h5>
+
+    </div>
+
+    <div class="detail-card-body">
+
+      <table class="info-table">
+
+        <tr>
+
+          <th>Status PPUK</th>
+
+          <td>
+
+            <span class="badge bg-secondary">
+
+              Pending
+
+            </span>
+
+          </td>
+
+        </tr>
+
+        <tr>
+
+          <th>TAT PPUK</th>
+
+          <td>
+            -
+          </td>
+
+        </tr>
+
+        <tr>
+
+          <th>Keterangan</th>
+
+          <td>
+
+            Menunggu persetujuan etik.
+
+          </td>
+
+        </tr>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
+<!-- ══════════════ TAB PELAKSANAAN ══════════════ -->
+
+<div
+  id="pelaksanaan-tab"
+  style="display:none">
+
+  <div class="detail-card">
+
+    <div class="detail-card-header">
+
+      <h5 class="detail-card-title">
+        Pelaksanaan Penelitian
+      </h5>
+
+    </div>
+
+    <div class="detail-card-body">
+
+      <table class="info-table">
+
+        <tr>
+
+          <th>Status Penelitian</th>
+
+          <td>
+
+            <span class="badge-phase">
+
+              ENROLMENT
+
+            </span>
+
+          </td>
+
+        </tr>
+
+        <tr>
+
+          <th>Status Enrolment</th>
+
+          <td>
+
+            <span class="badge bg-info">
+
+              Ongoing
+
+            </span>
+
+          </td>
+
+        </tr>
+
+        <tr>
+
+          <th>Target Enrolment</th>
+
+          <td>
+
+            200 Subjek
+
+          </td>
+
+        </tr>
+
+        <tr>
+
+          <th>Enrolment Aktual</th>
+
+          <td>
+
+            130 Subjek
+
+          </td>
+
+        </tr>
+
+        <tr>
+
+          <th>Persentase</th>
+
+          <td>
+
+            <div
+              class="progress"
+              style="max-width:400px;">
+
+              <div
+                class="progress-bar bg-primary"
+                style="width:65%;">
+
+                65%
+
+              </div>
+
+            </div>
+
+          </td>
+
+        </tr>
+
+        <tr>
+
+          <th>Catatan Enrolment</th>
+
+          <td>
+
+            Rekrutmen berjalan sesuai target.
+            Diperkirakan selesai Q4 2026.
+
+          </td>
+
+        </tr>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ══════════════ TAB DATA & PUBLIKASI ══════════════ -->
+
+<div
+  id="publikasi-tab"
+  style="display:none">
+
+  <!-- ANALISIS DATA -->
+
+  <div class="detail-card">
+
+    <div class="detail-card-header">
+
+      <h5 class="detail-card-title">
+        Analisis Data
+      </h5>
+
+    </div>
+
+    <div class="detail-card-body">
+
+      <table class="info-table">
+
+        <tr>
+
+          <th>Status Analisis Data</th>
+
+          <td>
+
+            <span class="badge bg-secondary">
+
+              Belum Dimulai
+
+            </span>
+
+          </td>
+
+        </tr>
+
+        <tr>
+
+          <th>Keterangan</th>
+
+          <td>
+
+            Menunggu enrolment selesai.
+
+          </td>
+
+        </tr>
+
+      </table>
+
+    </div>
+
+  </div>
+
+  <!-- STUDY REPORT -->
+
+  <div class="detail-card">
+
+    <div class="detail-card-header">
+
+      <h5 class="detail-card-title">
+        Study Report
+      </h5>
+
+    </div>
+
+    <div class="detail-card-body">
+
+      <table class="info-table">
+
+        <tr>
+
+          <th>Status Study Report</th>
+
+          <td>
+
+            <span class="badge bg-secondary">
+
+              Belum Dimulai
+
+            </span>
+
+          </td>
+
+        </tr>
+
+        <tr>
+
+          <th>Keterangan</th>
+
+          <td>
+
+            Akan dibuat setelah database lock.
+
+          </td>
+
+        </tr>
+
+      </table>
+
+    </div>
+
+  </div>
+
+  <!-- PUBLIKASI -->
+
+  <div class="detail-card">
+
+    <div class="detail-card-header">
+
+      <h5 class="detail-card-title">
+        Publikasi
+      </h5>
+
+    </div>
+
+    <div class="detail-card-body">
+
+      <table class="info-table">
+
+        <tr>
+
+          <th>Status Publikasi</th>
+
+          <td>
+
+            <span class="badge bg-secondary">
+
+              Belum Dimulai
+
+            </span>
+
+          </td>
+
+        </tr>
+
+        <tr>
+
+          <th>Keterangan</th>
+
+          <td>
+
+            Manuskrip belum disusun.
+
+          </td>
+
+        </tr>
+
+      </table>
+
+    </div>
+
+  </div>
+
+  <!-- CATATAN UMUM -->
+
+  <div class="detail-card">
+
+    <div class="detail-card-header">
+
+      <h5 class="detail-card-title">
+        Catatan Umum
+      </h5>
+
+    </div>
+
+    <div class="detail-card-body">
+
+      <p>
+
+        Penelitian berjalan dengan baik.
+        Tidak ada deviasi mayor hingga saat ini.
+        Monitoring dilakukan setiap bulan oleh tim CRU.
+
+      </p>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ══════════════ TAB FLOWCHART ══════════════ -->
+<div id="flowchart-tab" style="display:none">
+  <div class="detail-card">
+    <div class="detail-card-header">
+      <h5 class="detail-card-title">Alur Fase Penelitian</h5>
+    </div>
+    <div class="detail-card-body">
+      <div class="flowchart-wrap" id="flowchart-render"></div>
+      <div style="margin-top:1.5rem;display:flex;gap:1.5rem;flex-wrap:wrap;">
+        <span style="display:flex;align-items:center;gap:6px;font-size:.75rem;color:#566a7f;">
+          <span style="width:12px;height:12px;border-radius:50%;background:#22c55e;display:inline-block;"></span> Selesai
+        </span>
+        <span style="display:flex;align-items:center;gap:6px;font-size:.75rem;color:#566a7f;">
+          <span style="width:12px;height:12px;border-radius:50%;background:#696cff;display:inline-block;"></span> Fase Saat Ini
+        </span>
+        <span style="display:flex;align-items:center;gap:6px;font-size:.75rem;color:#566a7f;">
+          <span style="width:12px;height:12px;border-radius:50%;background:#d9dee3;display:inline-block;"></span> Belum Dimulai
+        </span>
+        <span style="display:flex;align-items:center;gap:6px;font-size:.75rem;color:#566a7f;">
+          <span style="width:12px;height:12px;border-radius:50%;background:#ef4444;display:inline-block;"></span> Dihentikan
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+
+</div>
+
+<footer class="content-footer footer bg-footer-theme">
+
+  <div class="container-xxl">
+
+    <div
+      class="footer-container
+             d-flex
+             align-items-center
+             justify-content-between
+             py-4
+             flex-md-row
+             flex-column">
+
+      <div class="mb-2 mb-md-0">
+
+        ©
+        <script>
+          document.write(
+            new Date().getFullYear()
+          );
+        </script>
+
+        CRU RSPON
+
+      </div>
+
+    </div>
+
+  </div>
+
+</footer>
+
+<div class="content-backdrop fade"></div>
+
+</div>
+</div>
+</div>
+
+<div class="layout-overlay layout-menu-toggle"></div>
+
+<!-- Modal Hapus -->
+<div class="modal-overlay" id="modal-hapus">
+  <div class="modal-box">
+    <div class="modal-title">⚠️ Hapus Penelitian</div>
+    <div class="modal-sub" id="modal-hapus-sub">Yakin ingin menghapus penelitian ini? Tindakan ini tidak dapat dibatalkan.</div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Batal</button>
+      <button class="btn-danger-confirm" onclick="confirmDelete()">Ya, Hapus</button>
+    </div>
+  </div>
+</div>
+
+<!-- Core JS -->
+
+<script src="../assets/vendor/libs/jquery/jquery.js"></script>
+
+<script src="../assets/vendor/libs/popper/popper.js"></script>
+
+<script src="../assets/vendor/js/bootstrap.js"></script>
+
+<script src="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+
+<script src="../assets/vendor/js/menu.js"></script>
+
+<script src="../assets/js/main.js"></script>
+
+<script>
+/* ── Tab ── */
+function showTab(tab, btn){
+  document.querySelectorAll(".tab-item").forEach(el=>el.classList.remove("active"));
+  btn.classList.add("active");
+  ["identitas","feasibility","approval","pelaksanaan","publikasi","flowchart"].forEach(t=>{
+    document.getElementById(t+"-tab").style.display = t===tab ? "block" : "none";
+  });
+  if(tab==="flowchart") renderFlowchart();
+}
+
+/* ── Flowchart ── */
+const FLOW_PHASES = [
+  { key:"feasibility", label:"Feasibility", icon:`<i class="bx bx-search-alt"></i>` },
+  { key:"startup",     label:"Startup",     icon:`<i class="bx bx-rocket"></i>` },
+  { key:"enrolment",   label:"Enrolment",   icon:`<i class="bx bx-user-plus"></i>` },
+  { key:"data",        label:"Data",        icon:`<i class="bx bx-bar-chart-alt-2"></i>` },
+  { key:"report",      label:"Report",      icon:`<i class="bx bx-file"></i>` },
+  { key:"publication", label:"Publication", icon:`<i class="bx bx-book-open"></i>` },
+  { key:"completed",   label:"Completed",   icon:`<i class="bx bx-check-circle"></i>` },
+];
+
+const CURRENT_PHASE = "enrolment"; // ganti sesuai data proyek
+
+function renderFlowchart(){
+  const wrap = document.getElementById("flowchart-render");
+  if(!wrap) return;
+  const order = FLOW_PHASES.map(p=>p.key);
+  const currentIdx = order.indexOf(CURRENT_PHASE);
+  const isStopped = CURRENT_PHASE === "stopped";
+
+  let html = "";
+  FLOW_PHASES.forEach((phase, i)=>{
+    let state = "pending";
+    if(isStopped) state = "stopped";
+    else if(i < currentIdx) state = "done";
+    else if(i === currentIdx) state = "active";
+
+    if(i > 0){
+      const arrowState = (!isStopped && i <= currentIdx) ? (i < currentIdx ? "done" : "active") : "";
+      html += `<div class="flow-arrow ${arrowState}"></div>`;
+    }
+    html += `
+      <div class="flow-step">
+        <div class="flow-node">
+          <div class="flow-circle ${state}">${phase.icon}</div>
+          <div class="flow-label ${state}">${phase.label}</div>
+        </div>
+      </div>`;
+  });
+  wrap.innerHTML = html;
+}
+
+/* ── Modal Hapus ── */
+function deleteProject(){
+  document.getElementById("modal-hapus").classList.add("open");
+}
+function closeModal(){
+  document.getElementById("modal-hapus").classList.remove("open");
+}
+function confirmDelete(){
+  const projects = JSON.parse(localStorage.getItem("projects")) || [];
+  const filtered = projects.filter(p=>p.id !== PROJECT_ID);
+  localStorage.setItem("projects", JSON.stringify(filtered));
+  closeModal();
+  window.location.href = "penelitian-klinis.html";
+}
+// Tutup modal kalau klik overlay
+document.getElementById("modal-hapus").addEventListener("click", function(e){
+  if(e.target === this) closeModal();
+});
+
+/* ── URL Param ── */
+const PROJECT_ID = new URLSearchParams(window.location.search).get("id");
+
+/* ── Load Project ── */
+function loadProject(){
+  const projects = JSON.parse(localStorage.getItem("projects")) || [];
+  let project = projects.find(p=>p.id===PROJECT_ID);
+  if(!project){
+    project = {
+      id:"PRJ001",
+      study_name:"Studi Stenosis Karotis Bilateral",
+      year:2026, pi:"dr. Budi Santoso",
+      sponsor:"Kemenkes RI", phase:"enrolment",
+      target_subject:200, actual_subject:130
+    };
+  }
+  document.getElementById("study-name").textContent = project.study_name;
+  document.querySelector(".modal-sub").textContent =
+    `Yakin ingin menghapus "${project.study_name}"? Tindakan ini tidak dapat dibatalkan.`;
+}
+
+document.addEventListener("DOMContentLoaded", ()=>{ loadProject(); });
+</script>
+
+</body>
+</html>

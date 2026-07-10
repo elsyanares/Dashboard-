@@ -1,0 +1,653 @@
+<!doctype html>
+<html
+  lang="id"
+  class="layout-menu-fixed layout-compact"
+  data-assets-path="../assets/"
+  data-template="vertical-menu-template-free">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+
+    <title>Detail Penelitian — CRU RSPON</title>
+
+    <link rel="icon" type="image/x-icon" href="../assets/img/favicon/favicon.ico" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap"
+      rel="stylesheet" />
+
+    <link rel="stylesheet" href="../assets/vendor/fonts/iconify-icons.css" />
+    <link rel="stylesheet" href="../assets/vendor/css/core.css" />
+    <link rel="stylesheet" href="../assets/css/demo.css" />
+    <link rel="stylesheet" href="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+
+    <script src="../assets/vendor/js/helpers.js"></script>
+    <script src="../assets/js/config.js"></script>
+
+    <style>
+      :root {
+        --cru-primary: #696cff;
+        --cru-border: #d9dee3;
+        --cru-muted: #a1acb8;
+        --cru-dark: #566a7f;
+      }
+
+      /* ── Header detail ── */
+      .detail-header {
+        margin-bottom: 1.5rem;
+        padding-bottom: 1.25rem;
+        border-bottom: 1px solid var(--cru-border);
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .detail-eyebrow {
+        font-size: 0.6875rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--cru-primary);
+        margin-bottom: 3px;
+      }
+      .detail-title {
+        font-size: 1.375rem;
+        font-weight: 700;
+        color: var(--cru-dark);
+        margin: 0 0 6px;
+      }
+      .detail-meta {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        font-size: 0.8125rem;
+        color: var(--cru-muted);
+        margin-bottom: 8px;
+      }
+      .detail-meta span { display: flex; align-items: center; gap: 6px; }
+      .detail-progress-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .detail-progress-wrap {
+        width: 160px;
+        background: #f0f0f0;
+        border-radius: 99px;
+        height: 6px;
+        overflow: hidden;
+      }
+      .detail-progress-fill {
+        height: 100%;
+        border-radius: 99px;
+        background: var(--cru-primary);
+      }
+      .detail-progress-text {
+        font-size: 0.75rem;
+        color: var(--cru-muted);
+        font-weight: 600;
+      }
+      .detail-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      /* ── Badge status (sama seperti overview) ── */
+      .badge-Planning  { background: rgba(255,171,0,.12);  color: #ffab00; border: 1px solid rgba(255,171,0,.25); }
+      .badge-Active     { background: rgba(105,108,255,.12); color: #696cff; border: 1px solid rgba(105,108,255,.25); }
+      .badge-Completed  { background: rgba(34,197,94,.12);  color: #22c55e; border: 1px solid rgba(34,197,94,.25); }
+      .badge-Published  { background: rgba(168,85,247,.12); color: #a855f7; border: 1px solid rgba(168,85,247,.25); }
+      .status-badge {
+        font-size: 0.6875rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        padding: 3px 12px;
+        border-radius: 99px;
+        text-transform: uppercase;
+        display: inline-block;
+      }
+      .pill { font-size:0.7rem; font-weight:600; padding:2px 10px; border-radius:99px; display:inline-block; }
+      .pill-done    { background: rgba(34,197,94,.12);  color:#22c55e; }
+      .pill-ongoing { background: rgba(105,108,255,.12); color:#696cff; }
+      .pill-warn    { background: rgba(255,171,0,.14);  color:#ffab00; }
+      .pill-idle    { background: #f0f0f2; color:#a1acb8; }
+      .pill-danger  { background: rgba(239,68,68,.12); color:#ef4444; }
+
+      /* ── Tabs ── */
+      .tab-bar { display:flex; border-bottom:2px solid var(--cru-border); margin-bottom:1.5rem; gap:0; }
+      .tab-item {
+        padding:10px 24px; font-size:.875rem; font-weight:600; color:var(--cru-muted);
+        background:none; border:none; border-bottom:2px solid transparent; margin-bottom:-2px;
+        cursor:pointer; transition:all .2s;
+      }
+      .tab-item:hover { color:var(--cru-dark); }
+      .tab-item.active { color:var(--cru-primary); border-bottom-color:var(--cru-primary); }
+      .tab-content { display:none; }
+      .tab-content.active { display:block; }
+
+      /* ── Pipeline (Tab 1) ── */
+      .pipeline-wrap { max-width: 620px; }
+      .stage-card {
+        background:#fff; border:1px solid var(--cru-border); border-radius:.5rem;
+        box-shadow:0 2px 6px 0 rgba(67,89,113,.08); margin-bottom: 0;
+      }
+      .stage-header {
+        display:flex; align-items:center; justify-content:space-between;
+        padding: .85rem 1.1rem; border-bottom:1px solid var(--cru-border);
+      }
+      .stage-header-left { display:flex; align-items:center; gap:10px; }
+      .stage-num {
+        width:24px; height:24px; border-radius:50%; background:var(--cru-primary); color:#fff;
+        display:flex; align-items:center; justify-content:center; font-size:.7rem; font-weight:700; flex-shrink:0;
+      }
+      .stage-label {
+        font-size:.7rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--cru-dark);
+      }
+      .stage-body { padding: .5rem 1.1rem 1rem; }
+      .stage-item {
+        display:flex; align-items:center; justify-content:space-between; gap: 10px;
+        padding: .6rem 0; border-bottom: 1px solid #f0f2f5;
+      }
+      .stage-item:last-child { border-bottom:none; }
+      .stage-item-left { display:flex; align-items:center; gap:10px; }
+      .stage-item-num {
+        width:20px; height:20px; border-radius:50%; border:1.5px solid var(--cru-border); color:var(--cru-muted);
+        display:flex; align-items:center; justify-content:center; font-size:.65rem; font-weight:700; flex-shrink:0;
+      }
+      .stage-item-title { font-size:.8125rem; font-weight:600; color:var(--cru-dark); }
+      .stage-item-note { font-size:.7rem; color:var(--cru-muted); margin-top:2px; }
+      .stage-item-pills { display:flex; gap:6px; flex-wrap:wrap; }
+      .connector { text-align:center; color:var(--cru-border); font-size:1.1rem; line-height:.5; margin: 2px 0; }
+
+      /* ── Detail table (Tab 2) ── */
+      .detail-table { width:100%; border-collapse:collapse; }
+      .detail-table tr { border-bottom:1px solid #f0f2f5; }
+      .detail-table tr:last-child { border-bottom:none; }
+      .detail-table td { padding:.65rem 1.1rem; font-size:.8125rem; vertical-align:top; }
+      .detail-table td.dt-label { color:var(--cru-muted); width:220px; font-weight:500; }
+      .detail-table td.dt-value { color:var(--cru-dark); font-weight:600; }
+
+      /* ── TAT table (Tab 3) ── */
+      .tat-table { width:100%; border-collapse:collapse; }
+      .tat-table thead th {
+        text-align:left; font-size:.7rem; text-transform:uppercase; letter-spacing:.05em;
+        color:var(--cru-muted); padding:.75rem 1.1rem; border-bottom:1px solid var(--cru-border);
+      }
+      .tat-table tbody td {
+        padding:.85rem 1.1rem; font-size:.8125rem; color:var(--cru-dark); border-bottom:1px solid #f0f2f5;
+      }
+      .tat-table tbody tr:last-child td { border-bottom:none; }
+
+      .dash-card { background:#fff; border-radius:.5rem; box-shadow:0 2px 6px 0 rgba(67,89,113,.12); overflow:hidden; }
+
+      #loading, #not-found { text-align:center; padding:60px 20px; color:var(--cru-muted); font-size:.875rem; }
+    </style>
+  </head>
+
+  <body>
+    <div class="layout-wrapper layout-content-navbar">
+      <div class="layout-container">
+        <!-- Menu -->
+        <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+          <div class="app-brand demo">
+            <a href="dashboard-saya.html" class="app-brand-link">
+              <span class="app-brand-logo demo"><span class="text-primary">
+                <svg width="25" viewBox="0 0 25 42" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M13.7918663,0.358365126 L3.39788168,7.44174259 C0.566865006,9.69408886 -0.379795268,12.4788597 0.557900856,15.7960551 C0.68998853,16.2305145 1.09562888,17.7872135 3.12357076,19.2293357 C3.8146334,19.7207684 5.32369333,20.3834223 7.65075054,21.2172976 L7.59773219,21.2525164 L2.63468769,24.5493413 C0.445452254,26.3002124 0.0884951797,28.5083815 1.56381646,31.1738486 C2.83770406,32.8170431 5.20850219,33.2640127 7.09180128,32.5391577 C8.347334,32.0559211 11.4559176,30.0011079 16.4175519,26.3747182 C18.0338572,24.4997857 18.6973423,22.4544883 18.4080071,20.2388261 C17.963753,17.5346866 16.1776345,15.5799961 13.0496516,14.3747546 L10.9194936,13.4715819 L18.6192054,7.984237 L13.7918663,0.358365126 Z"></path>
+                  <path d="M5.47320593,6.00457225 C4.05321814,8.216144 4.36334763,10.0722806 6.40359441,11.5729822 C8.61520715,12.571656 10.0999176,13.2171421 10.8577257,13.5094407 L15.5088241,14.433041 L18.6192054,7.984237 C15.5364148,3.11535317 13.9273018,0.573395879 13.7918663,0.358365126 C13.5790555,0.511491653 10.8061687,2.3935607 5.47320593,6.00457225 Z"></path>
+                  <path d="M7.50063644,21.2294429 L12.3234468,23.3159332 C14.1688022,24.7579751 14.397098,26.4880487 13.008334,28.506154 C11.6195701,30.5242593 10.3099883,31.790241 9.07958868,32.3040991 C5.78142938,33.4346997 4.13234973,34 4.13234973,34 C4.13234973,34 2.75489982,33.0538207 0,31.1614621 C-0.55822714,27.8186216 -0.55822714,26.0572515 0,25.8773518 C0.83734071,25.6075023 2.77988457,22.8248993 3.3049379,22.52991 C3.65497346,22.3332504 5.05353963,21.8997614 7.50063644,21.2294429 Z"></path>
+                  <path d="M20.6,7.13333333 L25.6,13.8 C26.2627417,14.6836556 26.0836556,15.9372583 25.2,16.6 C24.8538077,16.8596443 24.4327404,17 24,17 L14,17 C12.8954305,17 12,16.1045695 12,15 C12,14.5672596 12.1403557,14.1461923 12.4,13.8 L17.4,7.13333333 C18.0627417,6.24967773 19.3163444,6.07059163 20.2,6.73333333 C20.3516113,6.84704183 20.4862915,6.981722 20.6,7.13333333 Z"></path>
+                </svg>
+              </span></span>
+              <span class="app-brand-text demo menu-text fw-bold ms-2">CRU RSPON</span>
+            </a>
+            <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
+              <i class="bx bx-chevron-left d-block d-xl-none align-middle"></i>
+            </a>
+          </div>
+          <div class="menu-divider mt-0"></div>
+          <div class="menu-inner-shadow"></div>
+          <ul class="menu-inner py-1">
+            <li class="menu-item">
+              <a href="dashboard-saya.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-home-smile"></i>
+                <div class="text-truncate">Dashboard Saya</div>
+              </a>
+            </li>
+            <li class="menu-item active">
+              <a href="penelitian-klinis-overview.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-clinic"></i>
+                <div class="text-truncate">Penelitian Klinis</div>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a href="project-tracker.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-task"></i>
+                <div class="text-truncate">Project Tracker</div>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a href="manajemen-user.html" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-user"></i>
+                <div class="text-truncate">Manajemen User</div>
+              </a>
+            </li>
+          </ul>
+        </aside>
+        <!-- / Menu -->
+
+        <div class="layout-page">
+          <!-- Navbar -->
+          <nav class="layout-navbar container-xxl navbar-detached navbar navbar-expand-xl align-items-center bg-navbar-theme" id="layout-navbar">
+            <div class="layout-menu-toggle navbar-nav align-items-xl-center me-4 me-xl-0 d-xl-none">
+              <a class="nav-item nav-link px-0 me-xl-6" href="javascript:void(0)">
+                <i class="icon-base bx bx-menu icon-md"></i>
+              </a>
+            </div>
+            <div class="navbar-nav-right d-flex align-items-center justify-content-end" id="navbar-collapse">
+              <ul class="navbar-nav flex-row align-items-center ms-md-auto">
+                <li class="nav-item navbar-dropdown dropdown-user dropdown">
+                  <a class="nav-link dropdown-toggle hide-arrow p-0" href="javascript:void(0);" data-bs-toggle="dropdown">
+                    <div class="avatar avatar-online">
+                      <img src="../assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" />
+                    </div>
+                  </a>
+                  <ul class="dropdown-menu dropdown-menu-end">
+                    <li>
+                      <a class="dropdown-item" href="#">
+                        <div class="d-flex">
+                          <div class="flex-shrink-0 me-3">
+                            <div class="avatar avatar-online">
+                              <img src="../assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" />
+                            </div>
+                          </div>
+                          <div class="flex-grow-1">
+                            <h6 class="mb-0">Admin CRU</h6>
+                            <small class="text-body-secondary">Administrator</small>
+                          </div>
+                        </div>
+                      </a>
+                    </li>
+                    <li><div class="dropdown-divider my-1"></div></li>
+                    <li><a class="dropdown-item" href="#"><i class="icon-base bx bx-user icon-md me-3"></i><span>My Profile</span></a></li>
+                    <li><a class="dropdown-item" href="#"><i class="icon-base bx bx-cog icon-md me-3"></i><span>Settings</span></a></li>
+                    <li><div class="dropdown-divider my-1"></div></li>
+                    <li><a class="dropdown-item" href="javascript:void(0);"><i class="icon-base bx bx-power-off icon-md me-3"></i><span>Log Out</span></a></li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </nav>
+          <!-- / Navbar -->
+
+          <div class="content-wrapper">
+            <div class="container-xxl flex-grow-1 container-p-y">
+
+              <div id="loading">Memuat data...</div>
+
+              <div id="not-found" style="display:none;">
+                <i class="bx bx-error-circle" style="font-size:2rem;color:#ef4444;"></i><br>
+                Data penelitian tidak ditemukan (mungkin sudah dihapus).<br>
+                <a href="penelitian-klinis-overview.html" class="btn btn-primary btn-sm mt-3">Kembali ke Daftar</a>
+              </div>
+
+              <div id="main-content" style="display:none;">
+
+                <!-- HEADER -->
+                <div class="detail-header">
+                  <div>
+                    <div class="detail-eyebrow">Detail Penelitian</div>
+                    <h1 class="detail-title" id="d-id">—</h1>
+                    <div class="detail-meta">
+                      <span><i class="bx bx-user"></i> <span id="d-pi">—</span></span>
+                      <span><i class="bx bx-buildings"></i> <span id="d-sponsor">—</span></span>
+                      <span><i class="bx bx-calendar"></i> <span id="d-tahun">—</span></span>
+                    </div>
+                    <div class="detail-progress-row">
+                      <div class="detail-progress-wrap">
+                        <div class="detail-progress-fill" id="d-progress-fill" style="width:0%;"></div>
+                      </div>
+                      <span class="detail-progress-text"><span id="d-progress-pct">0</span>% enrolled</span>
+                      <span class="status-badge" id="d-status-badge">—</span>
+                    </div>
+                  </div>
+                  <div class="detail-actions">
+                    <a href="javascript:history.back()" class="btn btn-outline-secondary btn-sm">
+                      <i class="bx bx-arrow-back"></i> Kembali
+                    </a>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" onclick="window.print()" title="Print">
+                      <i class="bx bx-printer"></i>
+                    </button>
+                    <a href="#" id="btn-edit" class="btn btn-primary btn-sm" style="display:none;">
+                      <i class="bx bx-edit"></i> Edit
+                    </a>
+                    <button type="button" id="btn-hapus" class="btn btn-outline-danger btn-sm" style="display:none;" onclick="hapusData()">
+                      <i class="bx bx-trash"></i> Hapus
+                    </button>
+                  </div>
+                </div>
+
+                <!-- TABS -->
+                <div class="tab-bar">
+                  <button class="tab-item active" data-tab="pipeline" onclick="switchTab('pipeline')">Pipeline</button>
+                  <button class="tab-item" data-tab="detail" onclick="switchTab('detail')">Detail</button>
+                  <button class="tab-item" data-tab="tat" onclick="switchTab('tat')">TAT</button>
+                </div>
+
+                <!-- TAB 1: PIPELINE -->
+                <div id="tab-pipeline" class="tab-content active">
+                  <div class="pipeline-wrap" id="pipeline-container"></div>
+                </div>
+
+                <!-- TAB 2: DETAIL -->
+                <div id="tab-detail" class="tab-content">
+                  <div class="dash-card">
+                    <table class="detail-table" id="detail-table"></table>
+                  </div>
+                </div>
+
+                <!-- TAB 3: TAT -->
+                <div id="tab-tat" class="tab-content">
+                  <div class="dash-card">
+                    <table class="tat-table">
+                      <thead>
+                        <tr><th>Fase</th><th>TAT (HK)</th><th>Status</th><th>Keterangan</th></tr>
+                      </thead>
+                      <tbody id="tat-table-body"></tbody>
+                    </table>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <footer class="content-footer footer bg-footer-theme">
+              <div class="container-xxl">
+                <div class="footer-container d-flex align-items-center justify-content-between py-4 flex-md-row flex-column">
+                  <div>&copy; <script>document.write(new Date().getFullYear())</script>, CRU RSPON</div>
+                </div>
+              </div>
+            </footer>
+            <div class="content-backdrop fade"></div>
+          </div>
+        </div>
+      </div>
+      <div class="layout-overlay layout-menu-toggle"></div>
+    </div>
+
+    <!-- Core JS -->
+    <script src="../assets/vendor/libs/jquery/jquery.js"></script>
+    <script src="../assets/vendor/libs/popper/popper.js"></script>
+    <script src="../assets/vendor/js/bootstrap.js"></script>
+    <script src="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+    <script src="../assets/vendor/js/menu.js"></script>
+    <script src="../assets/js/main.js"></script>
+
+    <script>
+      // ─── Ambil ID dari URL ───
+      function getParam(name) {
+        var params = new URLSearchParams(window.location.search);
+        return params.get(name);
+      }
+      var studyId = getParam('id');
+
+      // ─── Helper status pill (untuk TAT & pipeline) ───
+      function pillClassFor(status) {
+        if (!status) return 'pill-idle';
+        var doneWords = ['Completed', 'Approved', 'Finished', 'Selesai', 'Site Selected'];
+        var warnWords = ['Under Review', 'Revision Required', 'Submitted', 'Ongoing'];
+        var dangerWords = ['Rejected', 'Site Not Selected'];
+        var idleWords = ['Not Required', 'Not Started'];
+        if (doneWords.indexOf(status) !== -1) return 'pill-done';
+        if (dangerWords.indexOf(status) !== -1) return 'pill-danger';
+        if (warnWords.indexOf(status) !== -1) return 'pill-ongoing';
+        if (idleWords.indexOf(status) !== -1) return 'pill-idle';
+        return 'pill-idle';
+      }
+
+      function tatStatusInfo(hk) {
+        var n = parseInt(hk);
+        if (!hk || isNaN(n)) return { label: '-', cls: 'pill-idle' };
+        if (n > 14) return { label: 'Melebihi Target', cls: 'pill-warn' };
+        return { label: 'Selesai', cls: 'pill-done' };
+      }
+
+      function switchTab(tabId) {
+        document.querySelectorAll('.tab-item').forEach(function (t) { t.classList.remove('active'); });
+        document.querySelector('.tab-item[data-tab="' + tabId + '"]').classList.add('active');
+        document.querySelectorAll('.tab-content').forEach(function (c) { c.classList.remove('active'); });
+        document.getElementById('tab-' + tabId).classList.add('active');
+      }
+
+      // ─── Hapus data (soft delete via localStorage) ───
+      function hapusData() {
+        if (!studyId) return;
+        var confirmed = confirm('Yakin ingin menghapus data penelitian "' + studyId + '"? Tindakan ini tidak dapat dibatalkan.');
+        if (!confirmed) return;
+
+        var deleted = JSON.parse(localStorage.getItem('deletedStudies') || '[]');
+        if (deleted.indexOf(studyId) === -1) deleted.push(studyId);
+        localStorage.setItem('deletedStudies', JSON.stringify(deleted));
+
+        alert('Data penelitian berhasil dihapus.');
+        window.location.href = 'penelitian-klinis-overview.html';
+      }
+
+      // ─── Load data ───
+      if (!studyId) {
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('not-found').style.display = 'block';
+      } else {
+        fetch('clinical-studies.json')
+          .then(function (res) {
+            if (!res.ok) throw new Error('File clinical-studies.json tidak ditemukan');
+            return res.json();
+          })
+          .then(function (data) {
+            // cek apakah sudah dihapus (soft delete)
+            var deleted = JSON.parse(localStorage.getItem('deletedStudies') || '[]');
+            if (deleted.indexOf(studyId) !== -1) {
+              throw new Error('Data telah dihapus');
+            }
+
+            // data adalah object: { "PROJECT-001": {...}, "PROJECT-002": {...}, ... }
+            var study = data[studyId] || null;
+
+            // terapkan overlay hasil edit lokal jika ada
+            var edits = JSON.parse(localStorage.getItem('studyEdits') || '{}');
+            if (study && edits[studyId]) {
+              study = Object.assign({}, study, edits[studyId]);
+            }
+
+            if (!study) throw new Error('Data tidak ditemukan');
+
+            renderDetail(study);
+
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('main-content').style.display = 'block';
+
+            // tombol Edit & Hapus hanya untuk admin
+            var role = localStorage.getItem('userRole') || 'viewer';
+            if (role === 'admin') {
+              document.getElementById('btn-edit').style.display = '';
+              document.getElementById('btn-edit').href = 'penelitian-klinis-tambah.html?id=' + encodeURIComponent(studyId);
+              document.getElementById('btn-hapus').style.display = '';
+            }
+          })
+          .catch(function () {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('not-found').style.display = 'block';
+          });
+      }
+
+      function renderDetail(s) {
+        // ── Header ──
+        document.getElementById('d-id').textContent = s.name || studyId;
+        document.getElementById('d-pi').textContent = s.pi || '-';
+        document.getElementById('d-sponsor').textContent = s.sponsor || '-';
+        document.getElementById('d-tahun').textContent = s.year || '-';
+
+        var target = parseInt(s.enrolment_target) || 0;
+        var actual = parseInt(s.enrolment_actual) || 0;
+        var pct = target > 0 ? Math.round((actual / target) * 100) : 0;
+        document.getElementById('d-progress-fill').style.width = pct + '%';
+        document.getElementById('d-progress-pct').textContent = pct;
+
+        var statusBadge = document.getElementById('d-status-badge');
+        var statusMap = {
+          'Feasibility': 'Planning',
+          'Start-Up / Approval': 'Planning',
+          'Enrolment': 'Active',
+          'Data Analysis': 'Active',
+          'Study Report': 'Completed',
+          'Publication / Completed': 'Published'
+        };
+        var badgeStatus = statusMap[s.research_status] || 'Planning';
+        statusBadge.textContent = s.research_status || '-';
+        statusBadge.className = 'status-badge badge-' + badgeStatus;
+
+        // ── Tab 1: Pipeline ──
+        var p = document.getElementById('pipeline-container');
+        p.innerHTML =
+          stageCardSingle(1, 'FEASIBILITY', 'Feasibility Study', s.fs_status, s.fs_tat, s.fs_tat_note) +
+          connector() +
+          stageCardMulti(2, 'APPROVAL', [
+            { title: 'PKS / CTA', status: s.cta_status, tat: s.cta_tat, note: s.cta_tat_note },
+            { title: 'Persetujuan Etik', status: s.ethical_status, tat: s.ethical_tat, note: s.ethical_tat_note },
+            { title: 'PPUK', status: s.ppuk_status, tat: s.ppuk_tat, note: s.ppuk_tat_note }
+          ]) +
+          connector() +
+          stageCardEnrolment(3, 'ENROLLMENT', s) +
+          connector() +
+          stageCardMulti(4, 'REPORTING', [
+            { title: 'Analisis Data', status: s.data_status, note: s.data_notes },
+            { title: 'Study Report', status: s.report_status, note: s.report_notes },
+            { title: 'Publikasi', status: s.pub_status, note: s.pub_notes }
+          ]);
+
+        // ── Tab 2: Detail table ──
+        var rows = [
+          ['Nama Penelitian', s.name],
+          ['Tahun', s.year],
+          ['Jenis Penelitian', s.research_type || '-'],
+          ['Topik', s.topic],
+          ['Area Studi', s.study_area || '-'],
+          ['PI', s.pi],
+          ['Sponsor', s.sponsor],
+          ['Donor', s.donor || '-'],
+          ['CRO', s.cro || '-'],
+          ['Tipe Site', s.site_type],
+          ['Status FS', s.fs_status || '-'],
+          ['TAT FS', s.fs_tat ? s.fs_tat + ' HK' : '-'],
+          ['Status PKS/CTA', s.cta_status || '-'],
+          ['TAT PKS/CTA', s.cta_tat ? s.cta_tat + ' HK' : '-'],
+          ['Status Etik', s.ethical_status || '-'],
+          ['TAT Etik', s.ethical_tat ? s.ethical_tat + ' HK' : '-'],
+          ['Status PPUK', s.ppuk_status || '-'],
+          ['TAT PPUK', s.ppuk_tat ? s.ppuk_tat + ' HK' : '-'],
+          ['Status Penelitian', s.research_status || '-'],
+          ['Status Enrolment', s.enrolment_status || '-'],
+          ['Target Enrolment', target],
+          ['Aktual Enrolment', actual],
+          ['Status Analisis Data', s.data_status || '-'],
+          ['Status Study Report', s.report_status || '-'],
+          ['Status Publikasi', s.pub_status || '-'],
+          ['Update Terakhir', s.updated_at || '-'],
+          ['Catatan', s.notes || '-']
+        ];
+        var tbl = '';
+        rows.forEach(function (r) {
+          tbl += '<tr><td class="dt-label">' + r[0] + '</td><td class="dt-value">' + (r[1] === '' || r[1] === undefined || r[1] === null ? '-' : r[1]) + '</td></tr>';
+        });
+        document.getElementById('detail-table').innerHTML = tbl;
+
+        // ── Tab 3: TAT table ──
+        var tatRows = [
+          ['Feasibility Study', s.fs_tat, s.fs_tat_note],
+          ['PKS / CTA', s.cta_tat, s.cta_tat_note],
+          ['Persetujuan Etik', s.ethical_tat, s.ethical_tat_note],
+          ['PPUK', s.ppuk_tat, s.ppuk_tat_note]
+        ];
+        var tatHtml = '';
+        tatRows.forEach(function (r) {
+          var info = tatStatusInfo(r[1]);
+          tatHtml += '<tr>' +
+            '<td>' + r[0] + '</td>' +
+            '<td><span class="pill ' + (r[1] ? 'pill-idle' : 'pill-idle') + '">' + (r[1] ? r[1] + ' HK' : '-') + '</span></td>' +
+            '<td><span class="pill ' + info.cls + '">' + info.label + '</span></td>' +
+            '<td>' + (r[2] || '-') + '</td>' +
+          '</tr>';
+        });
+        document.getElementById('tat-table-body').innerHTML = tatHtml;
+      }
+
+      function connector() {
+        return '<div class="connector">┊</div>';
+      }
+
+      function stageCardSingle(num, label, title, status, tat, note) {
+        return '<div class="stage-card">' +
+          '<div class="stage-header"><div class="stage-header-left"><span class="stage-num">' + num + '</span><span class="stage-label">' + label + '</span></div></div>' +
+          '<div class="stage-body">' +
+            '<div class="stage-item">' +
+              '<div class="stage-item-left"><div><div class="stage-item-title">' + title + '</div>' +
+              (note ? '<div class="stage-item-note">' + note + '</div>' : '') + '</div></div>' +
+              '<div class="stage-item-pills">' +
+                (tat ? '<span class="pill pill-idle">' + tat + ' HK</span>' : '') +
+                '<span class="pill ' + pillClassFor(status) + '">' + (status || '-') + '</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }
+
+      function stageCardMulti(num, label, items) {
+        var body = '';
+        items.forEach(function (it, idx) {
+          body += '<div class="stage-item">' +
+            '<div class="stage-item-left">' +
+              '<span class="stage-item-num">' + (idx + 1) + '</span>' +
+              '<div><div class="stage-item-title">' + it.title + '</div>' +
+              (it.note ? '<div class="stage-item-note">' + it.note + '</div>' : '') + '</div>' +
+            '</div>' +
+            '<div class="stage-item-pills">' +
+              (it.tat ? '<span class="pill pill-idle">' + it.tat + ' HK</span>' : '') +
+              '<span class="pill ' + pillClassFor(it.status) + '">' + (it.status || '-') + '</span>' +
+            '</div>' +
+          '</div>';
+        });
+        return '<div class="stage-card">' +
+          '<div class="stage-header"><div class="stage-header-left"><span class="stage-num">' + num + '</span><span class="stage-label">' + label + '</span></div></div>' +
+          '<div class="stage-body">' + body + '</div>' +
+        '</div>';
+      }
+
+      function stageCardEnrolment(num, label, s) {
+        var target = parseInt(s.enrolment_target) || 0;
+        var actual = parseInt(s.enrolment_actual) || 0;
+        return '<div class="stage-card">' +
+          '<div class="stage-header"><div class="stage-header-left"><span class="stage-num">' + num + '</span><span class="stage-label">' + label + '</span></div></div>' +
+          '<div class="stage-body">' +
+            '<div class="stage-item">' +
+              '<div class="stage-item-left"><div><div class="stage-item-title">Rekrutmen Peserta</div>' +
+              (s.enrolment_notes ? '<div class="stage-item-note">' + s.enrolment_notes + '</div>' : '') + '</div></div>' +
+              '<div class="stage-item-pills">' +
+                '<span class="pill ' + pillClassFor(s.enrolment_status) + '">' + (s.enrolment_status || '-') + '</span>' +
+                '<span class="pill pill-idle">Target: ' + target + '</span>' +
+                '<span class="pill pill-idle">Aktual: ' + actual + '</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }
+    </script>
+  </body>
+</html>

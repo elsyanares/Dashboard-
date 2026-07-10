@@ -1,0 +1,65 @@
+[
+  {
+    "id": "PRJ-001",
+    "title": "Studi Stenosis Karotis",
+    "category": "Vaskular",
+    "pi": "dr. Budi",
+    "sponsor": "Kemenkes",
+    "status": "Berjalan",
+    "progress": 70
+  },
+  {
+    "id": "PRJ-002",
+    "title": "Aneurisma Serebral",
+    "category": "Vaskular",
+    "pi": "dr. Budi",
+    "sponsor": "RSPON",
+    "status": "Perencanaan",
+    "progress": 20
+  },
+  {
+    "id": "PRJ-003",
+    "title": "Epilepsi Fokal",
+    "category": "Non Vaskular",
+    "pi": "dr. Siti",
+    "sponsor": "LPDP",
+    "status": "Berjalan",
+    "progress": 55
+  },
+  {
+    "id": "PRJ-004",
+    "title": "Neuropati Perifer",
+    "category": "Non Vaskular",
+    "pi": "dr. Siti",
+    "sponsor": "BRIN",
+    "status": "Selesai",
+    "progress": 100
+  },
+  {
+    "id": "PRJ-005",
+    "title": "Publikasi DVT",
+    "category": "Paper",
+    "pi": "dr. Andi",
+    "sponsor": "RSPON",
+    "status": "Penulisan",
+    "progress": 40
+  },
+  {
+    "id": "PRJ-006",
+    "title": "Grant Kemenkes 2025",
+    "category": "Grant",
+    "pi": "dr. Rina",
+    "sponsor": "Kemenkes",
+    "status": "Waiting",
+    "progress": 10
+  },
+  {
+    "id": "PRJ-007",
+    "title": "Feasibility Stroke",
+    "category": "Feasibility",
+    "pi": "dr. Budi",
+    "sponsor": "Kemenkes",
+    "status": "Waiting",
+    "progress": 100
+  }
+]

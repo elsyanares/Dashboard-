@@ -1,0 +1,626 @@
+/*
+* style.css — ResearchOps custom styles
+* TAHAP 1: Variabel warna, reset dasar, layout sidebar + topbar + content
+******************************************************************************/
+
+/* -------------------------------------------------------------------------
+   1. VARIABEL WARNA & FONT
+   Disesuaikan dengan yang sudah dipakai di HTML (var(--navy), var(--teal), dst)
+   dan fallback yang terlihat di main.js (#12253B, #8A94A0)
+------------------------------------------------------------------------- */
+:root {
+  --navy: #12253B;        /* warna judul/heading utama */
+  --navy-light: #1E3A5F;  /* varian lebih terang, untuk hover dsb */
+
+  --teal: #0EA5A0;
+  --teal-light: #E3F6F5;
+
+  --amber: #F0A93A;
+  --amber-light: #FDF1DF;
+
+  --ok: #2FAE60;
+  --danger: #D64545;
+  --danger-light: #FBEAEA;
+
+  --text-muted: #8A94A0;
+  --text-body: #3B4758;
+
+  --border-color: #E9ECEF;
+  --bg-page: #F5F7FA;
+  --bg-card: #FFFFFF;
+
+  --sidebar-width: 260px;
+  --topbar-height: 64px;
+
+  --font-main: 'Public Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+/* -------------------------------------------------------------------------
+   2. RESET DASAR
+------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  background: var(--bg-page);
+  color: var(--text-body);
+  font-size: 14px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+a {
+  color: inherit;
+}
+
+/* -------------------------------------------------------------------------
+   3. SIDEBAR
+------------------------------------------------------------------------- */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-width);
+  background: var(--navy);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  transition: transform 0.25s ease;
+}
+
+.sidebar .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--teal);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-weight: 700;
+  font-size: 15px;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.brand-sub {
+  font-size: 11.5px;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.2;
+}
+
+.nav-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 12px 24px;
+}
+
+.nav-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.4);
+  margin: 18px 10px 8px;
+}
+
+.nav-label:first-child {
+  margin-top: 4px;
+}
+
+/* Link menu utama */
+.nav-link-c {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-bottom: 2px;
+}
+
+.nav-link-c i:first-child {
+  font-size: 18px;
+  width: 18px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.nav-link-c:hover {
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+}
+
+.nav-link-c.active {
+  background: var(--teal);
+  color: #fff;
+}
+
+.nav-link-c .chev {
+  margin-left: auto;
+  font-size: 16px;
+  transition: transform 0.2s ease;
+}
+
+.nav-link-c.open .chev {
+  transform: rotate(90deg);
+}
+
+.badge-admin {
+  margin-left: auto;
+  font-size: 10px;
+  background: rgba(255,255,255,0.15);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+/* Submenu (Project Tracker) */
+.submenu {
+  display: none;
+  flex-direction: column;
+  padding-left: 34px;
+  margin-bottom: 6px;
+}
+
+.submenu.show {
+  display: flex;
+}
+
+.submenu a {
+  padding: 7px 10px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.submenu a:hover {
+  color: #fff;
+  background: rgba(255,255,255,0.06);
+}
+
+.submenu a.active {
+  color: #fff;
+  font-weight: 600;
+}
+
+/* -------------------------------------------------------------------------
+   4. MAIN AREA (topbar + content)
+------------------------------------------------------------------------- */
+.main {
+  margin-left: var(--sidebar-width);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  height: var(--topbar-height);
+  background: #fff;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  z-index: 900;
+}
+
+.content {
+  padding: 24px;
+  flex: 1;
+}
+
+/* -------------------------------------------------------------------------
+   5. TOPBAR: search box, pill toggle, avatar (dasar — akan disempurnakan
+   di tahap berikutnya bersamaan dengan komponen kartu/tabel)
+------------------------------------------------------------------------- */
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-page);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: var(--text-muted);
+  font-size: 13px;
+  flex: 1;
+  max-width: 320px;
+}
+
+.pill-toggle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-page);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 3px;
+}
+
+.pill-toggle button {
+  border: none;
+  background: transparent;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.pill-toggle button.active {
+  background: var(--navy);
+  color: #fff;
+}
+
+.edge-group {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.avatar-c {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--teal);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* -------------------------------------------------------------------------
+   6. RESPONSIVE — sidebar jadi overlay di layar kecil
+   (JS men-toggle class "show" pada #sidebar)
+------------------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  .sidebar.show {
+    transform: translateX(0);
+  }
+  .main {
+    margin-left: 0;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   7. KARTU DASAR (.card-c) — dipakai untuk KPI, chart, tabel, dsb
+------------------------------------------------------------------------- */
+.card-c {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(18, 37, 59, 0.04);
+}
+
+.section-title {
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--navy);
+}
+
+/* -------------------------------------------------------------------------
+   8. KARTU KPI
+------------------------------------------------------------------------- */
+.card-c.kpi {
+  padding: 20px;
+}
+
+.kpi-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  margin-bottom: 14px;
+}
+
+.kpi-label {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.kpi-value {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.15;
+}
+
+.kpi-delta {
+  font-size: 12px;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* -------------------------------------------------------------------------
+   9. TABEL (.tbl)
+------------------------------------------------------------------------- */
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tbl thead th {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-color);
+  white-space: nowrap;
+}
+
+.tbl tbody td {
+  padding: 12px;
+  font-size: 13.5px;
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: middle;
+}
+
+.tbl tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tbl tbody tr:hover {
+  background: var(--bg-page);
+}
+
+/* -------------------------------------------------------------------------
+   10. STATUS PILL
+   Kunci status yang dipakai: ongoing, review, done, delayed, draft
+   (sesuaikan/tambah sendiri jika ada status lain di data)
+------------------------------------------------------------------------- */
+.status-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.st-ongoing {
+  background: var(--teal-light);
+  color: var(--teal);
+}
+
+.st-review {
+  background: var(--amber-light);
+  color: var(--amber);
+}
+
+.st-done {
+  background: #E7F5EC;
+  color: var(--ok);
+}
+
+.st-delayed {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+.st-draft {
+  background: #EEF1F4;
+  color: var(--text-muted);
+}
+
+/* -------------------------------------------------------------------------
+   11. FILTER CHIP (tombol kategori: Semua/Vaskular/Non-Vaskular/dst)
+------------------------------------------------------------------------- */
+.filter-chip {
+  border: 1px solid var(--border-color);
+  background: #fff;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.filter-chip:hover:not(.active) {
+  background: var(--bg-page);
+}
+
+.filter-chip.active {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+
+/* -------------------------------------------------------------------------
+   12. BANNER TERKUNCI (halaman Manajemen User saat role bukan Admin)
+------------------------------------------------------------------------- */
+.locked-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--amber-light);
+  color: #8A6A1F;
+  border: 1px solid var(--amber);
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 13.5px;
+}
+
+.locked-banner i {
+  font-size: 18px;
+}
+
+/* Elemen yang dikunci saat role viewer (data-admin-only) */
+.locked {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* -------------------------------------------------------------------------
+   13. MANAJEMEN USER — avatar kecil, status dot, tombol aksi, dropdown role
+------------------------------------------------------------------------- */
+.avatar-sm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--teal-light);
+  color: var(--teal);
+  font-size: 11px;
+  font-weight: 700;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  margin-right: 6px;
+}
+
+.btn-approve,
+.btn-reject,
+.btn-remove {
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-approve {
+  background: var(--ok);
+  color: #fff;
+  border: 1px solid var(--ok);
+}
+
+.btn-approve:hover {
+  filter: brightness(0.95);
+}
+
+.btn-reject {
+  background: #fff;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+}
+
+.btn-reject:hover {
+  background: var(--danger-light);
+}
+
+.btn-remove {
+  background: #fff;
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+}
+
+.btn-remove:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.role-select {
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 12.5px;
+  color: var(--text-body);
+  background: #fff;
+}
+
+/* -------------------------------------------------------------------------
+   14. AKSESIBILITAS — fokus keyboard tetap terlihat untuk elemen interaktif
+------------------------------------------------------------------------- */
+.nav-link-c:focus-visible,
+.filter-chip:focus-visible,
+.pill-toggle button:focus-visible,
+.btn-approve:focus-visible,
+.btn-reject:focus-visible,
+.btn-remove:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+/* Card daftar penelitian (grid) */
+.cs-card {
+  transition: box-shadow .15s ease;
+}
+.cs-card:hover {
+  box-shadow: 0 4px 10px rgba(18,37,59,0.08);
+}
+
+.cs-chip {
+  display: inline-block;
+  background: var(--bg-page);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.cs-progress-track {
+  background: var(--bg-page);
+  border-radius: 999px;
+  height: 5px;
+  overflow: hidden;
+}
+.cs-progress-fill {
+  height: 100%;
+  background: var(--teal);
+}
+
+/* Badge status penelitian (warna beda per tahap) */
+.cs-badge-feasibility { background: var(--teal-light); color: var(--teal); }
+.cs-badge-startup     { background: #EAF0F7; color: var(--navy); }
+.cs-badge-enrolment   { background: var(--teal-light); color: var(--teal); }
+.cs-badge-data        { background: #EFEAF9; color: #6A4FB6; }
+.cs-badge-report      { background: var(--amber-light); color: var(--amber); }
+.cs-badge-completed   { background: #E7F5EC; color: var(--ok); }
+.cs-badge-other       { background: #EEF1F4; color: var(--text-muted); }
+
+body.role-viewer .cs-detail-link {
+  display: none;
+}

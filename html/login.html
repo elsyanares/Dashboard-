@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="id" class="layout-wide customizer-hide">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+  <title>ResearchOps — Login</title>
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/vendor/fonts/iconify-icons.css" />
+  <link rel="stylesheet" href="../assets/vendor/css/core.css" />
+  <link rel="stylesheet" href="../assets/css/demo.css" />
+  <link rel="stylesheet" href="../assets/vendor/css/pages/page-auth.css" />
+  <script src="../assets/vendor/js/helpers.js"></script>
+  <script src="../assets/js/tracker-shared.js"></script>
+</head>
+<body>
+
+  <div class="container-xxl">
+    <div class="authentication-wrapper authentication-basic container-p-y">
+      <div class="authentication-inner">
+
+        <div class="card px-sm-6 px-0">
+          <div class="card-body">
+            <!-- Logo -->
+            <div class="app-brand justify-content-center mb-6">
+              <a href="login.html" class="app-brand-link gap-2">
+                <span class="app-brand-logo demo">
+                  <i class="bx bx-pulse text-primary" style="font-size:2rem;"></i>
+                </span>
+                <span class="app-brand-text demo text-heading fw-bold">ResearchOps</span>
+              </a>
+            </div>
+            <!-- /Logo -->
+
+            <h4 class="mb-1">Selamat Datang 👋</h4>
+            <p class="mb-6">Silakan login dengan akun kamu untuk melanjutkan.</p>
+
+            <div id="alert-box" class="alert d-none" role="alert"></div>
+
+            <form id="form-login" class="mb-6" onsubmit="return handleLogin(event)">
+              <div class="mb-6">
+                <label class="form-label" for="log-email">Email</label>
+                <input type="email" id="log-email" class="form-control" placeholder="nama@researchops.local" autofocus required />
+              </div>
+              <div class="mb-6 form-password-toggle">
+                <label class="form-label" for="log-password">Password</label>
+                <div class="input-group input-group-merge">
+                  <input type="password" id="log-password" class="form-control" placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;" required />
+                  <span class="input-group-text cursor-pointer" onclick="togglePassword('log-password', this)"><i class="icon-base bx bx-hide"></i></span>
+                </div>
+              </div>
+              <div class="mb-6">
+                <div class="d-flex justify-content-end">
+                  <a href="forgot-password.html"><span>Lupa Password?</span></a>
+                </div>
+              </div>
+              <button class="btn btn-primary d-grid w-100" type="submit">Login</button>
+            </form>
+
+            <p class="text-center">
+              <span>Belum punya akun?</span>
+              <a href="register.html"><span>Daftar di sini</span></a>
+            </p>
+
+            <div class="text-center mt-4">
+              <small class="text-body-secondary">Demo: rani.suryani@researchops.local / Admin123 (Admin)<br/>budi.santoso@researchops.local / Viewer123 (Viewer)</small>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/vendor/libs/jquery/jquery.js"></script>
+  <script src="../assets/vendor/js/bootstrap.js"></script>
+
+  <script>
+  function togglePassword(inputId, iconWrap) {
+    var input = document.getElementById(inputId);
+    var icon = iconWrap.querySelector('i');
+    if (input.type === 'password') {
+      input.type = 'text';
+      icon.classList.remove('bx-hide');
+      icon.classList.add('bx-show');
+    } else {
+      input.type = 'password';
+      icon.classList.remove('bx-show');
+      icon.classList.add('bx-hide');
+    }
+  }
+
+  function showAlert(type, message) {
+    var box = document.getElementById('alert-box');
+    box.className = 'alert alert-' + type;
+    box.textContent = message;
+  }
+
+  async function handleLogin(event) {
+    event.preventDefault();
+    var email = document.getElementById('log-email').value.trim();
+    var password = document.getElementById('log-password').value;
+
+    var result;
+    try {
+      result = await RT.loginUser(email, password);
+    } catch (err) {
+      showAlert('danger', err.message || 'Terjadi kesalahan saat login.');
+      return false;
+    }
+
+    if (!result.ok) {
+      showAlert('danger', result.error);
+      return false;
+    }
+
+    // Simpan sesi sederhana di localStorage (demo — belum ada token/session
+    // sungguhan seperti pada sistem auth backend nyata).
+    localStorage.setItem('userRole', result.user.role);
+    localStorage.setItem('currentUserEmail', result.user.email);
+    localStorage.setItem('currentUserName', result.user.nama);
+
+    showAlert('success', 'Login berhasil! Mengarahkan ke dashboard...');
+    setTimeout(function () { window.location.href = 'my-dashboard.html'; }, 800);
+    return false;
+  }
+  </script>
+</body>
+</html>

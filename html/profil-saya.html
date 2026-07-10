@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResearchOps — Profil Saya</title>
+
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/vendor/fonts/iconify-icons.css" />
+  <link rel="stylesheet" href="../assets/vendor/css/core.css" />
+  <link rel="stylesheet" href="../assets/css/demo.css" />
+  <link rel="stylesheet" href="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+  <script src="../assets/vendor/js/helpers.js"></script>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/tracker-shared.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!localStorage.getItem('currentUserEmail')) {
+      window.location.href = 'login.html';
+      return;
+    }
+    var navName = document.getElementById('navbar-user-name');
+    var navRole = document.getElementById('role-caption');
+    if (navName) navName.textContent = localStorage.getItem('currentUserName') || navName.textContent;
+    if (navRole) navRole.textContent = (localStorage.getItem('userRole') === 'admin') ? 'Admin' : 'Viewer';
+  });
+  </script>
+</head>
+<body data-initial-page="profilSaya">
+
+  <div class="layout-wrapper layout-content-navbar">
+    <div class="layout-container">
+
+      <!-- Menu -->
+      <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+        <div class="app-brand demo">
+          <a href="my-dashboard.html" class="app-brand-link">
+            <span class="app-brand-text demo menu-text fw-bold ms-2" data-i18n="brandSub">ResearchOps</span>
+          </a>
+          <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
+            <i class="bx bx-chevron-left d-block d-xl-none align-middle"></i>
+          </a>
+        </div>
+
+        <div class="menu-divider mt-0"></div>
+        <div class="menu-inner-shadow"></div>
+
+        <ul class="menu-inner py-1">
+          <li class="menu-header small text-uppercase">
+            <span class="menu-header-text" data-i18n="menu">Menu</span>
+          </li>
+
+          <li class="menu-item" data-page="myDashboard">
+            <a href="my-dashboard.html" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-home-smile"></i>
+              <div class="text-truncate" data-i18n="navMyDash">Dashboard Saya</div>
+            </a>
+          </li>
+
+          <li class="menu-item" data-page="penelitianKlinis">
+            <a href="penelitian-klinis.html" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-plus-medical"></i>
+              <div class="text-truncate" data-i18n="navClinical">Penelitian Klinis</div>
+            </a>
+          </li>
+
+          <li class="menu-item" data-page="tracker">
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
+              <i class="menu-icon tf-icons bx bx-task"></i>
+              <div class="text-truncate" data-i18n="navTracker">Project Tracker</div>
+            </a>
+            <ul class="menu-sub">
+              <li class="menu-item"><a href="tracker-overview.html" class="menu-link" data-cat="all" data-i18n="subOverview">Overview</a></li>
+              <li class="menu-item"><a href="tracker-vaskular.html" class="menu-link" data-cat="vaskular" data-i18n="subVascular">Vaskular</a></li>
+              <li class="menu-item"><a href="tracker-non-vaskular.html" class="menu-link" data-cat="non-vaskular" data-i18n="subNonVascular">Non-Vaskular</a></li>
+              <li class="menu-item"><a href="tracker-paper.html" class="menu-link" data-cat="paper" data-i18n="subPaper">Paper</a></li>
+              <li class="menu-item"><a href="tracker-lain-lain.html" class="menu-link" data-cat="lain-lain" data-i18n="subOther">Lain-lain</a></li>
+              <li class="menu-item"><a href="tracker-grant-log.html" class="menu-link" data-cat="grant" data-i18n="subGrant">Grant Log</a></li>
+              <li class="menu-item"><a href="tracker-feasibility.html" class="menu-link" data-cat="feasibility" data-i18n="subFeasibility">Feasibility Study Log</a></li>
+            </ul>
+          </li>
+
+          <li class="menu-item" data-page="projectTimeline">
+            <a href="project-timeline.html" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-time-five"></i>
+              <div class="text-truncate">Project Timeline</div>
+            </a>
+          </li>
+
+          <li class="menu-header small text-uppercase">
+            <span class="menu-header-text" data-i18n="admin">Administrasi</span>
+          </li>
+
+          <li class="menu-item" data-page="userManagement">
+            <a href="manajemen-user.html" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-user-check"></i>
+              <div class="text-truncate" data-i18n="navUserMgmt">Manajemen User</div>
+              <span class="badge bg-label-primary rounded-pill ms-auto">Admin</span>
+            </a>
+          </li>
+        </ul>
+      </aside>
+      <!-- / Menu -->
+
+      <div class="layout-page">
+        <!-- Navbar -->
+        <nav class="layout-navbar container-xxl navbar-detached navbar navbar-expand-xl align-items-center bg-navbar-theme" id="layout-navbar">
+          <div class="layout-menu-toggle navbar-nav align-items-xl-center me-4 me-xl-0 d-xl-none">
+            <a class="nav-item nav-link px-0 me-xl-6" href="javascript:void(0)">
+              <i class="icon-base bx bx-menu icon-md"></i>
+            </a>
+          </div>
+
+          <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
+            <div class="navbar-nav align-items-center">
+              <div class="nav-item d-flex align-items-center">
+                <i class="bx bx-search fs-4 lh-0"></i>
+                <input type="search" id="global-search" class="form-control border-0 shadow-none" placeholder="Cari project, paper, grant..." aria-label="Cari project, paper, grant" />
+              </div>
+            </div>
+
+            <ul class="navbar-nav flex-row align-items-center ms-md-auto">
+              <li class="nav-item me-3 d-flex align-items-center">
+                <span class="text-body-secondary small me-2 d-none d-md-inline">Demo peran:</span>
+                <div class="btn-group btn-group-sm" role="group" aria-label="Demo peran">
+                  <button type="button" id="btn-viewer" class="btn btn-outline-primary" onclick="setRole('viewer')">Viewer</button>
+                  <button type="button" id="btn-admin" class="btn btn-outline-primary active" onclick="setRole('admin')">Admin</button>
+                </div>
+              </li>
+              <li class="nav-item me-3">
+                <div class="btn-group btn-group-sm" role="group" aria-label="Bahasa">
+                  <button type="button" id="btn-id" class="btn btn-outline-secondary active" onclick="setLang('id')">ID</button>
+                  <button type="button" id="btn-en" class="btn btn-outline-secondary" onclick="setLang('en')">EN</button>
+                </div>
+              </li>
+
+              <li class="nav-item navbar-dropdown dropdown-user dropdown">
+                <a class="nav-link dropdown-toggle hide-arrow p-0" href="javascript:void(0);" data-bs-toggle="dropdown">
+                  <div class="avatar avatar-online">
+                    <img src="../assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" />
+                  </div>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li>
+                    <a class="dropdown-item" href="profil-saya.html">
+                      <div class="d-flex">
+                        <div class="flex-shrink-0 me-3">
+                          <div class="avatar avatar-online">
+                            <img src="../assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" />
+                          </div>
+                        </div>
+                        <div class="flex-grow-1">
+                          <h6 class="mb-0" id="navbar-user-name">dr. Rani Suryani</h6>
+                          <small class="text-body-secondary" id="role-caption">Admin</small>
+                        </div>
+                      </div>
+                    </a>
+                  </li>
+                  <li><div class="dropdown-divider my-1"></div></li>
+                  <li><a class="dropdown-item" href="profil-saya.html"><i class="icon-base bx bx-user icon-md me-3"></i>Profil Saya</a></li>
+                  <li><a class="dropdown-item" href="profil-saya.html"><i class="icon-base bx bx-cog icon-md me-3"></i>Pengaturan</a></li>
+                  <li><div class="dropdown-divider my-1"></div></li>
+                  <li><a class="dropdown-item" href="javascript:void(0);" onclick="RT.logout()"><i class="icon-base bx bx-power-off icon-md me-3"></i>Keluar</a></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </nav>
+        <!-- / Navbar -->
+
+        <div class="content-wrapper">
+          <div class="container-xxl flex-grow-1 container-p-y">
+
+            <div class="mb-4">
+              <h4 class="fw-bold mb-1">Profil Saya &amp; Pengaturan</h4>
+              <p class="text-body-secondary mb-0">Kelola informasi akun, password, dan preferensi kamu.</p>
+            </div>
+
+            <div id="alert-box" class="alert d-none" role="alert"></div>
+
+            <div class="row g-4">
+              <!-- ===== KARTU IDENTITAS ===== -->
+              <div class="col-12">
+                <div class="card">
+                  <div class="card-body d-flex align-items-center flex-wrap gap-3">
+                    <div class="avatar avatar-lg flex-shrink-0">
+                      <img src="../assets/img/avatars/1.png" alt class="rounded-circle" />
+                    </div>
+                    <div class="flex-grow-1">
+                      <h5 class="mb-0" id="profile-nama">—</h5>
+                      <span class="text-body-secondary" id="profile-email">—</span>
+                    </div>
+                    <span class="badge bg-label-primary" id="profile-role-badge">—</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ===== FORM: INFORMASI PROFIL ===== -->
+              <div class="col-lg-6">
+                <div class="card h-100">
+                  <div class="card-header"><h5 class="mb-0">Informasi Profil</h5></div>
+                  <div class="card-body">
+                    <form id="form-profile" onsubmit="return saveProfile(event)">
+                      <div class="mb-3">
+                        <label class="form-label" for="pf-nama">Nama Lengkap</label>
+                        <input type="text" id="pf-nama" class="form-control" required />
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label" for="pf-email">Email</label>
+                        <input type="email" id="pf-email" class="form-control" disabled />
+                        <div class="form-text">Email tidak bisa diubah sendiri. Hubungi admin kalau perlu ganti.</div>
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label">Tanggal Daftar</label>
+                        <input type="text" id="pf-tanggal" class="form-control" disabled />
+                      </div>
+                      <button type="submit" class="btn btn-primary">Simpan Profil</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ===== FORM: GANTI PASSWORD ===== -->
+              <div class="col-lg-6">
+                <div class="card h-100">
+                  <div class="card-header"><h5 class="mb-0">Ganti Password</h5></div>
+                  <div class="card-body">
+                    <form id="form-password" onsubmit="return savePassword(event)">
+                      <div class="mb-3">
+                        <label class="form-label" for="pw-old">Password Lama</label>
+                        <input type="password" id="pw-old" class="form-control" required />
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label" for="pw-new">Password Baru</label>
+                        <input type="password" id="pw-new" class="form-control" required oninput="updatePwHint()" />
+                        <div class="form-text" id="pw-hint">Wajib: minimal 8 karakter, ada huruf besar, dan ada angka.</div>
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label" for="pw-confirm">Konfirmasi Password Baru</label>
+                        <input type="password" id="pw-confirm" class="form-control" required />
+                      </div>
+                      <button type="submit" class="btn btn-primary">Ganti Password</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ===== PREFERENSI ===== -->
+              <div class="col-12">
+                <div class="card">
+                  <div class="card-header"><h5 class="mb-0">Preferensi</h5></div>
+                  <div class="card-body">
+                    <form id="form-pref" onsubmit="return savePreferences(event)">
+                      <div class="row g-4 align-items-end">
+                        <div class="col-md-4">
+                          <label class="form-label" for="pref-lang">Bahasa Default</label>
+                          <select id="pref-lang" class="form-select">
+                            <option value="id">Indonesia</option>
+                            <option value="en">English</option>
+                          </select>
+                        </div>
+                        <div class="col-md-6">
+                          <div class="form-check form-switch mt-2">
+                            <input class="form-check-input" type="checkbox" role="switch" id="pref-notif" />
+                            <label class="form-check-label" for="pref-notif">Terima notifikasi email (mis. status persetujuan akun)</label>
+                          </div>
+                        </div>
+                        <div class="col-md-2">
+                          <button type="submit" class="btn btn-primary w-100">Simpan</button>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <footer class="content-footer footer bg-footer-theme">
+            <div class="container-xxl">
+              <div class="footer-container d-flex align-items-center justify-content-between py-4 flex-md-row flex-column">
+                <div>&copy; <script>document.write(new Date().getFullYear())</script>, ResearchOps</div>
+              </div>
+            </div>
+          </footer>
+          <div class="content-backdrop fade"></div>
+        </div>
+      </div>
+    </div>
+    <div class="layout-overlay layout-menu-toggle"></div>
+  </div>
+
+  <!-- Vendor JS -->
+  <script src="../assets/vendor/libs/jquery/jquery.js"></script>
+  <script src="../assets/vendor/libs/popper/popper.js"></script>
+  <script src="../assets/vendor/js/bootstrap.js"></script>
+  <script src="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+  <script src="../assets/vendor/js/menu.js"></script>
+
+  <!-- Custom JS -->
+  <script src="../assets/js/main.js"></script>
+
+  <script>
+  function showAlert(type, message) {
+    var box = document.getElementById('alert-box');
+    box.className = 'alert alert-' + type;
+    box.textContent = message;
+  }
+
+  function loadProfile() {
+    var me = RT.getCurrentUser();
+    if (!me) return;
+
+    document.getElementById('profile-nama').textContent = me.nama;
+    document.getElementById('profile-email').textContent = me.email;
+    document.getElementById('profile-role-badge').textContent = me.role === 'admin' ? 'Admin' : 'Viewer';
+
+    document.getElementById('pf-nama').value = me.nama;
+    document.getElementById('pf-email').value = me.email;
+    document.getElementById('pf-tanggal').value = RT.formatTanggal(me.tanggal_daftar);
+
+    document.getElementById('pref-lang').value = me.prefLang || 'id';
+    document.getElementById('pref-notif').checked = me.notifEmail !== false; // default: nyala
+  }
+
+  function updatePwHint() {
+    var pw = document.getElementById('pw-new').value;
+    var errors = RT.validatePasswordStrength(pw);
+    var hint = document.getElementById('pw-hint');
+    if (pw.length === 0) {
+      hint.className = 'form-text';
+      hint.textContent = 'Wajib: minimal 8 karakter, ada huruf besar, dan ada angka.';
+    } else if (errors.length) {
+      hint.className = 'form-text text-danger';
+      hint.textContent = 'Belum memenuhi syarat: ' + errors.join(', ') + '.';
+    } else {
+      hint.className = 'form-text text-success';
+      hint.textContent = 'Password memenuhi syarat keamanan.';
+    }
+  }
+
+  function saveProfile(event) {
+    event.preventDefault();
+    var me = RT.getCurrentUser();
+    if (!me) return false;
+    var result = RT.updateOwnProfile(me.email, { nama: document.getElementById('pf-nama').value });
+    if (!result.ok) { showAlert('danger', result.error); return false; }
+    showAlert('success', 'Profil berhasil diperbarui.');
+    loadProfile();
+    return false;
+  }
+
+  async function savePassword(event) {
+    event.preventDefault();
+    var me = RT.getCurrentUser();
+    if (!me) return false;
+
+    var oldPw = document.getElementById('pw-old').value;
+    var newPw = document.getElementById('pw-new').value;
+    var confirmPw = document.getElementById('pw-confirm').value;
+
+    if (newPw !== confirmPw) {
+      showAlert('danger', 'Konfirmasi password baru tidak cocok.');
+      return false;
+    }
+
+    var result;
+    try {
+      result = await RT.changeOwnPassword(me.email, oldPw, newPw);
+    } catch (err) {
+      showAlert('danger', err.message || 'Terjadi kesalahan saat mengganti password.');
+      return false;
+    }
+
+    if (!result.ok) { showAlert('danger', result.error); return false; }
+    showAlert('success', 'Password berhasil diganti.');
+    document.getElementById('form-password').reset();
+    return false;
+  }
+
+  function savePreferences(event) {
+    event.preventDefault();
+    var me = RT.getCurrentUser();
+    if (!me) return false;
+    var result = RT.updateOwnProfile(me.email, {
+      prefLang: document.getElementById('pref-lang').value,
+      notifEmail: document.getElementById('pref-notif').checked
+    });
+    if (!result.ok) { showAlert('danger', result.error); return false; }
+    showAlert('success', 'Preferensi berhasil disimpan.');
+    return false;
+  }
+
+  document.addEventListener('DOMContentLoaded', loadProfile);
+  </script>
+</body>
+</html>

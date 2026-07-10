@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResearchOps — Penelitian Klinis</title>
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/vendor/fonts/iconify-icons.css" />
+  <link rel="stylesheet" href="../assets/vendor/css/core.css" />
+  <link rel="stylesheet" href="../assets/css/demo.css" />
+  <link rel="stylesheet" href="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+  <link rel="stylesheet" href="../assets/vendor/libs/apex-charts/apex-charts.css" />
+  <script src="../assets/vendor/js/helpers.js"></script>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/tracker-shared.js"></script>
+  <script>
+  // Guard: kalau belum login, lempar ke halaman login.
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!localStorage.getItem('currentUserEmail')) {
+      window.location.href = 'login.html';
+      return;
+    }
+    var navName = document.getElementById('navbar-user-name');
+    var navRole = document.getElementById('role-caption');
+    if (navName) navName.textContent = localStorage.getItem('currentUserName') || navName.textContent;
+    if (navRole) navRole.textContent = (localStorage.getItem('userRole') === 'admin') ? 'Admin' : 'Viewer';
+  });
+  </script>
+
+  <!-- =====================================================================
+       ENHANCEMENT STYLES — khusus halaman Penelitian Klinis
+       Class-class ini (cs-card, status-pill, cs-badge-*, cs-chip, cs-detail-link)
+       sebelumnya dipakai di script inline halaman ini tapi TIDAK PERNAH
+       didefinisikan di core.css / demo.css, sehingga tampil polos tanpa
+       warna/kontras. Style di bawah ini melengkapi definisinya sekaligus
+       memberi aksen visual per status penelitian.
+  ===================================================================== -->
+  <style>
+    /* ---------- Status pill (badge kategori) ---------- */
+    .status-pill {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .4px;
+      padding: 3px 10px;
+      border-radius: 50px;
+      white-space: nowrap;
+    }
+    .cs-badge-feasibility { background: color-mix(in sRGB, var(--bs-secondary) 16%, var(--bs-paper-bg)); color: var(--bs-secondary); }
+    .cs-badge-startup     { background: color-mix(in sRGB, var(--bs-info) 16%, var(--bs-paper-bg));      color: var(--bs-info); }
+    .cs-badge-enrolment   { background: color-mix(in sRGB, var(--bs-primary) 16%, var(--bs-paper-bg));   color: var(--bs-primary); }
+    .cs-badge-data        { background: color-mix(in sRGB, var(--bs-warning) 16%, var(--bs-paper-bg));   color: var(--bs-warning); }
+    .cs-badge-report      { background: color-mix(in sRGB, #7c3aed 16%, var(--bs-paper-bg));             color: #7c3aed; }
+    .cs-badge-completed   { background: color-mix(in sRGB, var(--bs-success) 16%, var(--bs-paper-bg));   color: var(--bs-success); }
+    .cs-badge-other       { background: color-mix(in sRGB, var(--bs-gray) 16%, var(--bs-paper-bg));      color: var(--bs-gray); }
+
+    /* ---------- Card penelitian ---------- */
+    .cs-card {
+      border: 1px solid var(--bs-border-color);
+      border-inline-start: 3px solid var(--bs-border-color);
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    }
+    .cs-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--bs-box-shadow-lg);
+    }
+    .cs-card:has(.cs-badge-feasibility) { border-inline-start-color: var(--bs-secondary); }
+    .cs-card:has(.cs-badge-startup)     { border-inline-start-color: var(--bs-info); }
+    .cs-card:has(.cs-badge-enrolment)   { border-inline-start-color: var(--bs-primary); }
+    .cs-card:has(.cs-badge-data)        { border-inline-start-color: var(--bs-warning); }
+    .cs-card:has(.cs-badge-report)      { border-inline-start-color: #7c3aed; }
+    .cs-card:has(.cs-badge-completed)   { border-inline-start-color: var(--bs-success); }
+
+    /* ---------- Chip (PI / sponsor) ---------- */
+    .cs-chip {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 9px;
+      border-radius: 6px;
+      background: rgba(var(--bs-base-color-rgb), .05);
+      color: var(--bs-body-color);
+      border: 1px solid var(--bs-border-color);
+    }
+
+    /* ---------- Progress bar: lebih tebal + warna dinamis by pct ---------- */
+    .cs-card .progress { height: 8px !important; background: rgba(var(--bs-base-color-rgb), .08); }
+    .cs-card .progress-bar { border-radius: 50px; }
+    .cs-card .progress-bar.cs-prog-low  { background-color: var(--bs-danger); }
+    .cs-card .progress-bar.cs-prog-mid  { background-color: var(--bs-warning); }
+    .cs-card .progress-bar.cs-prog-high { background-color: var(--bs-success); }
+
+    /* ---------- Link detail ---------- */
+    .cs-detail-link {
+      font-weight: 600;
+      border: 1px solid var(--bs-border-color);
+    }
+    .cs-detail-link:hover {
+      background-color: var(--bs-primary);
+      border-color: var(--bs-primary);
+      color: #fff !important;
+    }
+    body.role-viewer .cs-detail-link { display: none !important; }
+
+    /* ---------- KPI card: aksen warna di border atas ---------- */
+    #kpi-container .card { border-top: 3px solid transparent; }
+    #kpi-container .col-6:nth-child(1) .card { border-top-color: var(--bs-primary); }
+    #kpi-container .col-6:nth-child(2) .card { border-top-color: var(--bs-warning); }
+    #kpi-container .col-6:nth-child(3) .card { border-top-color: var(--bs-info); }
+    #kpi-container .col-6:nth-child(4) .card { border-top-color: var(--bs-success); }
+
+    /* ---------- Empty state icon ---------- */
+    #projects-grid .bx-calendar-check { opacity: .5; }
+  </style>
+</head>
+<body data-initial-page="penelitianKlinis">
+
+  <div class="layout-wrapper layout-content-navbar">
+    <div class="layout-container">
+
+      <!-- Menu -->
+      <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+        <div class="app-brand demo">
+          <a href="my-dashboard.html" class="app-brand-link">
+            <span class="app-brand-text demo menu-text fw-bold ms-2" data-i18n="brandSub">ResearchOps</span>
+          </a>
+          <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
+            <i class="bx bx-chevron-left d-block d-xl-none align-middle"></i>
+          </a>
+        </div>
+
+        <div class="menu-divider mt-0"></div>
+        <div class="menu-inner-shadow"></div>
+
+        <ul class="menu-inner py-1">
+          <li class="menu-header small text-uppercase">
+            <span class="menu-header-text" data-i18n="menu">Menu</span>
+          </li>
+
+          <li class="menu-item" data-page="myDashboard">
+            <a href="my-dashboard.html" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-home-smile"></i>
+              <div class="text-truncate" data-i18n="navMyDash">Dashboard Saya</div>
+            </a>
+          </li>
+
+          <li class="menu-item active" data-page="penelitianKlinis">
+            <a href="penelitian-klinis.html" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-plus-medical"></i>
+              <div class="text-truncate" data-i18n="navClinical">Penelitian Klinis</div>
+            </a>
+          </li>
+
+          <li class="menu-item" data-page="tracker">
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
+              <i class="menu-icon tf-icons bx bx-task"></i>
+              <div class="text-truncate" data-i18n="navTracker">Project Tracker</div>
+            </a>
+            <ul class="menu-sub">
+              <li class="menu-item"><a href="tracker-overview.html" class="menu-link" data-cat="all" data-i18n="subOverview">Overview</a></li>
+              <li class="menu-item"><a href="tracker-vaskular.html" class="menu-link" data-cat="vaskular" data-i18n="subVascular">Vaskular</a></li>
+              <li class="menu-item"><a href="tracker-non-vaskular.html" class="menu-link" data-cat="nonvaskular" data-i18n="subNonVascular">Non-Vaskular</a></li>
+              <li class="menu-item"><a href="tracker-paper.html" class="menu-link" data-cat="paper" data-i18n="subPaper">Paper</a></li>
+              <li class="menu-item"><a href="tracker-lain-lain.html" class="menu-link" data-cat="lainlain" data-i18n="subOther">Lain-lain</a></li>
+              <li class="menu-item"><a href="tracker-grant-log.html" class="menu-link" data-cat="grant" data-i18n="subGrant">Grant Log</a></li>
+              <li class="menu-item"><a href="tracker-feasibility.html" class="menu-link" data-cat="feasibility" data-i18n="subFeasibility">Feasibility Study Log</a></li>
+            </ul>
+          </li>
+
+          <li class="menu-item" data-page="projectTimeline">
+            <a href="project-timeline.html" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-time-five"></i>
+              <div class="text-truncate">Project Timeline</div>
+            </a>
+          </li>
+
+          <li class="menu-header small text-uppercase">
+            <span class="menu-header-text" data-i18n="admin">Administrasi</span>
+          </li>
+
+          <li class="menu-item" data-page="userManagement">
+            <a href="manajemen-user.html" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-user-check"></i>
+              <div class="text-truncate" data-i18n="navUserMgmt">Manajemen User</div>
+              <span class="badge bg-label-primary rounded-pill ms-auto">Admin</span>
+            </a>
+          </li>
+        </ul>
+      </aside>
+      <!-- / Menu -->
+
+      <div class="layout-page">
+        <!-- Navbar -->
+        <nav class="layout-navbar container-xxl navbar-detached navbar navbar-expand-xl align-items-center bg-navbar-theme" id="layout-navbar">
+          <div class="layout-menu-toggle navbar-nav align-items-xl-center me-4 me-xl-0 d-xl-none">
+            <a class="nav-item nav-link px-0 me-xl-6" href="javascript:void(0)">
+              <i class="icon-base bx bx-menu icon-md"></i>
+            </a>
+          </div>
+
+          <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
+            <div class="navbar-nav align-items-center">
+              <div class="nav-item d-flex align-items-center">
+                <i class="bx bx-search fs-4 lh-0"></i>
+                <input type="search" id="global-search" class="form-control border-0 shadow-none" data-i18n-placeholder="searchPlaceholder" placeholder="Cari project, paper, grant..." aria-label="Cari project, paper, grant" disabled />
+              </div>
+            </div>
+
+            <ul class="navbar-nav flex-row align-items-center ms-md-auto">
+              <!-- Demo role toggle -->
+              <li class="nav-item me-3 d-flex align-items-center">
+                <span class="text-body-secondary small me-2 d-none d-md-inline" data-i18n="demoRole">Demo peran:</span>
+                <div class="btn-group btn-group-sm" role="group" aria-label="Demo peran">
+                  <button type="button" id="btn-viewer" class="btn btn-outline-primary" onclick="setRole('viewer')">Viewer</button>
+                  <button type="button" id="btn-admin" class="btn btn-outline-primary active" onclick="setRole('admin')">Admin</button>
+                </div>
+              </li>
+              <!-- Lang toggle -->
+              <li class="nav-item me-3">
+                <div class="btn-group btn-group-sm" role="group" aria-label="Bahasa">
+                  <button type="button" id="btn-id" class="btn btn-outline-secondary active" onclick="setLang('id')">ID</button>
+                  <button type="button" id="btn-en" class="btn btn-outline-secondary" onclick="setLang('en')">EN</button>
+                </div>
+              </li>
+
+              <li class="nav-item navbar-dropdown dropdown-user dropdown">
+                <a class="nav-link dropdown-toggle hide-arrow p-0" href="javascript:void(0);" data-bs-toggle="dropdown">
+                  <div class="avatar avatar-online">
+                    <img src="../assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" />
+                  </div>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li>
+                    <a class="dropdown-item" href="javascript:void(0);">
+                      <div class="d-flex">
+                        <div class="flex-shrink-0 me-3">
+                          <div class="avatar avatar-online">
+                            <img src="../assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" />
+                          </div>
+                        </div>
+                        <div class="flex-grow-1">
+                          <h6 class="mb-0" id="navbar-user-name">dr. Rani Suryani</h6>
+                          <small class="text-body-secondary" id="role-caption">Admin</small>
+                        </div>
+                      </div>
+                    </a>
+                  </li>
+                  <li><div class="dropdown-divider my-1"></div></li>
+                  <li><a class="dropdown-item" href="javascript:void(0);"><i class="icon-base bx bx-user icon-md me-3"></i><span data-i18n="myProfile">Profil Saya</span></a></li>
+                  <li><a class="dropdown-item" href="javascript:void(0);"><i class="icon-base bx bx-cog icon-md me-3"></i><span data-i18n="settings">Pengaturan</span></a></li>
+                  <li><div class="dropdown-divider my-1"></div></li>
+                  <li><a class="dropdown-item" href="javascript:void(0);" onclick="RT.logout()"><i class="icon-base bx bx-power-off icon-md me-3"></i><span data-i18n="logout">Keluar</span></a></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </nav>
+        <!-- / Navbar -->
+
+        <div class="content-wrapper">
+          <div class="container-xxl flex-grow-1 container-p-y">
+
+            <div class="mb-4">
+              <h4 class="fw-bold mb-1" data-i18n="clinicalTitle">Penelitian Klinis</h4>
+              <p class="text-body-secondary mb-0" data-i18n="clinicalCaption">Kelola dan pantau semua penelitian klinis.</p>
+            </div>
+
+            <div class="card">
+              <div class="card-body">
+
+                <div class="d-flex justify-content-end mb-3">
+                  <a href="penelitian-klinis-tambah.html" class="btn btn-primary" id="btn-tambah-data" style="display:none;">
+                    <i class="bx bx-plus"></i> Tambah Data
+                  </a>
+                </div>
+
+                <div class="row g-3 mb-4" id="kpi-container">
+                  <div class="col-6 col-md-3">
+                    <div class="card h-100">
+                      <div class="card-body">
+                        <div class="d-flex align-items-center mb-2">
+                          <div class="avatar flex-shrink-0 me-3">
+                            <span class="avatar-initial rounded bg-label-primary"><i class="bx bx-spreadsheet"></i></span>
+                          </div>
+                          <span class="text-body-secondary">Total Penelitian</span>
+                        </div>
+                        <h4 class="mb-0" id="kpi-total">—</h4>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <div class="card h-100">
+                      <div class="card-body">
+                        <div class="d-flex align-items-center mb-2">
+                          <div class="avatar flex-shrink-0 me-3">
+                            <span class="avatar-initial rounded bg-label-warning"><i class="bx bx-file-blank"></i></span>
+                          </div>
+                          <span class="text-body-secondary">Review Agreement</span>
+                        </div>
+                        <h4 class="mb-0" id="kpi-review">—</h4>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <div class="card h-100">
+                      <div class="card-body">
+                        <div class="d-flex align-items-center mb-2">
+                          <div class="avatar flex-shrink-0 me-3">
+                            <span class="avatar-initial rounded bg-label-info"><i class="bx bx-play-circle"></i></span>
+                          </div>
+                          <span class="text-body-secondary">Ongoing</span>
+                        </div>
+                        <h4 class="mb-0" id="kpi-ongoing">—</h4>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <div class="card h-100">
+                      <div class="card-body">
+                        <div class="d-flex align-items-center mb-2">
+                          <div class="avatar flex-shrink-0 me-3">
+                            <span class="avatar-initial rounded bg-label-success"><i class="bx bx-file"></i></span>
+                          </div>
+                          <span class="text-body-secondary">Study Report</span>
+                        </div>
+                        <h4 class="mb-0" id="kpi-report">—</h4>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- TABS -->
+                <ul class="nav nav-pills mb-3">
+                  <li class="nav-item"><button type="button" class="nav-link active filter-chip" data-tab="daftar" onclick="switchTab('daftar')">Daftar Penelitian</button></li>
+                  <li class="nav-item"><button type="button" class="nav-link filter-chip" data-tab="charts" onclick="switchTab('charts')">Dashboard Charts</button></li>
+                </ul>
+
+                <!-- TAB 1: DAFTAR PENELITIAN -->
+                <div id="tab-daftar" class="tab-content" style="display:block;">
+                  <div id="loading" class="text-center text-secondary py-4">Memuat data...</div>
+                  <div id="main-content" style="display:none;">
+                    <div id="search-info" class="text-body-secondary mb-3" style="font-size:13px;"></div>
+                    <div class="row g-3" id="projects-grid"></div>
+                  </div>
+                </div>
+
+                <!-- TAB 2: DASHBOARD CHARTS -->
+                <div id="tab-charts" class="tab-content" style="display:none;">
+                  <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                      <div class="card h-100">
+                        <div class="card-header"><h5 class="mb-0">Status Enrolment</h5></div>
+                        <div class="card-body"><div id="statusChart"></div></div>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="card h-100">
+                        <div class="card-header"><h5 class="mb-0">Jenis Penelitian</h5></div>
+                        <div class="card-body"><div id="jenisChart"></div></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                      <div class="card h-100">
+                        <div class="card-header"><h5 class="mb-0">Tren per Tahun</h5></div>
+                        <div class="card-body"><div id="trenChart"></div></div>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="card h-100">
+                        <div class="card-header"><h5 class="mb-0">Top Sponsor</h5></div>
+                        <div class="card-body"><div id="sponsorChart"></div></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <div class="card h-100">
+                        <div class="card-header"><h5 class="mb-0">Penelitian per PI</h5></div>
+                        <div class="card-body"><div id="piChart"></div></div>
+                      </div>
+                    </div>
+                    <div class="col-md-6"></div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+
+          <footer class="content-footer footer bg-footer-theme">
+            <div class="container-xxl">
+              <div class="footer-container d-flex align-items-center justify-content-between py-4 flex-md-row flex-column">
+                <div>&copy; <script>document.write(new Date().getFullYear())</script>, ResearchOps</div>
+              </div>
+            </div>
+          </footer>
+          <div class="content-backdrop fade"></div>
+        </div>
+      </div>
+    </div>
+    <div class="layout-overlay layout-menu-toggle"></div>
+  </div>
+
+  <!-- Vendor JS -->
+  <script src="../assets/vendor/libs/jquery/jquery.js"></script>
+  <script src="../assets/vendor/libs/popper/popper.js"></script>
+  <script src="../assets/vendor/js/bootstrap.js"></script>
+  <script src="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+  <script src="../assets/vendor/js/menu.js"></script>
+  <script src="../assets/vendor/libs/apex-charts/apexcharts.js"></script>
+  <script src="../assets/js/main.js"></script>
+
+<script>
+
+var CLINICAL_STUDIES = {};
+var filtered = {};
+var apexInstances = {};
+var searchTimer = null;
+var showAllStudies = false;
+
+// =========================================================
+// UTIL
+// =========================================================
+function normalizeStr(s) {
+  return (s || '').toString().trim().toLowerCase();
+}
+
+function isRecent(updatedAt) {
+  if (!updatedAt) return false;
+  try {
+    var dt = new Date(updatedAt.replace(' ', 'T') + ':00');
+    return Math.floor((new Date() - dt) / 86400000) <= 7;
+  } catch(e) { return false; }
+}
+
+function daysAgo(updatedAt) {
+  if (!updatedAt) return 0;
+  try {
+    var dt = new Date(updatedAt.replace(' ', 'T') + ':00');
+    return Math.floor((new Date() - dt) / 86400000);
+  } catch(e) { return 0; }
+}
+
+// =========================================================
+// SEARCH
+// =========================================================
+function applySearch(query) {
+  query = normalizeStr(query);
+  if (!query) {
+    filtered = Object.assign({}, CLINICAL_STUDIES);
+  } else {
+    filtered = {};
+    for (var key in CLINICAL_STUDIES) {
+      var s = CLINICAL_STUDIES[key];
+      var judul = s.judul || [s.topic, s.research_type].filter(Boolean).join(' — ') || '';
+      var haystack = normalizeStr([key, judul, s.pi, s.sponsor].filter(Boolean).join(' '));
+      if (haystack.indexOf(query) !== -1) filtered[key] = s;
+    }
+  }
+  showAllStudies = query.length > 0; // saat mencari, tampilkan semua hasil, bukan hanya 7 hari terakhir
+  renderAll();
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  var searchInput = document.getElementById('global-search');
+  if (searchInput) {
+    searchInput.addEventListener('input', function (e) {
+      clearTimeout(searchTimer);
+      var val = e.target.value;
+      searchTimer = setTimeout(function () { applySearch(val); }, 250);
+    });
+  }
+});
+
+// =========================================================
+// TABS
+// =========================================================
+function switchTab(tabId) {
+  document.querySelectorAll('.filter-chip').forEach(function(t){ t.classList.remove('active'); });
+  document.querySelector('.filter-chip[data-tab="'+tabId+'"]').classList.add('active');
+  document.getElementById('tab-daftar').style.display = tabId === 'daftar' ? 'block' : 'none';
+  document.getElementById('tab-charts').style.display = tabId === 'charts' ? 'block' : 'none';
+  if (tabId === 'charts' && Object.keys(CLINICAL_STUDIES).length > 0) setTimeout(renderCharts, 300);
+}
+
+// =========================================================
+// LOAD DATA
+// =========================================================
+fetch("clinical-studies.json")
+  .then(function(res){ if(!res.ok) throw new Error("File tidak ditemukan"); return res.json(); })
+  .then(function(data){
+    CLINICAL_STUDIES = data;
+    filtered = Object.assign({}, CLINICAL_STUDIES);
+    document.getElementById("loading").style.display = "none";
+    document.getElementById("main-content").style.display = "block";
+
+    updateRoleBasedUI();
+    renderAll();
+
+    var searchInput = document.getElementById('global-search');
+    if (searchInput) searchInput.disabled = false;
+  })
+  .catch(function(err){
+    document.getElementById("loading").innerHTML =
+      '<span class="text-danger">Gagal memuat data: ' + escapeHtml(err.message) + '</span>';
+    console.error('[ResearchOps] Gagal memuat clinical-studies.json:', err);
+  });
+
+// =========================================================
+// ROLE-BASED UI
+// =========================================================
+function updateRoleBasedUI(){
+  var role = localStorage.getItem('userRole') || 'viewer';
+  var btn = document.getElementById('btn-tambah-data');
+  if (btn) btn.style.display = role === 'admin' ? '' : 'none';
+
+  // Toggle class di <body> supaya CSS bisa sembunyikan tombol
+  // "Lihat Detail" untuk role viewer, di mana pun kartu itu di-render.
+  document.body.classList.toggle('role-viewer', role !== 'admin');
+}
+document.addEventListener('roleChanged', updateRoleBasedUI);
+
+// =========================================================
+// RENDER: KPI + LIST + CHARTS
+// =========================================================
+function renderAll() {
+  updateKPI();
+  renderRows();
+  if (document.getElementById('tab-charts').style.display === 'block') renderCharts();
+}
+
+function updateKPI() {
+  var total=0, review=0, ongoing=0, report=0;
+  for (var key in filtered) {
+    var s = filtered[key];
+    total++;
+
+    var cta = normalizeStr(s.cta_status);
+    if (cta === 'under review by sponsor' || cta === 'under review by site') review++;
+
+    if (['Start-Up / Approval','Enrolment','Data Analysis'].indexOf(s.research_status) !== -1) ongoing++;
+
+    if (s.research_status === 'Study Report' || s.report_status === 'Ongoing') report++;
+  }
+  document.getElementById("kpi-total").textContent = total;
+  document.getElementById("kpi-review").textContent = review;
+  document.getElementById("kpi-ongoing").textContent = ongoing;
+  document.getElementById("kpi-report").textContent = report;
+}
+
+// Peta status penelitian -> label + class badge warna
+function statusBadge(status){
+  var map = {
+    'Feasibility':              { label: 'FEASIBILITY',   cls: 'cs-badge-feasibility' },
+    'Start-Up / Approval':      { label: 'START-UP',      cls: 'cs-badge-startup' },
+    'Enrolment':                { label: 'ENROLMENT',     cls: 'cs-badge-enrolment' },
+    'Data Analysis':            { label: 'DATA ANALYSIS', cls: 'cs-badge-data' },
+    'Study Report':             { label: 'STUDY REPORT',  cls: 'cs-badge-report' },
+    'Publication / Completed':  { label: 'COMPLETED',     cls: 'cs-badge-completed' }
+  };
+  return map[status] || { label: 'OTHER', cls: 'cs-badge-other' };
+}
+
+// Warna progress bar mengikuti persentase capaian enrolment
+function progressColorClass(pct){
+  if (pct < 30) return 'cs-prog-low';
+  if (pct < 70) return 'cs-prog-mid';
+  return 'cs-prog-high';
+}
+
+function showAllStudiesNow(){
+  showAllStudies = true;
+  renderRows();
+}
+
+function renderRows() {
+  var grid = document.getElementById("projects-grid");
+  var info = document.getElementById("search-info");
+
+  var allItems = [];
+  for (var key in filtered) allItems.push({ id: key, data: filtered[key] });
+
+  var items = showAllStudies
+    ? allItems
+    : allItems.filter(function(it){ return isRecent(it.data.updated_at); });
+
+  items.sort(function(a,b){ return new Date(b.data.updated_at) - new Date(a.data.updated_at); });
+
+  if (items.length === 0) {
+    info.innerHTML = '';
+    grid.innerHTML =
+      '<div class="col-12 text-center py-5">' +
+        '<i class="bx bx-calendar-check" style="font-size:40px;color:var(--bs-secondary-color, #8A94A0);"></i>' +
+        '<div class="fw-semibold mb-1 mt-2">Belum ada pembaruan dalam 7 hari terakhir</div>' +
+        '<div class="text-secondary mb-3" style="font-size:13px;">Total ada ' + allItems.length + ' penelitian tercatat. Tampilkan semuanya, atau gunakan pencarian di atas.</div>' +
+        '<button type="button" class="btn btn-outline-primary" onclick="showAllStudiesNow()">Tampilkan semua ' + allItems.length + ' penelitian</button>' +
+      '</div>';
+    return;
+  }
+
+  info.innerHTML = showAllStudies
+    ? 'Menampilkan <strong>' + items.length + '</strong> dari <strong>' + allItems.length + '</strong> penelitian'
+    : 'Menampilkan <strong>' + items.length + '</strong> penelitian yang diperbarui 7 hari terakhir dari total ' + allItems.length;
+
+  grid.innerHTML = items.map(function(item){
+    var s = item.data;
+    var target = parseInt(s.enrolment_target) || 0;
+    var actual = parseInt(s.enrolment_actual) || 0;
+    var pct = target > 0 ? Math.round((actual/target)*100) : 0;
+    var badge = statusBadge(s.research_status);
+    var progCls = progressColorClass(pct);
+    var judul = s.judul || [s.topic, s.research_type].filter(Boolean).join(' — ') || item.id;
+
+    return '<div class="col-12 col-sm-6 col-lg-4">' +
+      '<div class="card h-100 cs-card"><div class="card-body">' +
+        '<div class="d-flex justify-content-between align-items-start mb-2">' +
+          '<span class="text-secondary" style="font-size:11px;">' + escapeHtml(s.year) + '</span>' +
+          '<span class="status-pill ' + badge.cls + '">' + badge.label + '</span>' +
+        '</div>' +
+        '<div class="fw-bold mb-1" style="font-size:14px;">' + escapeHtml(item.id) + '</div>' +
+        '<div class="text-secondary mb-2" style="font-size:12px;">' + escapeHtml(judul) + '</div>' +
+        '<div class="d-flex flex-wrap gap-1 mb-2">' +
+          '<span class="cs-chip">PI: ' + escapeHtml(s.pi) + '</span>' +
+          '<span class="cs-chip">' + escapeHtml(s.sponsor) + '</span>' +
+        '</div>' +
+        '<div class="progress" style="height:8px;">' +
+          '<div class="progress-bar ' + progCls + '" role="progressbar" style="width:' + pct + '%;"></div>' +
+        '</div>' +
+        '<div class="d-flex justify-content-between mt-1" style="font-size:11px;color:var(--text-muted);">' +
+          '<span>' + pct + '% selesai</span><span>' + actual + '/' + target + '</span>' +
+        '</div>' +
+        '<a href="detail-penelitian.html?id=' + encodeURIComponent(item.id) + '" class="btn btn-light btn-sm w-100 mt-3 cs-detail-link">Lihat / Update Detail &rarr;</a>' +
+      '</div></div>' +
+    '</div>';
+  }).join('');
+}
+
+// =========================================================
+// CHARTS
+// =========================================================
+function renderCharts() {
+  for (var k in apexInstances) { try { apexInstances[k].destroy(); } catch(e){} }
+  apexInstances = {};
+
+  var STATUS_COLORS = { 'Not Started': '#a1acb8', 'Ongoing': '#696cff', 'Completed': '#22c55e' };
+
+  var enrolStatuses = ['Not Started','Ongoing','Completed'];
+  var enrolData = enrolStatuses.map(function(st){
+    var c=0; for (var k in filtered) if (filtered[k].enrolment_status===st) c++; return c;
+  });
+  apexInstances.status = new ApexCharts(document.getElementById("statusChart"), {
+    chart:{type:"donut",height:280,fontFamily:"Public Sans, sans-serif"},
+    series: enrolData, labels: enrolStatuses,
+    colors: enrolStatuses.map(function(s){return STATUS_COLORS[s];}),
+    legend:{position:"bottom"}
+  });
+  apexInstances.status.render();
+
+  var jenisMap = {};
+  for (var k in filtered) { var j = filtered[k].research_type || 'Lainnya'; jenisMap[j] = (jenisMap[j]||0)+1; }
+  apexInstances.jenis = new ApexCharts(document.getElementById("jenisChart"), {
+    chart:{type:"pie",height:280,fontFamily:"Public Sans, sans-serif"},
+    series: Object.values(jenisMap), labels: Object.keys(jenisMap),
+    colors: ['#696cff','#03c3ec','#ffab00','#22c55e'],
+    legend:{position:"bottom"}
+  });
+  apexInstances.jenis.render();
+
+  var yearMap = {};
+  for (var k in filtered) { var y = filtered[k].year || 0; yearMap[y] = (yearMap[y]||0)+1; }
+  var years = Object.keys(yearMap).sort();
+  apexInstances.tren = new ApexCharts(document.getElementById("trenChart"), {
+    chart:{type:"line",height:280,fontFamily:"Public Sans, sans-serif"},
+    series:[{name:"Jumlah",data: years.map(function(y){return yearMap[y];})}],
+    xaxis:{categories: years}, colors:["#696cff"], stroke:{curve:'smooth',width:3}
+  });
+  apexInstances.tren.render();
+
+  // Catatan: tipe chart "funnel" tidak didukung ApexCharts versi standar,
+  // diganti menjadi bar chart horizontal (type "bar" + horizontal:true).
+  var spCount = {};
+  for (var k in filtered) { var sp = filtered[k].sponsor || 'Unknown'; spCount[sp] = (spCount[sp]||0)+1; }
+  var spSorted = Object.entries(spCount).sort(function(a,b){return b[1]-a[1];}).slice(0,10);
+  apexInstances.sponsor = new ApexCharts(document.getElementById("sponsorChart"), {
+    chart:{type:"bar",height:Math.max(280,36*spSorted.length+80),fontFamily:"Public Sans, sans-serif"},
+    plotOptions:{ bar:{ horizontal:true, borderRadius:4 } },
+    series:[{name:"Jumlah",data: spSorted.map(function(x){return x[1];})}],
+    xaxis:{categories: spSorted.map(function(x){return x[0];})},
+    colors: ['#696cff'],
+    dataLabels:{ enabled:true }
+  });
+  apexInstances.sponsor.render();
+
+  var piCount = {};
+  for (var k in filtered) { var pi = filtered[k].pi || 'Unknown'; piCount[pi] = (piCount[pi]||0)+1; }
+  var piSorted = Object.entries(piCount).sort(function(a,b){return b[1]-a[1];}).slice(0,10);
+  apexInstances.pi = new ApexCharts(document.getElementById("piChart"), {
+    chart:{type:"bar",height:Math.max(280,36*piSorted.length+80),fontFamily:"Public Sans, sans-serif"},
+    plotOptions:{ bar:{ horizontal:true, borderRadius:4 } },
+    series:[{name:"Jumlah",data: piSorted.map(function(x){return x[1];})}],
+    xaxis:{categories: piSorted.map(function(x){return x[0];})},
+    colors: ['#03c3ec'],
+    dataLabels:{ enabled:true }
+  });
+  apexInstances.pi.render();
+}
+</script>
+
+</body>
+</html>

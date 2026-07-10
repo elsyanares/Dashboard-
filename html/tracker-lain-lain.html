@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResearchOps — Project Tracker Lain-lain</title>
+
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/vendor/fonts/iconify-icons.css" />
+  <link rel="stylesheet" href="../assets/vendor/css/core.css" />
+  <link rel="stylesheet" href="../assets/css/demo.css" />
+  <link rel="stylesheet" href="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+  <script src="../assets/vendor/js/helpers.js"></script>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/tracker-shared.js"></script>
+</head>
+<body data-initial-page="tracker" data-initial-cat="lain-lain">
+
+  <div class="layout-wrapper layout-content-navbar">
+    <div class="layout-container">
+
+      <!-- Menu -->
+      <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+        <div class="app-brand demo">
+          <a href="my-dashboard.html" class="app-brand-link">
+            <span class="app-brand-text demo menu-text fw-bold ms-2" data-i18n="brandSub">ResearchOps</span>
+          </a>
+          <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
+            <i class="bx bx-chevron-left d-block d-xl-none align-middle"></i>
+          </a>
+        </div>
+
+        <div class="menu-divider mt-0"></div>
+        <div class="menu-inner-shadow"></div>
+
+        <ul class="menu-inner py-1">
+          <li class="menu-header small text-uppercase">
+            <span class="menu-header-text" data-i18n="menu">Menu</span>
+          </li>
+
+          <li class="menu-item" data-page="myDashboard">
+            <a href="my-dashboard.html" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-home-smile"></i>
+              <div class="text-truncate" data-i18n="navMyDash">Dashboard Saya</div>
+            </a>
+          </li>
+
+          <li class="menu-item" data-page="penelitianKlinis">
+            <a href="penelitian-klinis.html" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-plus-medical"></i>
+              <div class="text-truncate" data-i18n="navClinical">Penelitian Klinis</div>
+            </a>
+          </li>
+
+          <li class="menu-item open active" data-page="tracker">
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
+              <i class="menu-icon tf-icons bx bx-task"></i>
+              <div class="text-truncate" data-i18n="navTracker">Project Tracker</div>
+            </a>
+            <ul class="menu-sub">
+              <li class="menu-item"><a href="tracker-overview.html" class="menu-link" data-cat="all" data-i18n="subOverview">Overview</a></li>
+              <li class="menu-item"><a href="tracker-vaskular.html" class="menu-link" data-cat="vaskular" data-i18n="subVascular">Vaskular</a></li>
+              <li class="menu-item"><a href="tracker-non-vaskular.html" class="menu-link" data-cat="non-vaskular" data-i18n="subNonVascular">Non-Vaskular</a></li>
+              <li class="menu-item"><a href="tracker-paper.html" class="menu-link" data-cat="paper" data-i18n="subPaper">Paper</a></li>
+              <li class="menu-item active"><a href="tracker-lain-lain.html" class="menu-link" data-cat="lain-lain" data-i18n="subOther">Lain-lain</a></li>
+              <li class="menu-item"><a href="tracker-grant-log.html" class="menu-link" data-cat="grant" data-i18n="subGrant">Grant Log</a></li>
+              <li class="menu-item"><a href="tracker-feasibility.html" class="menu-link" data-cat="feasibility" data-i18n="subFeasibility">Feasibility Study Log</a></li>
+            </ul>
+          </li>
+
+          <li class="menu-header small text-uppercase">
+            <span class="menu-header-text" data-i18n="admin">Administrasi</span>
+          </li>
+
+          <li class="menu-item" data-page="userManagement">
+            <a href="manajemen-user.html" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-user-check"></i>
+              <div class="text-truncate" data-i18n="navUserMgmt">Manajemen User</div>
+              <span class="badge bg-label-primary rounded-pill ms-auto">Admin</span>
+            </a>
+          </li>
+        </ul>
+      </aside>
+      <!-- / Menu -->
+
+      <div class="layout-page">
+        <!-- Navbar -->
+        <nav class="layout-navbar container-xxl navbar-detached navbar navbar-expand-xl align-items-center bg-navbar-theme" id="layout-navbar">
+          <div class="layout-menu-toggle navbar-nav align-items-xl-center me-4 me-xl-0 d-xl-none">
+            <a class="nav-item nav-link px-0 me-xl-6" href="javascript:void(0)">
+              <i class="icon-base bx bx-menu icon-md"></i>
+            </a>
+          </div>
+
+          <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
+            <div class="navbar-nav align-items-center">
+              <div class="nav-item d-flex align-items-center">
+                <i class="bx bx-search fs-4 lh-0"></i>
+                <input type="search" id="global-search" class="form-control border-0 shadow-none" placeholder="Cari project, paper, grant..." aria-label="Cari project, paper, grant" />
+              </div>
+            </div>
+
+            <ul class="navbar-nav flex-row align-items-center ms-md-auto">
+              <li class="nav-item me-3 d-flex align-items-center">
+                <span class="text-body-secondary small me-2 d-none d-md-inline">Demo peran:</span>
+                <div class="btn-group btn-group-sm" role="group" aria-label="Demo peran">
+                  <button type="button" id="btn-viewer" class="btn btn-outline-primary" onclick="setRole('viewer')">Viewer</button>
+                  <button type="button" id="btn-admin" class="btn btn-outline-primary active" onclick="setRole('admin')">Admin</button>
+                </div>
+              </li>
+              <li class="nav-item me-3">
+                <div class="btn-group btn-group-sm" role="group" aria-label="Bahasa">
+                  <button type="button" id="btn-id" class="btn btn-outline-secondary active" onclick="setLang('id')">ID</button>
+                  <button type="button" id="btn-en" class="btn btn-outline-secondary" onclick="setLang('en')">EN</button>
+                </div>
+              </li>
+
+              <li class="nav-item navbar-dropdown dropdown-user dropdown">
+                <a class="nav-link dropdown-toggle hide-arrow p-0" href="javascript:void(0);" data-bs-toggle="dropdown">
+                  <div class="avatar avatar-online">
+                    <img src="../assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" />
+                  </div>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li>
+                    <a class="dropdown-item" href="javascript:void(0);">
+                      <div class="d-flex">
+                        <div class="flex-shrink-0 me-3">
+                          <div class="avatar avatar-online">
+                            <img src="../assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" />
+                          </div>
+                        </div>
+                        <div class="flex-grow-1">
+                          <h6 class="mb-0">dr. Rani Suryani</h6>
+                          <small class="text-body-secondary" id="role-caption">Admin</small>
+                        </div>
+                      </div>
+                    </a>
+                  </li>
+                  <li><div class="dropdown-divider my-1"></div></li>
+                  <li><a class="dropdown-item" href="javascript:void(0);"><i class="icon-base bx bx-user icon-md me-3"></i>Profil Saya</a></li>
+                  <li><a class="dropdown-item" href="javascript:void(0);"><i class="icon-base bx bx-cog icon-md me-3"></i>Pengaturan</a></li>
+                  <li><div class="dropdown-divider my-1"></div></li>
+                  <li><a class="dropdown-item" href="javascript:void(0);"><i class="icon-base bx bx-power-off icon-md me-3"></i>Keluar</a></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </nav>
+        <!-- / Navbar -->
+
+        <div class="content-wrapper">
+          <div class="container-xxl flex-grow-1 container-p-y">
+
+            <div class="mb-4 d-flex justify-content-between align-items-start flex-wrap gap-2">
+              <div>
+                <h4 class="fw-bold mb-1">Project Tracker — Lain-lain</h4>
+                <p class="text-body-secondary mb-0">Daftar penelitian lain-lain beserta perkembangan dan catatan rapat terakhir.</p>
+              </div>
+              <button type="button" class="btn btn-primary" id="btn-tambah-data" onclick="openFormModal()">
+                <i class="bx bx-plus"></i> Tambah Data
+              </button>
+            </div>
+
+            <div class="card">
+              <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Data Project Lain-lain</h5>
+                <span class="text-body-secondary" id="row-count">0 data</span>
+              </div>
+              <div class="table-responsive">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>No.</th>
+                      <th>Tanggal Entry</th>
+                      <th>Studi</th>
+                      <th>Peneliti Utama</th>
+                      <th>Sponsor/CRO</th>
+                      <th>PJ</th>
+                      <th>Status</th>
+                      <th>Update Terakhir</th>
+                      <th>Catatan Rapat Terakhir</th>
+                      <th class="text-end">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tracker-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+
+          <footer class="content-footer footer bg-footer-theme">
+            <div class="container-xxl">
+              <div class="footer-container d-flex align-items-center justify-content-between py-4 flex-md-row flex-column">
+                <div>&copy; <script>document.write(new Date().getFullYear())</script>, ResearchOps</div>
+              </div>
+            </div>
+          </footer>
+          <div class="content-backdrop fade"></div>
+        </div>
+      </div>
+    </div>
+    <div class="layout-overlay layout-menu-toggle"></div>
+  </div>
+
+  <!-- ===== MODAL: TAMBAH / EDIT DATA ===== -->
+  <div class="modal fade" id="formModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="formModalTitle">Tambah Data Lain-lain</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="form-tracker" onsubmit="return saveForm(event)">
+            <input type="hidden" id="f-id" />
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label" for="f-tanggal">Tanggal Entry <span class="text-danger">*</span></label>
+                <input type="date" id="f-tanggal" class="form-control" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="f-status">Status <span class="text-danger">*</span></label>
+                <select id="f-status" class="form-select" required>
+                  <option value="Perencanaan">Perencanaan</option>
+                  <option value="Persiapan">Persiapan</option>
+                  <option value="Berjalan">Berjalan</option>
+                  <option value="Selesai">Selesai</option>
+                  <option value="Dibatalkan">Dibatalkan</option>
+                  <option value="On Hold">On Hold</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="f-studi">Studi <span class="text-danger">*</span></label>
+                <input type="text" id="f-studi" class="form-control" placeholder="Judul / nama studi" required />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="f-peneliti">Peneliti Utama <span class="text-danger">*</span></label>
+                <input type="text" id="f-peneliti" class="form-control" placeholder="dr. Nama, Sp.XX" required />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="f-sponsor">Sponsor/CRO</label>
+                <input type="text" id="f-sponsor" class="form-control" placeholder="e.g. Pfizer / ICON" />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="f-pj">PJ</label>
+                <input type="text" id="f-pj" class="form-control" placeholder="Nama penanggung jawab" />
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">Batal</button>
+          <button type="submit" form="form-tracker" class="btn btn-primary">Simpan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: TAMBAH UPDATE / CATATAN RAPAT ===== -->
+  <div class="modal fade" id="noteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="noteModalTitle">Tambah Update</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="form-note" onsubmit="return saveNote(event)">
+            <input type="hidden" id="n-id" />
+            <input type="hidden" id="n-type" />
+            <div class="mb-3">
+              <label class="form-label" for="n-tanggal">Tanggal</label>
+              <input type="date" id="n-tanggal" class="form-control" required />
+            </div>
+            <div class="mb-1">
+              <label class="form-label" for="n-isi">Isi</label>
+              <textarea id="n-isi" class="form-control" rows="3" required></textarea>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">Batal</button>
+          <button type="submit" form="form-note" class="btn btn-primary">Simpan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: RIWAYAT UPDATE & CATATAN RAPAT ===== -->
+  <div class="modal fade" id="historyModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Riwayat</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <h6 class="mb-2">Update</h6>
+          <ul class="list-group mb-4" id="history-updates"></ul>
+          <h6 class="mb-2">Catatan Rapat</h6>
+          <ul class="list-group" id="history-notes"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vendor JS -->
+  <script src="../assets/vendor/libs/jquery/jquery.js"></script>
+  <script src="../assets/vendor/libs/popper/popper.js"></script>
+  <script src="../assets/vendor/js/bootstrap.js"></script>
+  <script src="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+  <script src="../assets/vendor/js/menu.js"></script>
+
+  <!-- Custom JS -->
+  <script src="../assets/js/main.js"></script>
+
+  <script>
+  // =====================================================================
+  // TRACKER LAIN-LAIN — memakai tracker-shared.js (RT) sehingga data
+  // tersimpan di localStorage dan bisa dibaca gabungan oleh Overview.
+  // =====================================================================
+  var CAT = 'lain-lain';
+  var escapeHtml = RT.escapeHtml;
+  var formatTanggal = RT.formatTanggal;
+  var lastEntry = RT.lastEntry;
+  var isAdmin = RT.isAdmin;
+
+  var STATUS_BADGE = {
+    'Perencanaan': 'bg-label-secondary',
+    'Persiapan': 'bg-label-info',
+    'Berjalan': 'bg-label-primary',
+    'Selesai': 'bg-label-success',
+    'Dibatalkan': 'bg-label-danger',
+    'On Hold': 'bg-label-warning'
+  };
+
+  function renderTracker() {
+    var tbody = document.getElementById('tracker-body');
+    var trackerData = RT.getData(CAT);
+    var rows = trackerData.slice().sort(function(a, b){ return new Date(b.tanggal_entry) - new Date(a.tanggal_entry); });
+
+    document.getElementById('row-count').textContent = rows.length + ' data';
+
+    tbody.innerHTML = rows.map(function(item, idx) {
+      var badgeClass = STATUS_BADGE[item.status] || 'bg-label-secondary';
+      var lastUpdate = lastEntry(item.updates);
+      var lastNote = lastEntry(item.notes);
+
+      var updateCell = lastUpdate
+        ? '<div style="font-size:12.5px;">' + escapeHtml(lastUpdate.isi) + '</div><small class="text-body-secondary">' + formatTanggal(lastUpdate.tanggal) + '</small>'
+        : '<span class="text-body-secondary">—</span>';
+
+      var noteCell = lastNote
+        ? '<div style="font-size:12.5px;">' + escapeHtml(lastNote.isi) + '</div><small class="text-body-secondary">' + formatTanggal(lastNote.tanggal) + '</small>'
+        : '<span class="text-body-secondary">—</span>';
+
+      return '<tr>' +
+        '<td>' + (idx + 1) + '</td>' +
+        '<td>' + formatTanggal(item.tanggal_entry) + '</td>' +
+        '<td style="min-width:220px;">' + escapeHtml(item.studi) + '</td>' +
+        '<td>' + escapeHtml(item.peneliti_utama) + '</td>' +
+        '<td>' + escapeHtml(item.sponsor_cro) + '</td>' +
+        '<td>' + escapeHtml(item.pj) + '</td>' +
+        '<td><span class="badge ' + badgeClass + '">' + escapeHtml(item.status) + '</span></td>' +
+        '<td style="min-width:180px;">' + updateCell + '</td>' +
+        '<td style="min-width:180px;">' + noteCell + '</td>' +
+        '<td class="text-end" style="white-space:nowrap;">' +
+          '<div class="dropdown">' +
+            '<button class="btn btn-sm btn-icon" data-bs-toggle="dropdown"><i class="bx bx-dots-vertical-rounded"></i></button>' +
+            '<ul class="dropdown-menu dropdown-menu-end">' +
+              '<li><a class="dropdown-item" href="javascript:void(0);" onclick="openFormModal(' + item.id + ')"><i class="bx bx-edit-alt me-2"></i>Edit</a></li>' +
+              '<li><a class="dropdown-item" href="javascript:void(0);" onclick="openNoteModal(' + item.id + ",'update'" + ')"><i class="bx bx-message-square-add me-2"></i>Tambah Update</a></li>' +
+              '<li><a class="dropdown-item" href="javascript:void(0);" onclick="openNoteModal(' + item.id + ",'note'" + ')"><i class="bx bx-note me-2"></i>Tambah Catatan Rapat</a></li>' +
+              '<li><a class="dropdown-item" href="javascript:void(0);" onclick="openHistoryModal(' + item.id + ')"><i class="bx bx-history me-2"></i>Lihat Riwayat</a></li>' +
+              '<li><hr class="dropdown-divider"></li>' +
+              '<li><a class="dropdown-item text-danger" href="javascript:void(0);" onclick="deleteRow(' + item.id + ')"><i class="bx bx-trash me-2"></i>Hapus</a></li>' +
+            '</ul>' +
+          '</div>' +
+        '</td>' +
+      '</tr>';
+    }).join('') || '<tr><td colspan="10" class="text-center text-body-secondary py-4">Belum ada data.</td></tr>';
+  }
+
+  // ---------- CRUD data utama ----------
+  function openFormModal(id) {
+    var modalEl = document.getElementById('formModal');
+    var modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+    var form = document.getElementById('form-tracker');
+    form.reset();
+    document.getElementById('f-id').value = '';
+
+    if (id) {
+      var item = RT.getData(CAT).find(function(x){ return x.id === id; });
+      if (item) {
+        document.getElementById('formModalTitle').textContent = 'Edit Data Lain-lain';
+        document.getElementById('f-id').value = item.id;
+        document.getElementById('f-tanggal').value = item.tanggal_entry;
+        document.getElementById('f-status').value = item.status;
+        document.getElementById('f-studi').value = item.studi;
+        document.getElementById('f-peneliti').value = item.peneliti_utama;
+        document.getElementById('f-sponsor').value = item.sponsor_cro;
+        document.getElementById('f-pj').value = item.pj;
+      }
+    } else {
+      document.getElementById('formModalTitle').textContent = 'Tambah Data Lain-lain';
+    }
+    modal.show();
+  }
+
+  function saveForm(event) {
+    event.preventDefault();
+    var id = document.getElementById('f-id').value;
+    var payload = {
+      tanggal_entry: document.getElementById('f-tanggal').value,
+      status: document.getElementById('f-status').value,
+      studi: document.getElementById('f-studi').value.trim(),
+      peneliti_utama: document.getElementById('f-peneliti').value.trim(),
+      sponsor_cro: document.getElementById('f-sponsor').value.trim(),
+      pj: document.getElementById('f-pj').value.trim()
+    };
+
+    var data = RT.getData(CAT);
+    if (id) {
+      var item = data.find(function(x){ return x.id === Number(id); });
+      if (item) Object.assign(item, payload);
+    } else {
+      payload.id = RT.nextId(data);
+      payload.updates = [];
+      payload.notes = [];
+      data.push(payload);
+    }
+    RT.setData(CAT, data);
+
+    bootstrap.Modal.getInstance(document.getElementById('formModal')).hide();
+    renderTracker();
+    return false;
+  }
+
+  function deleteRow(id) {
+    if (!confirm('Hapus data ini? Tindakan ini tidak bisa dibatalkan.')) return;
+    var data = RT.getData(CAT).filter(function(x){ return x.id !== id; });
+    RT.setData(CAT, data);
+    renderTracker();
+  }
+
+  // ---------- Tambah Update / Catatan Rapat ----------
+  function openNoteModal(id, type) {
+    document.getElementById('n-id').value = id;
+    document.getElementById('n-type').value = type;
+    document.getElementById('noteModalTitle').textContent = type === 'update' ? 'Tambah Update' : 'Tambah Catatan Rapat';
+    document.getElementById('form-note').reset();
+    document.getElementById('n-tanggal').valueAsDate = new Date();
+    bootstrap.Modal.getOrCreateInstance(document.getElementById('noteModal')).show();
+  }
+
+  function saveNote(event) {
+    event.preventDefault();
+    var id = Number(document.getElementById('n-id').value);
+    var type = document.getElementById('n-type').value;
+    var entry = {
+      tanggal: document.getElementById('n-tanggal').value,
+      isi: document.getElementById('n-isi').value.trim()
+    };
+    var data = RT.getData(CAT);
+    var item = data.find(function(x){ return x.id === id; });
+    if (item) {
+      if (type === 'update') item.updates.push(entry);
+      else item.notes.push(entry);
+      RT.setData(CAT, data);
+    }
+    bootstrap.Modal.getInstance(document.getElementById('noteModal')).hide();
+    renderTracker();
+    return false;
+  }
+
+  // ---------- Riwayat ----------
+  function openHistoryModal(id) {
+    var item = RT.getData(CAT).find(function(x){ return x.id === id; });
+    if (!item) return;
+
+    var sortedUpdates = item.updates.slice().sort(function(a,b){ return new Date(b.tanggal) - new Date(a.tanggal); });
+    var sortedNotes = item.notes.slice().sort(function(a,b){ return new Date(b.tanggal) - new Date(a.tanggal); });
+
+    document.getElementById('history-updates').innerHTML = sortedUpdates.length
+      ? sortedUpdates.map(function(u){
+          return '<li class="list-group-item"><small class="text-body-secondary d-block mb-1">' + formatTanggal(u.tanggal) + '</small>' + escapeHtml(u.isi) + '</li>';
+        }).join('')
+      : '<li class="list-group-item text-body-secondary">Belum ada update.</li>';
+
+    document.getElementById('history-notes').innerHTML = sortedNotes.length
+      ? sortedNotes.map(function(n){
+          return '<li class="list-group-item"><small class="text-body-secondary d-block mb-1">' + formatTanggal(n.tanggal) + '</small>' + escapeHtml(n.isi) + '</li>';
+        }).join('')
+      : '<li class="list-group-item text-body-secondary">Belum ada catatan rapat.</li>';
+
+    bootstrap.Modal.getOrCreateInstance(document.getElementById('historyModal')).show();
+  }
+
+  document.addEventListener('DOMContentLoaded', renderTracker);
+  </script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResearchOps — Manajemen User</title>
+
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/vendor/fonts/iconify-icons.css" />
+  <link rel="stylesheet" href="../assets/vendor/css/core.css" />
+  <link rel="stylesheet" href="../assets/css/demo.css" />
+  <link rel="stylesheet" href="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+  <link rel="stylesheet" href="../assets/vendor/libs/apex-charts/apex-charts.css" />
+  <script src="../assets/vendor/js/helpers.js"></script>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/tracker-shared.js"></script>
+</head>
+<body data-initial-page="userManagement">
+
+  <div class="layout-wrapper layout-content-navbar">
+    <div class="layout-container">
+
+      <!-- Menu -->
+      <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+        <div class="app-brand demo">
+          <a href="my-dashboard.html" class="app-brand-link">
+            <span class="app-brand-text demo menu-text fw-bold ms-2" data-i18n="brandSub">ResearchOps</span>
+          </a>
+          <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
+            <i class="bx bx-chevron-left d-block d-xl-none align-middle"></i>
+          </a>
+        </div>
+
+        <div class="menu-divider mt-0"></div>
+        <div class="menu-inner-shadow"></div>
+
+        <ul class="menu-inner py-1">
+          <li class="menu-header small text-uppercase">
+            <span class="menu-header-text" data-i18n="menu">Menu</span>
+          </li>
+
+          <li class="menu-item" data-page="myDashboard">
+            <a href="my-dashboard.html" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-home-smile"></i>
+              <div class="text-truncate" data-i18n="navMyDash">Dashboard Saya</div>
+            </a>
+          </li>
+
+          <li class="menu-item" data-page="penelitianKlinis">
+            <a href="penelitian-klinis.html" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-plus-medical"></i>
+              <div class="text-truncate" data-i18n="navClinical">Penelitian Klinis</div>
+            </a>
+          </li>
+
+          <li class="menu-item" data-page="tracker">
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
+              <i class="menu-icon tf-icons bx bx-task"></i>
+              <div class="text-truncate" data-i18n="navTracker">Project Tracker</div>
+            </a>
+            <ul class="menu-sub">
+              <li class="menu-item"><a href="tracker-overview.html" class="menu-link" data-cat="all" data-i18n="subOverview">Overview</a></li>
+              <li class="menu-item"><a href="tracker-vaskular.html" class="menu-link" data-cat="vaskular" data-i18n="subVascular">Vaskular</a></li>
+              <li class="menu-item"><a href="tracker-non-vaskular.html" class="menu-link" data-cat="nonvaskular" data-i18n="subNonVascular">Non-Vaskular</a></li>
+              <li class="menu-item"><a href="tracker-paper.html" class="menu-link" data-cat="paper" data-i18n="subPaper">Paper</a></li>
+              <li class="menu-item"><a href="tracker-lain-lain.html" class="menu-link" data-cat="lainlain" data-i18n="subOther">Lain-lain</a></li>
+              <li class="menu-item"><a href="tracker-grant-log.html" class="menu-link" data-cat="grant" data-i18n="subGrant">Grant Log</a></li>
+              <li class="menu-item"><a href="tracker-feasibility.html" class="menu-link" data-cat="feasibility" data-i18n="subFeasibility">Feasibility Study Log</a></li>
+            </ul>
+          </li>
+
+          <li class="menu-header small text-uppercase">
+            <span class="menu-header-text" data-i18n="admin">Administrasi</span>
+          </li>
+
+          <li class="menu-item active" data-page="userManagement">
+            <a href="manajemen-user.html" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-user-check"></i>
+              <div class="text-truncate" data-i18n="navUserMgmt">Manajemen User</div>
+              <span class="badge bg-label-primary rounded-pill ms-auto">Admin</span>
+            </a>
+          </li>
+        </ul>
+      </aside>
+      <!-- / Menu -->
+
+      <div class="layout-page">
+        <!-- Navbar -->
+        <nav class="layout-navbar container-xxl navbar-detached navbar navbar-expand-xl align-items-center bg-navbar-theme" id="layout-navbar">
+          <div class="layout-menu-toggle navbar-nav align-items-xl-center me-4 me-xl-0 d-xl-none">
+            <a class="nav-item nav-link px-0 me-xl-6" href="javascript:void(0)">
+              <i class="icon-base bx bx-menu icon-md"></i>
+            </a>
+          </div>
+
+          <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
+            <div class="navbar-nav align-items-center">
+              <div class="nav-item d-flex align-items-center">
+                <i class="bx bx-search fs-4 lh-0"></i>
+                <input type="search" id="global-search" class="form-control border-0 shadow-none" data-i18n-placeholder="searchPlaceholder" placeholder="Cari project, paper, grant..." aria-label="Cari project, paper, grant" />
+              </div>
+            </div>
+
+            <ul class="navbar-nav flex-row align-items-center ms-md-auto">
+              <!-- Demo role toggle -->
+              <li class="nav-item me-3 d-flex align-items-center">
+                <span class="text-body-secondary small me-2 d-none d-md-inline" data-i18n="demoRole">Demo peran:</span>
+                <div class="btn-group btn-group-sm" role="group" aria-label="Demo peran">
+                  <button type="button" id="btn-viewer" class="btn btn-outline-primary" onclick="setRole('viewer')">Viewer</button>
+                  <button type="button" id="btn-admin" class="btn btn-outline-primary active" onclick="setRole('admin')">Admin</button>
+                </div>
+              </li>
+              <!-- Lang toggle -->
+              <li class="nav-item me-3">
+                <div class="btn-group btn-group-sm" role="group" aria-label="Bahasa">
+                  <button type="button" id="btn-id" class="btn btn-outline-secondary active" onclick="setLang('id')">ID</button>
+                  <button type="button" id="btn-en" class="btn btn-outline-secondary" onclick="setLang('en')">EN</button>
+                </div>
+              </li>
+
+              <li class="nav-item navbar-dropdown dropdown-user dropdown">
+                <a class="nav-link dropdown-toggle hide-arrow p-0" href="javascript:void(0);" data-bs-toggle="dropdown">
+                  <div class="avatar avatar-online">
+                    <img src="../assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" />
+                  </div>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li>
+                    <a class="dropdown-item" href="javascript:void(0);">
+                      <div class="d-flex">
+                        <div class="flex-shrink-0 me-3">
+                          <div class="avatar avatar-online">
+                            <img src="../assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" />
+                          </div>
+                        </div>
+                        <div class="flex-grow-1">
+                          <h6 class="mb-0">dr. Rani Suryani</h6>
+                          <small class="text-body-secondary" id="role-caption">Admin</small>
+                        </div>
+                      </div>
+                    </a>
+                  </li>
+                  <li><div class="dropdown-divider my-1"></div></li>
+                  <li><a class="dropdown-item" href="#"><i class="icon-base bx bx-user icon-md me-3"></i><span data-i18n="myProfile">Profil Saya</span></a></li>
+                  <li><a class="dropdown-item" href="#"><i class="icon-base bx bx-cog icon-md me-3"></i><span data-i18n="settings">Pengaturan</span></a></li>
+                  <li><div class="dropdown-divider my-1"></div></li>
+                  <li><a class="dropdown-item" href="#"><i class="icon-base bx bx-power-off icon-md me-3"></i><span data-i18n="logout">Keluar</span></a></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </nav>
+        <!-- / Navbar -->
+
+        <div class="content-wrapper">
+          <div class="container-xxl flex-grow-1 container-p-y">
+
+            <div class="mb-4">
+              <h4 class="fw-bold mb-1" id="greeting-title">Manajemen User</h4>
+              <p class="text-body-secondary mb-0" id="view-caption">Kelola permintaan akun baru dan hak akses tim.</p>
+            </div>
+
+            <div id="cat-filters" class="d-flex gap-2 mb-4" style="display:none;"></div>
+
+            <div id="dashboard-body" style="display:none;"></div>
+
+            <div id="locked-msg" class="alert alert-warning d-flex align-items-center mb-4" style="display:none;">
+              <i class="bx bx-lock-alt me-2"></i>
+              <span data-i18n="lockedMsg">Halaman ini hanya bisa diakses oleh Admin. Beralih ke mode Admin di kanan atas untuk melihatnya.</span>
+            </div>
+
+            <div id="usermgmt-body">
+              <div class="card mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                  <h5 class="mb-0" data-i18n="pendingTitle">Permintaan Akun Baru</h5>
+                  <span class="text-body-secondary" id="pending-count">2 menunggu</span>
+                </div>
+                <div class="table-responsive">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th data-i18n="colName">Nama</th>
+                        <th data-i18n="colEmail">Email</th>
+                        <th data-i18n="colRequested">Tanggal Daftar</th>
+                        <th data-i18n="colAction">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="pending-body"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                  <h5 class="mb-0" data-i18n="existingUsersTitle">Daftar User</h5>
+                  <span class="text-body-secondary" id="user-count">3 user</span>
+                </div>
+                <div class="table-responsive">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th data-i18n="colName">Nama</th>
+                        <th data-i18n="colEmail">Email</th>
+                        <th data-i18n="colRole">Role</th>
+                        <th data-i18n="colStatus">Status</th>
+                        <th data-i18n="colAction">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="user-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <footer class="content-footer footer bg-footer-theme">
+            <div class="container-xxl">
+              <div class="footer-container d-flex align-items-center justify-content-between py-4 flex-md-row flex-column">
+                <div>&copy; <script>document.write(new Date().getFullYear())</script>, ResearchOps</div>
+              </div>
+            </div>
+          </footer>
+          <div class="content-backdrop fade"></div>
+        </div>
+      </div>
+    </div>
+    <div class="layout-overlay layout-menu-toggle"></div>
+  </div>
+
+  <!-- Vendor JS -->
+  <script src="../assets/vendor/libs/jquery/jquery.js"></script>
+  <script src="../assets/vendor/libs/popper/popper.js"></script>
+  <script src="../assets/vendor/js/bootstrap.js"></script>
+  <script src="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+  <script src="../assets/vendor/js/menu.js"></script>
+  <script src="../assets/vendor/libs/apex-charts/apexcharts.js"></script>
+
+  <!-- Custom JS -->
+  <script src="../assets/js/main.js"></script>
+
+  <script>
+  // =====================================================================
+  // MANAJEMEN USER — menyambungkan tabel "Permintaan Akun Baru" dan
+  // "Daftar User" ke data asli (RT.getUsers, tracker-shared.js).
+  // =====================================================================
+  function renderUsers() {
+    var users = RT.getUsers();
+    var pending = users.filter(function (u) { return u.status === 'Pending'; });
+    var others = users.filter(function (u) { return u.status !== 'Pending'; });
+
+    document.getElementById('pending-count').textContent = pending.length + ' menunggu';
+    document.getElementById('pending-body').innerHTML = pending.length
+      ? pending.map(function (u) {
+          return '<tr>' +
+            '<td>' + RT.escapeHtml(u.nama) + '</td>' +
+            '<td>' + RT.escapeHtml(u.email) + '</td>' +
+            '<td>' + RT.formatTanggal(u.tanggal_daftar) + '</td>' +
+            '<td class="text-end" style="white-space:nowrap;">' +
+              '<button type="button" class="btn btn-sm btn-success me-1" onclick="approveUserRow(' + u.id + ')"><i class="bx bx-check"></i> Setujui</button>' +
+              '<button type="button" class="btn btn-sm btn-outline-danger" onclick="rejectUserRow(' + u.id + ')"><i class="bx bx-x"></i> Tolak</button>' +
+            '</td>' +
+          '</tr>';
+        }).join('')
+      : '<tr><td colspan="4" class="text-center text-body-secondary py-3">Tidak ada permintaan menunggu.</td></tr>';
+
+    document.getElementById('user-count').textContent = others.length + ' user';
+    var STATUS_BADGE = { 'Approved': 'bg-label-success', 'Rejected': 'bg-label-danger' };
+    document.getElementById('user-body').innerHTML = others.length
+      ? others.map(function (u) {
+          return '<tr>' +
+            '<td>' + RT.escapeHtml(u.nama) + '</td>' +
+            '<td>' + RT.escapeHtml(u.email) + '</td>' +
+            '<td>' +
+              '<select class="form-select form-select-sm" style="width:auto;display:inline-block;" onchange="changeUserRole(' + u.id + ', this.value)">' +
+                '<option value="viewer"' + (u.role === 'viewer' ? ' selected' : '') + '>Viewer</option>' +
+                '<option value="admin"' + (u.role === 'admin' ? ' selected' : '') + '>Admin</option>' +
+              '</select>' +
+            '</td>' +
+            '<td><span class="badge ' + (STATUS_BADGE[u.status] || 'bg-label-secondary') + '">' + RT.escapeHtml(u.status) + '</span></td>' +
+            '<td class="text-end">' +
+              '<button type="button" class="btn btn-sm btn-outline-danger" onclick="deleteUserRow(' + u.id + ')"><i class="bx bx-trash"></i></button>' +
+            '</td>' +
+          '</tr>';
+        }).join('')
+      : '<tr><td colspan="5" class="text-center text-body-secondary py-3">Belum ada user.</td></tr>';
+  }
+
+  function approveUserRow(id) { RT.approveUser(id); renderUsers(); }
+  function rejectUserRow(id) {
+    if (!confirm('Tolak permintaan akun ini?')) return;
+    RT.rejectUser(id); renderUsers();
+  }
+  function deleteUserRow(id) {
+    if (!confirm('Hapus user ini secara permanen?')) return;
+    RT.deleteUser(id); renderUsers();
+  }
+  function changeUserRole(id, role) { RT.updateUserRole(id, role); }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    setTimeout(renderUsers, 50);
+  });
+  </script>
+</body>
+</html>
